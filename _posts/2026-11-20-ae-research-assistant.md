@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "研究助手实战：从问题拆解到可核查报告"
-description: "围绕一个虚构选型问题，设计检索、证据账本、冲突处理与停机条件。"
+description: "两份选型资料相互矛盾，报告该怎样写？给每项结论配上来源与适用范围，标明仍需调查的问题。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/cases/research-assistant/"

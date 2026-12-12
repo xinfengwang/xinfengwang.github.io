@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Agent Memory：区分工作记忆、经历、事实和操作技能"
-description: "以跨会话助手为例，解释 Context、State 和不同类型的长期记忆。"
+description: "助手知道你上次出差住在哪里，也知道你偏好安静的房间。这两条信息该保存多久，又该在什么任务中取出来？"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/capabilities/memory-model/"

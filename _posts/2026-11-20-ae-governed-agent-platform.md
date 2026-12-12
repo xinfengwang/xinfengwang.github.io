@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "企业级 Agent 平台：工具治理、租户调度与审计"
-description: "用共享平台上的两个团队说明权限、版本、容量、知识库与追责的实施路径。"
+description: "两个团队共用工具和算力，一方流量突增会怎样影响另一方？沿调度、权限和审计记录检查平台怎样分配资源。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/production/governed-agent-platform/"

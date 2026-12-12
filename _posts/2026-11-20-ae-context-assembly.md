@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "上下文组装：让有限窗口覆盖问题所需的证据"
-description: "区分检索排名与证据选择，逐步算清去重、预算、出处、缺证与历史消息的处理。"
+description: "排名最靠前的几段可能反复说同一件事。给定一个窗口预算，逐步去重、补齐例外条件，并留下每条结论对应的出处。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/rag/context-assembly/"

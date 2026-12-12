@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "多 Agent 拓扑：集中式、分层、对等与共享状态"
-description: "用同一任务比较四种拓扑的消息路径、关键路径、所有权及故障边界。"
+description: "把同一个任务分别交给主管、分层团队、对等节点和共享工作区，比较消息绕了多远、谁能修改结果、故障会影响谁。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/architecture/multi-agent-topologies/"

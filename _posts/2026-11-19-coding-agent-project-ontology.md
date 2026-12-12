@@ -8,8 +8,6 @@ category: Tech
 tags: [Agent, Coding Agent, Memory, Ontology, Context Engineering]
 content_kind: 技术专题
 editorial: true
-cover: /assets/img/editorial/project-ontology.jpg
-cover_alt: 一叠半透明资料卡通过细线连接到带分隔的金属归档结构
 ---
 
 有个异步报告导出接口。旧任务处理完会在日志里写一条“success”，第二天 Coding Agent 修下载页时从历史记录搜到了这条经验，于是把接口一返回成功就显示“下载已就绪”。现网里这条请求只是进了队列，生成文件还有一段流程。用户看到的下载按钮连过去，目标文件尚不存在。

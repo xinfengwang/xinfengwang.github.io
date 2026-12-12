@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Agent 数据持久化：谁持有事实、谁服务查询"
-description: "用一次草稿和证据存取划分 PostgreSQL、Redis、向量索引及对象存储的职责。"
+description: "草稿、原始文档和检索向量各存在哪里？模拟一次缓存丢失，检查哪些数据能重建，哪些必须有可靠的原始记录。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/production/storage-for-agents/"

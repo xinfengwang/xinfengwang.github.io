@@ -7,29 +7,28 @@ engineering_topic: capabilities
 ---
 {% assign capabilities = site.data.agent_engineering | where: 'id', 'capabilities' | first %}
 {% assign series = capabilities.series | where: 'id', 'rag' | first %}
-<div class="wide-page engineering-map">
-  <header class="roadmap-hero engineering-hero">
+<div class="journal engineering-map">
+  <header class="topic-head">
     <div>
-      <p class="eyebrow"><a href="{{ '/agent-engineering/capabilities/' | relative_url }}">Agent Engineering · 核心技术</a></p>
+      <p class="eyebrow"><a href="{{ '/agent-engineering/capabilities/' | relative_url }}">← 模型、工具与检索</a></p>
       <h1>RAG 与知识检索</h1>
-      <p class="roadmap-intro">当模型需要回答当前版本的政策、运行手册或研究资料，系统必须先找到能支撑答案的证据。</p>
-      <p>沿企业政策问答这一案例学习从入库、检索和生成到评估的全过程。完成基础与检索篇后，再读多轮检索和高级方案。</p>
+      <p class="roadmap-intro">旧政策排在第一，新政策藏在第五，助手会引用哪一条？</p>
+      <p>先看<a href="rag-foundations/">资料怎样变成证据</a>，再看<a href="context-assembly/">模型实际读到哪些段落</a>。如果手头已有错误样本，直接用<a href="rag-evaluation/">分层评估</a>查出哪一步最先出错。</p>
     </div>
-    {% include engineering-cover.html image='rag' alt='文档片段、索引架和查询镜头' eager=true %}
   </header>
   <section class="roadmap-section engineering-diagram" aria-labelledby="rag-flow">
     <h2 id="rag-flow">从原始资料到可以核对的答案</h2>
-    <pre><code class="language-mermaid">flowchart TB
+    <details class="further"><summary>展开检索流程图</summary><pre><code class="language-mermaid">flowchart TB
       A["原始资料"] --> B["解析和分块"] --> C["向量与倒排索引"]
       D["用户问题"] --> E["按范围召回"] --> F["融合、重排和取证"]
       C --> E
       F --> G["组装上下文与生成"] --> H["答案、引用或缺证"]
       H --> I["评估并定位故障层"]
-    </code></pre>
+    </code></pre></details>
     <p>入库阶段保留来源、权限与版本。在线阶段先约束检索范围，再决定哪些证据进上下文。评估分别检查证据有没有被找到、有没有传给模型，以及结论有没有被证据支持。</p>
   </section>
   <section class="roadmap-section" aria-labelledby="rag-chapters">
-    <h2 id="rag-chapters">阅读顺序</h2>
+    <h2 id="rag-chapters">按顺序读完 {{ series.articles.size }} 篇</h2>
     {% include engineering-series.html series=series expand=true %}
     <p>相关学习方向 <a class="text-link" href="{{ '/agent-engineering/quality/#rag-eval' | relative_url }}">评估与质量保障</a> · <a class="text-link" href="{{ '/agent-engineering/cases/#starter' | relative_url }}">知识库问答案例</a></p>
   </section>

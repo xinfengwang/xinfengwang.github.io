@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "多模态 RAG：把表格、图表和页面图像变成可核查证据"
-description: "理解文本代理、视觉向量和联合重排的差异，设计跨模态检索与细粒度引用。"
+description: "当答案藏在图例、列标题或跨页表格中，抽出来的文字可能缺一半。检查不同检索方式能否把引用定位到正确区域。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/rag/multimodal-rag/"

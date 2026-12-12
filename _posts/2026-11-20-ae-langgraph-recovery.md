@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "LangGraph 持久化：Checkpoint、Interrupt 与恢复执行"
-description: "理解 Thread、持久快照、重放与审批恢复，区分图状态和外部业务回执。"
+description: "审批暂停后进程重启，哪些步骤会重新运行？沿线程找到保存的进度，再核对外部系统里已经发生的操作。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frameworks/langgraph-recovery/"

@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/engineering.css' | relative_url }}">
   {% endif %}
   {% if page.url == "/interviews/" %}<link rel="stylesheet" href="{{ '/assets/css/interviews.css' | relative_url }}?v=outline">{% endif %}
+  <link rel="stylesheet" href="{{ '/assets/css/journal.css' | relative_url }}">
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳到正文</a>
@@ -75,7 +76,11 @@
       pre.replaceWith(el);
     });
     mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'loose' });
-    await mermaid.run();
+    const renderVisible = () => mermaid.run({ nodes: Array.from(document.querySelectorAll('.mermaid:not([data-processed])')).filter(el => el.getClientRects().length) });
+    document.querySelectorAll('details').forEach(panel => {
+      if (panel.querySelector('.mermaid')) panel.addEventListener('toggle', () => { if (panel.open) renderVisible(); });
+    });
+    await renderVisible();
     document.dispatchEvent(new Event('blog:diagrams-ready'));
   </script>
   {% endif %}

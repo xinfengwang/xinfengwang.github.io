@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "RAG 基础：让回答依赖可更新、可核对的证据"
-description: "拆开索引、检索、上下文与生成，理解什么时候选择 RAG，以及证据怎样变成引用。"
+description: "政策今天改了，怎样让回答引用新条款？把资料入库和用户提问分开看，追踪一段原文如何被找到、选中并写进答案。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/rag/rag-foundations/"

@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "CrewAI：用 Agent、Task、Crew 和 Flow 描述协作"
-description: "用资料核验与报告交付区分角色、任务、顺序或分层 Process，以及外层事件流。"
+description: "从资料核验走到报告交付，哪些约束属于角色，哪些属于任务？对照顺序执行和分层协作，理清外层流程的职责。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frameworks/crewai-process/"

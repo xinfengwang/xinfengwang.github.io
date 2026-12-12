@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Agent 评估与观测工具：从数据采集到排查、回归与告警"
-description: "以一次政策问答退化区分 OpenTelemetry、评估平台、指标仪表盘和异常聚合。"
+description: "政策问答上线后质量下降，先看告警还是逐条回放？从采集、排查到回归测试，比较不同工具能回答的问题。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/quality/observability-tools/"

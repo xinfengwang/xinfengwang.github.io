@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Chunking：确定什么内容应该一起被检索"
-description: "比较固定窗口、递归、语义、结构和父子分块，用证据完整性与成本决定边界。"
+description: "一条规则和它的例外恰好被切到两段，检索时会发生什么？用同一份材料比较几种切法，检查每个片段能否独立回答问题。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/rag/chunking/"

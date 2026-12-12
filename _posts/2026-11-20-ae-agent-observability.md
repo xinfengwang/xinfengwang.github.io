@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Agent 可观测性：用 Trace、指标和日志解释真实运行"
-description: "从一次慢任务追踪 Span、异步关联、采样、指标维度及敏感数据治理。"
+description: "一次请求慢了十秒，时间花在排队、模型还是工具上？把分散的执行记录接回一条时间线，找到最先变慢的那一步。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/quality/agent-observability/"

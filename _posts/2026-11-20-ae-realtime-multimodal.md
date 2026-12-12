@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "多模态实时 Agent：语音打断、事件对齐与延迟预算"
-description: "以语音问答结合图片说明解释回合、流式生成、打断和实际播放状态。"
+description: "用户打断语音回答，又指向图片里的另一处。把模型生成、实际播放和用户输入放到同一时间线上，检查下一轮该接在哪里。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frontier/realtime-multimodal/"

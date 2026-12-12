@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "生产 RAG 架构：索引代、权限、延迟和降级"
-description: "沿政企知识库的更新和查询拆开数据面，设计可迁移、可观察的证据服务。"
+description: "一边更新制度，一边接收查询，怎样避免同一份答案混用两个版本？顺着索引切换、访问范围和服务降级检查整条链路。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/rag/rag-production/"

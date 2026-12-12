@@ -1,7 +1,8 @@
 <header class="site-header">
   <div class="nav-shell">
     <a class="brand" href="{{ '/' | relative_url }}">WX<span class="brand-dot">.</span></a>
-    <nav class="main-nav" aria-label="主导航">
+    <button type="button" class="nav-disclosure" hidden aria-expanded="false" aria-controls="site-menu">菜单 ☰</button>
+    <nav id="site-menu" class="main-nav" aria-label="主导航">
       {% for item in site.nav %}
       <a href="{{ item.url | relative_url }}" {% if page.url == item.url %}class="active" aria-current="page"{% elsif item.url == "/agent-engineering/" %}{% if page.engineering_topic or page.url == "/learning-map/" %}class="active" aria-current="location"{% endif %}{% endif %}>{{ item.title }}</a>
       {% endfor %}
@@ -10,4 +11,19 @@
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">◐</button>
     </nav>
   </div>
+  <script>
+    (() => {
+      const menu = document.getElementById('site-menu');
+      const button = document.querySelector('.nav-disclosure');
+      button.hidden = false;
+      const close = () => button.setAttribute('aria-expanded', 'false');
+      button.addEventListener('click', () => button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true')));
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { close(); button.focus(); }
+      });
+      document.addEventListener('click', e => { if (!menu.contains(e.target) && !button.contains(e.target)) close(); });
+      menu.addEventListener('click', e => { if (e.target.closest('a')) close(); });
+      document.querySelector('.site-header').addEventListener('focusout', e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) close(); });
+    })();
+  </script>
 </header>

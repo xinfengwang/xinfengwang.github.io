@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Map-Reduce：并行提取，再按证据和口径合并"
-description: "用月报汇总解释分片、并行、合流与可验证的增量恢复。"
+description: "各部门月报能同时提取，汇总时却可能把同一笔数据算两遍。从分片到合并逐步统一口径，并保留失败后可重算的部分。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/architecture/map-reduce/"

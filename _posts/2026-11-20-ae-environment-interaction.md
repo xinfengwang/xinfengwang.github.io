@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Agent 与外部环境：从观察、动作到状态核对"
-description: "用待修改的工单状态比较 API、数据库、网页、桌面和文件环境的观察与写入。"
+description: "同一张工单，从网页点保存和调用接口修改，能看到的反馈有什么不同？沿着读、写、再核对的顺序比较几类环境。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/capabilities/environment-interaction/"

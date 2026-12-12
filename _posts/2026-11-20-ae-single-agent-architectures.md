@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "单 Agent 架构：用控制权和失败类型选择系统"
-description: "比较简单、工具调用、规划、反思、检索与记忆结构，并演算一次从固定流程到局部自治的设计。"
+description: "一个固定流程在哪一步开始需要自主选择？逐个加入工具、检索和规划，看看每次增加复杂度究竟解决了哪种失败。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/architecture/single-agent-architectures/"

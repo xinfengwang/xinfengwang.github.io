@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "开发 Agent 团队实战：从任务交接到可验证变更"
-description: "用一个虚构文档搜索功能说明计划者、实现者、审查者与 Supervisor 的分工。"
+description: "以文档搜索功能为例，看看计划者、实现者和审查者各要交付什么，才能证明修改确实解决了原问题。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/cases/development-agent-team/"

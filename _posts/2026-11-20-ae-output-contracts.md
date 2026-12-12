@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "结构化输出：从 JSON Schema 到可验证的 Agent 输出契约"
-description: "用同一份审批草稿区分合法 JSON、结构约束、业务判断和宿主校验。"
+description: "一份审批草稿能被程序解析，金额和审批人就一定对吗？从 JSON 格式查到字段约束和业务规则，逐层找出漏掉的检查。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/capabilities/output-contracts/"

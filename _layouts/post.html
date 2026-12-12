@@ -18,20 +18,22 @@ layout: default
   <article class="article" id="article">
     <header class="article-header">
       {% if page.engineering_publish %}
-        <p class="eyebrow"><a href="{{ engineering_series_url | relative_url }}">{{ engineering_series.title | escape }}</a></p>
+        {% include engineering-article-path.html %}
+        <nav class="course-crumbs" aria-label="教程位置"><a href="{{ '/agent-engineering/' | relative_url }}">系统教程</a> / <a href="{{ engineering_base | relative_url }}">{{ engineering_topic.title }}</a> / <a href="{{ engineering_series_url | relative_url }}">{{ engineering_series.title }}</a></nav>
       {% elsif engineering_topic %}
         {% assign engineering_topic_url = '/agent-engineering/' | append: engineering_topic.id | append: '/' %}
         <p class="eyebrow"><a href="{{ engineering_topic_url | relative_url }}">{{ engineering_topic.title | escape }}</a></p>
       {% elsif page.editorial %}
-        <p class="eyebrow"><a href="{{ '/agent-topics/' | relative_url }}">技术专题</a></p>
+        <p class="eyebrow"><a href="{{ '/agent-topics/' | relative_url }}">技术随笔</a></p>
       {% elsif structured_series %}
         <p class="eyebrow"><a href="{{ '/series/' | append: structured_series.id | append: '/' | relative_url }}">{{ structured_series.short_title }}</a>{% if page.series_index %} · 第 {{ page.series_index }} 章{% endif %}</p>
       {% elsif page.series %}
         <p class="eyebrow">{{ page.series }}{% if page.series_index %} · {{ page.series_index }}{% endif %}</p>
       {% endif %}
       <h1>{{ page.title }}</h1>
+      {% if page.engineering_publish %}<p class="course-lead">{{ page.description | escape }}</p>{% endif %}
       {% if page.subtitle %}<p class="article-subtitle">{{ page.subtitle }}</p>{% endif %}
-      <div class="article-meta">王新峰 · {{ page.date | date: "%Y-%m-%d" }}{% if page.updated %} · 更新于 {{ page.updated }}{% endif %} · {% include reading-time.html body=content %}</div>
+      <div class="article-meta">{% if chapter_position %}本板块第 {{ chapter_position }} / {{ chapter_count }} 篇 · {% endif %}王新峰 · {{ page.date | date: "%Y-%m-%d" }}{% if page.updated %} · 更新于 {{ page.updated }}{% endif %} · {% include reading-time.html body=content %}</div>
     </header>
 
     <div class="reader-toolbar" aria-label="阅读设置">
@@ -93,6 +95,12 @@ layout: default
       {{ content }}
       {% include chapter-questions.html %}
     </div>
+    {% if page.engineering_publish %}
+    <nav class="course-turn" aria-label="按教程顺序阅读">
+      {% if previous_chapter %}<a href="{{ previous_chapter.url | relative_url }}"><small>← 上一篇</small>{{ previous_chapter.title | escape }}</a>{% else %}<a href="{{ engineering_base | relative_url }}"><small>← 本板块目录</small>{{ engineering_topic.title }}</a>{% endif %}
+      {% if next_chapter %}<a href="{{ next_chapter.url | relative_url }}"><small>下一篇 →</small>{{ next_chapter.title | escape }}</a>{% else %}<a href="{{ engineering_base | append: '#review' | relative_url }}"><small>板块自测 →</small>{{ engineering_topic.quiz }}</a>{% endif %}
+    </nav>
+    {% endif %}
     {% include passage-tools.html %}
     {% include project-evidence.html %}
 
@@ -146,24 +154,23 @@ layout: default
           {% break %}
         {% endif %}
       {% endfor %}
-    {% elsif page.continue_reading %}
-      {% assign next_read = site.posts | where: 'url', page.continue_reading | first %}
     {% endif %}
 
-    {% if page.engineering_publish %}{% include engineering-article-path.html %}{% endif %}
+    {% if page.engineering_publish %}<details class="further"><summary>前置知识、引用与延伸阅读</summary>{% endif %}
     {% include engineering-reading.html %}
     {% include article-connections.html %}
+    {% if page.engineering_publish %}</details>{% endif %}
     {% include feedback-records.html %}
+    {% unless page.engineering_publish %}
     <nav class="post-nav" aria-label="继续阅读">
-      {% if page.engineering_publish %}
-      <a href="{{ engineering_series_url | relative_url }}"><small>← 返回专题</small><strong>{{ engineering_series.title | escape }}</strong></a>
-      {% elsif engineering_topic %}
+      {% if engineering_topic %}
       <a href="{{ engineering_topic_url | relative_url }}"><small>← 返回知识板块</small><strong>{{ engineering_topic.title | escape }}</strong></a>
       {% else %}
       <a href="{{ '/agent-engineering/' | relative_url }}"><small>← 浏览教程</small><strong>Agent Engineering</strong></a>
       {% endif %}
       {% if next_read %}<a class="next" href="{{ next_read.url | relative_url }}"><small>继续阅读 →</small><strong>{{ next_read.title | escape }}</strong></a>{% endif %}
     </nav>
+    {% endunless %}
   </article>
   <aside class="toc" id="toc" hidden>
     <div class="toc-title">本文目录</div>

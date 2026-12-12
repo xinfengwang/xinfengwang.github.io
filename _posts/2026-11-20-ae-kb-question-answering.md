@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "案例：设计一个可核查的企业政策问答 Agent"
-description: "以采购与调拨制度为例，从业务需求推导入库、证据、权限、交付和验收。"
+description: "两份制度对同一笔采购给出不同条件，助手该引用哪一份？从适用范围、版本和权限一路检查到答案验收。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/cases/kb-question-answering/"

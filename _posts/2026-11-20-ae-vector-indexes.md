@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "向量索引：Exact、HNSW、IVF 和 PQ 怎样交换速度与召回"
-description: "理解搜索空间、近似误差、过滤与索引生命周期，分清检索相关性和 ANN 的近似召回。"
+description: "没找到正确段落，问题在向量还是索引？先对所有向量做一次精确搜索，再对照几种近似索引省下的时间和漏掉的候选。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/rag/vector-indexes/"

@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "记忆助手实战：一条偏好怎样写入、读取和撤回"
-description: "用资料起草场景实现可纠正的个性化，比较会话状态、跨会话偏好与知识检索。"
+description: "用户撤回了一条写作偏好，下一份草稿还会受它影响吗？沿着写入、读取和撤回检查跨会话记忆。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/cases/memory-assistant/"

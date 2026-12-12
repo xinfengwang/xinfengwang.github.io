@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Agent 运行循环：从一次观察到任务验收"
-description: "追踪目标、状态、决策、工具回执与失败分支，设计可解释的终止条件。"
+description: "一次工具调用结束后，系统可能需要补查、追问，也可能该停下来。沿着每一轮新增的事实，为这三个出口写出判断条件。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/foundations/agent-loop/"

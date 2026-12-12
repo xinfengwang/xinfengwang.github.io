@@ -1,14 +1,19 @@
 ---
 layout: default
-title: Tags
+title: 文章标签
 permalink: /tags/
 ---
 <div class="narrow-page">
   <p class="eyebrow">TAGS</p>
-  <h1>Topics</h1>
+  <h1>文章标签</h1>
   {% assign tags = site.tags | sort %}
+  {% assign used_tags = '|' %}
   {% for tag in tags %}
-    <section class="tag-section" id="{{ tag[0] | replace: ' ', '-' }}">
+    {% assign tag_id = tag[0] | replace: ' ', '-' %}
+    {% assign key = tag_id | prepend: '|' | append: '|' %}
+    {% if used_tags contains key %}{% assign tag_id = tag_id | append: '-' | append: forloop.index %}{% endif %}
+    {% assign used_tags = used_tags | append: key %}
+    <section class="tag-section" id="{{ tag_id | escape }}">
       <h2>{{ tag[0] }} <span>{{ tag[1].size }}</span></h2>
       {% for post in tag[1] %}<div class="tag-post"><time>{{ post.date | date: "%Y-%m-%d" }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></div>{% endfor %}
     </section>

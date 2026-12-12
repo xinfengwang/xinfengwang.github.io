@@ -7,23 +7,23 @@ permalink: /about/
 <div class="narrow-page">
   <p class="eyebrow">ABOUT</p>
   <h1>王新峰 · Wang Xinfeng</h1>
-  <p class="lead">我是王新峰，深圳大学电子信息工程硕士在读，求职方向为 AI Agent / 大模型应用研发。曾在华为、道通科技和 vivo 参与 Agent 系统研发，实践覆盖知识构建、检索增强、任务规划、工具执行与自动化评测。</p>
+  <p class="lead">你好，我是王新峰，在深圳大学读电子信息工程硕士。我在 vivo、道通科技和华为参与过 Agent 系统研发，目前希望从事 AI Agent 与大模型应用开发。</p>
 
-  <div class="quote-block">我的工程主线是让 Agent 的执行过程有状态、结果有依据、失败可定位：用结构化计划连接模型与工具，用工作流管理任务推进，用 Trace 和回归任务检验每次改动。</div>
+  <div class="quote-block">手机里有好几个“设置”按钮，助手怎么知道用户想点哪一个？沿着操作路径往回看，就会发现前一个页面和按钮本身一样重要。我喜欢从这些细节入手，把一项任务从理解到执行的过程讲清楚。</div>
 
   <h2 id="capabilities">技术能力与代表实践</h2>
-  <p>我的实践主要集中在四个方向。每个方向都附有案例或技术复盘，可以继续查看设计细节与公开资料。</p>
+  <p>下面四组文章分别讲助手怎么找信息、怎么行动、怎么核对结果，以及怎样把工作交给下一个人。</p>
   <div class="capability-list">
-    <article><h3>检索与上下文</h3><p>在 GUI Agent 与规划任务中实践操作知识结构化、关键词与向量双路召回、RRF 融合和 Few-shot 检索，围绕失败样本定位证据丢失的环节。</p><p><a href="{{ '/2026/09/15/gui-agent-function-tree/' | relative_url }}">GUI 知识构建案例 →</a> · <a href="{{ '/2026/09/15/rag-badcase-debugging/' | relative_url }}">RAG 排查方法 →</a></p></article>
-    <article><h3>编排与执行边界</h3><p>参与 Planner + Executor 执行架构与结构化计划设计；在智能家居原型中，用 LangGraph 组织感知、预测、决策和验证，明确各阶段的输入、输出与重规划条件。</p><p><a href="{{ '/2026/09/09/smart-home-agent-loop/' | relative_url }}">智能家居工作流 →</a> · <a href="{{ '/2026/11/05/agent-checkpoint-idempotency/' | relative_url }}">检查点与幂等设计 →</a></p></article>
-    <article><h3>结果验证与可追溯性</h3><p>在实习中实践 Agent Trace、AST / 断言比对与 Benchmark 回归；在 ReproLab 中，通过数据、运行记录、产物与结论的关联，支持结果追溯、重跑和漂移比较。</p><p><a href="{{ '/2026/09/15/reprolab-provenance/' | relative_url }}">ReproLab 溯源设计 →</a> · <a href="{{ '/2026/09/11/agent-tracing/' | relative_url }}">Trace 分层定位 →</a></p></article>
-    <article><h3>研发 Agent 工程</h3><p>实践产物驱动的研发工作流、Workspace / Codebase 分层上下文与阶段校验，将需求、设计、实现和验证串成可检查、可交接的任务流程。</p><p><a href="{{ '/2026/11/01/reliable-development-agent-harness/' | relative_url }}">Harness 方法复盘 →</a> · <a href="{{ '/experience/' | relative_url }}">实习职责与经历 →</a></p></article>
+    <article><h3>检索与上下文</h3><p>把手机里的操作路径整理成可检索的记录，再结合关键词和语义查找候选。遇到误选时，沿着检索结果查清正确路径是没找到，还是排名太靠后。</p><p><a href="{{ '/2026/09/15/gui-agent-function-tree/' | relative_url }}">GUI 知识构建案例 →</a> · <a href="{{ '/2026/09/15/rag-badcase-debugging/' | relative_url }}">RAG 排查方法 →</a></p></article>
+    <article><h3>编排与执行边界</h3><p>我参与过规划器和执行器的设计。在智能家居原型里，助手先读取环境，再提出方案。校验没通过时，流程会根据原因决定是否重新规划。</p><p><a href="{{ '/2026/09/09/smart-home-agent-loop/' | relative_url }}">智能家居工作流 →</a> · <a href="{{ '/2026/11/05/agent-checkpoint-idempotency/' | relative_url }}">检查点与幂等设计 →</a></p></article>
+    <article><h3>结果验证与可追溯性</h3><p>在 ReproLab 里，从报告中的数字可以找回生成它的代码、数据和运行记录。重新执行后，再比较两次结果，检查哪些地方发生了变化。</p><p><a href="{{ '/2026/09/15/reprolab-provenance/' | relative_url }}">ReproLab 溯源设计 →</a> · <a href="{{ '/2026/09/11/agent-tracing/' | relative_url }}">Trace 分层定位 →</a></p></article>
+    <article><h3>研发 Agent 工程</h3><p>研发任务常常跨越多轮对话。把需求、设计、代码变更和验证结果分别留下来，接手的人才能知道哪些结论已经核实，哪些还需要检查。</p><p><a href="{{ '/2026/11/01/reliable-development-agent-harness/' | relative_url }}">Harness 方法复盘 →</a> · <a href="{{ '/experience/' | relative_url }}">实习职责与经历 →</a></p></article>
   </div>
   <p class="muted">项目页标明公开资料与当前边界；方法文章用于说明设计思路，具体实现范围以仓库资料为准。</p>
 
   <h2>这个博客记录什么</h2>
-  <p>项目页展示具体作品与可公开的资料；文章分为项目拆解、工程方法和学习笔记。想先了解我的实践，可以从 ReproLab 和智能家居项目开始；想系统阅读，可以按学习路线选择主题。</p>
-  <p><a class="text-link" href="{{ '/projects/' | relative_url }}">浏览项目与作品 →</a> · <a class="text-link" href="{{ '/agent-engineering/' | relative_url }}">阅读 Agent Engineering →</a> · <a class="text-link" href="{{ '/experience/' | relative_url }}">完整实习经历 →</a></p>
+  <p>想看具体实现，可以从 ReproLab 和智能家居项目开始。想按顺序学 Agent 开发，可以先读<a class="text-link" href="/reading-guide/">阅读指南</a>，跟着一个改址咨询看完整的处理过程。</p>
+  <p><a class="text-link" href="{{ '/projects/' | relative_url }}">浏览项目与作品 →</a> · <a class="text-link" href="{{ '/agent-engineering/' | relative_url }}">阅读系统教程 →</a> · <a class="text-link" href="{{ '/experience/' | relative_url }}">完整实习经历 →</a></p>
   <h2>实习与工程经历</h2>
   <div class="timeline">
     <div class="timeline-item"><div class="timeline-date">2026.07 — 2026.10</div><div><h3>华为 · AI 应用开发实习生</h3><p>参与 Agent Harness 的工作流编排、状态管理、上下文工程与评测体系建设。关注状态机、Manager Agent、工具约束、验证闭环与 Benchmark 驱动迭代。</p></div></div>

@@ -1,28 +1,28 @@
 ---
 layout: default
-title: 面经
+title: 面试笔记
 description: 算法手撕、Agent 工程和 AI 技术应用面试题。先看题自测，点击展开参考答案。
 permalink: /interviews/
 ---
 {% assign groups = site.data.interviews.coding | concat: site.data.interviews.agent | concat: site.data.interviews.ai %}
 <article class="wide-page interview-page" data-interview-bank>
   <header class="interview-header">
-    <h1>面经</h1>
-    <p class="lead">算法手撕、Agent 工程与 AI 技术应用。先看题自测，再展开参考答案。</p>
+    <h1>面试笔记</h1>
+    <p class="lead">算法题可以先写出思路和复杂度，工程题可以先讲自己的取舍，再举一个方案会失效的例子。答完后展开参考答案，看看漏掉了哪些条件。</p>
     <div class="interview-filter" hidden>
       <label for="interview-search">搜索题目</label>
       <input id="interview-search" type="search" placeholder="例如 LoRA、滑动窗口、LC146" autocomplete="off">
       <p class="interview-status" role="status"></p>
     </div>
   </header>
-  <aside class="interview-sidebar" aria-label="面经导航">
+  <aside class="interview-sidebar" aria-label="面试笔记导航">
     <details class="interview-outline" open>
       <summary>题目目录</summary>
       <div class="interview-outline-filter" hidden>
         <input id="interview-outline-search" type="search" aria-label="筛选专题" placeholder="筛选专题…" autocomplete="off">
         <p class="interview-outline-empty" role="status" hidden>没有找到匹配专题。</p>
       </div>
-      <nav class="interview-index" aria-label="面经题目目录">
+      <nav class="interview-index" aria-label="面试笔记题目目录">
         {% assign tracks = groups | group_by: 'track' %}
         {% for track in tracks %}
           <div class="interview-index-group">

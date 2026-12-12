@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Agent 互操作：工具、任务、身份与证据如何跨边界"
-description: "用两套独立服务的协作说明 MCP 与 A2A 的组合，以及协议兼容之外的业务契约。"
+description: "一个服务提供工具，另一个服务接手整项任务。对照两种交接方式，看身份、进度和最终证据如何跨系统传递。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frontier/agent-interoperability/"

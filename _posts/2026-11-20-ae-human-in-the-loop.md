@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Human-in-the-Loop：让人工决定可以暂停、回填与验证"
-description: "以采购提交审批为例，解释授权绑定、并发、恢复和拒绝路径。"
+description: "采购内容已变，昨天的批准还有效吗？把审批绑定到具体版本，逐步检查等待、拒绝、重复提交和恢复时的行为。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/architecture/human-in-the-loop/"

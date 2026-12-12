@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "查询改写：从用户的说法到可以检索的问题"
-description: "区分 Rewrite、Expansion、Multi-Query 与 HyDE，避免丢约束并评估改写带来的增益。"
+description: "“那上个月的呢？”离开对话就很难搜。看怎样补全查询，同时保留时间、地区和对象，再用原问题检查改写有没有跑偏。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/rag/query-transformation/"

@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "多 Agent 协作：角色、消息、共享状态与结果验收"
-description: "从三个地区政策的并行核查，理解委派契约、拓扑、冲突和多 Agent 的成本边界。"
+description: "三个地区的政策可以并行核查，结论冲突时谁来定？先写清各自要交回的材料，再衡量分工节约的时间和核对成本。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/capabilities/multi-agent-collaboration/"

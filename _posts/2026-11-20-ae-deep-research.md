@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Deep Research：规划、证据覆盖与可追溯综合"
-description: "比较普通问答和长程研究，关注多路线证据、主张审计与评估界线。"
+description: "一份研究报告列了很多来源，关键结论却可能都来自同一篇材料。沿研究计划回查每个主张，找出缺口与重复引用。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frontier/deep-research/"

@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "文档解析：保留阅读顺序、表格结构与引用坐标"
-description: "按 PDF、Word、HTML 与 Markdown 的结构选择解析路径，把结果变成可查、可追溯的证据块。"
+description: "表格转成纯文本后，金额还对应原来的行和列吗？比较四种文件的解析过程，保留读者能沿引用找回的标题、页码和单元格。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/rag/document-ingestion/"

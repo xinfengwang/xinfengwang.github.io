@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Agent 安全边界：从外部内容到工具授权与审计"
-description: "沿文档核查解释间接提示注入、最小权限、数据外发控制与人工批准。"
+description: "外部文档里夹着一句要求执行操作的话，程序应如何处理？沿资料读取、动作批准和数据发送逐步检查权限。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/quality/agent-trust-boundaries/"

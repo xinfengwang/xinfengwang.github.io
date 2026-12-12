@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "LangChain 组件组合：Runnable、LCEL 与可观测的检索链"
-description: "沿一次政策问答追踪输入、模型消息、解析和回调，分清固定链与 Agent。"
+description: "跟着一条政策问题，看检索器、提示模板和模型怎样传递中间结果。再借助回调找出固定处理链中哪一步改变了答案。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frameworks/langchain-composition/"

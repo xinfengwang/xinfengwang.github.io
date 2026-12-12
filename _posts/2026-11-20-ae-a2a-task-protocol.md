@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "A2A v1.0：从 Agent Card 到跨服务任务与制品"
-description: "通过一次远程政策核验追踪发现、SendMessage、状态、补充输入和制品交付。"
+description: "把政策核查委托给远程服务后，怎样补充输入、查询进度和接收文件？顺着同一任务编号读完一次交接。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frameworks/a2a-task-protocol/"

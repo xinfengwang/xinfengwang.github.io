@@ -8,8 +8,6 @@ category: Tech
 tags: [Agent, Multi-Agent, Orchestration, Harness, Octop]
 content_kind: 技术专题
 editorial: true
-cover: /assets/img/editorial/agent-orchestration.jpg
-cover_alt: 两座独立工作舱由橙色线缆连接到中央调度模块
 ---
 
 研发负责人丢给助手一个问题：“下周准备废弃旧接口，查一遍谁还在调用，顺便把迁移说明写出来。”调用方排查可以分给一个 Agent，兼容性测试可以交给另一个。等结果出来，负责人又补了一句：“支付链路先排除，这次只处理测试环境。”

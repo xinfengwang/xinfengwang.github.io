@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "MCP 旧版通信：Host、Client、Server 与 2025-11-25 握手"
-description: "以协议版本 2025-11-25 说明 JSON-RPC、能力协商、工具调用和传输边界。"
+description: "沿旧版协议的一次初始化，看宿主、客户端和服务端如何确认版本与能力，再进入第一次工具调用。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frameworks/mcp-lifecycle/"

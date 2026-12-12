@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "从传统自动化到大语言模型：为什么应用开始用语言来决策"
-description: "用同一项政策查询比较规则、搜索、监督模型与生成模型，理解 Agent 技术出现的背景。"
+description: "同一条政策咨询，规则能检查条件，搜索能找到条文，模型能读懂口语。把三种结果放在一起，就能看出哪一步需要判断，哪一步需要查证。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/foundations/from-automation-to-llm/"

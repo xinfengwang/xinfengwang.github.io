@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "任务规划：拆解依赖、安排顺序并根据证据重规划"
-description: "从目标、可验收子任务到动态修改，用实例理解计划与执行如何交换信息。"
+description: "一项前置条件突然不成立，整个计划都得重做吗？把目标拆成可以检查的结果，沿依赖关系标出必须重跑的部分。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/capabilities/planning-and-replanning/"

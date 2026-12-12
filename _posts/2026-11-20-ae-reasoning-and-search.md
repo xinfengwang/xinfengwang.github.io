@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Agent 推理：从单条解释到可验证的候选搜索"
-description: "用一个约束任务区分多步推断、ReAct、自一致性、反思、树及图搜索。"
+description: "模型给出了几条听起来都合理的解释，怎么选？用带约束的任务比较重复采样、反思和搜索，检查候选能否接受独立验证。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/capabilities/reasoning-and-search/"

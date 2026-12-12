@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "记忆生命周期：从提取、更新到压缩、撤回与遗忘"
-description: "用差旅偏好变更说明长期记忆的证据、版本、冲突与带权限召回。"
+description: "用户把“靠窗”改成“靠过道”，旧偏好为什么还会出现？顺着提取、更新、召回和撤回，找出旧记录重新生效的原因。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/capabilities/memory-lifecycle/"

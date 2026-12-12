@@ -1,8 +1,21 @@
 - id: foundations
-  title: 基础理论与核心原理
-  summary: 从生成模型与普通问答出发，沿一次任务追踪观测、决策、行动、反馈和停止条件。
-  goal: 能从控制权、状态和环境交互三个维度判断一个系统的自主性，并画出运行循环。
-  prerequisite: 可以从这里开始，无需先学框架。
+  title: 基础与运行循环
+  question: 什么时候才需要 Agent？
+  summary: 用户说“包裹两天没动了，能补发吗？”如果订单状态能直接决定结果，写一条规则就够了。如果还得根据物流回执决定追查哪一段，才需要讨论模型能做哪些选择。
+  goal: 先找出谁决定下一步，再画出模型提出动作、程序校验、工具返回结果的完整一轮。
+  prerequisite: 第一次接触 Agent，从这里开始。
+  guide:
+    - id: what-is-an-agent
+      heading: 谁决定下一步
+      reason: 比较同一条售后请求在四种系统里的走法。
+    - id: agent-loop
+      heading: 一次查询怎样结束
+      reason: 把缺信息、工具失败和任务完成画成三个出口。
+    - id: choosing-agent-patterns
+      heading: 什么时候要换方案
+      reason: 看任务能否预先列出步骤，再选路由、循环或计划。
+  quiz: 物流服务返回空记录，可以直接答复“尚未发货”吗？
+  answer: 先确认查的是哪一单、接口是否成功、空记录在接口里代表什么。如果只能确定没有查到扫描记录，就说明这一点，并给出补查或转人工的条件。
   visual: 一个带观察窗口的透明计算核心
   stages: [语言生成与能力边界, Agent 与工作流, 状态和运行时, 执行反馈与停止, 设计范式]
   related: [capabilities, architecture]
@@ -13,10 +26,23 @@
     - {id: loop, title: Agent 运行机制, goal: 跟踪任务循环、失败反馈和终止, articles: [agent-loop]}
     - {id: paradigms, title: Agent 核心设计范式, goal: 依据任务不确定性比较 ReAct、计划执行、反思、工具调用和路由, articles: [choosing-agent-patterns]}
 - id: capabilities
-  title: 核心技术与能力体系
-  summary: 理解模型、提示、工具、检索、记忆和规划怎样各自提供能力，并理解它们在运行中的输入与输出。
-  goal: 可以解释每个模块解决的故障类型，理解怎样把工具回执和检索证据交还给模型。
-  prerequisite: 建议先理解 Agent 的核心架构和执行循环。
+  title: 模型、工具与检索
+  question: 模型从哪里知道订单能不能改？
+  summary: 订单服务能告诉你包裹在哪，政策库能告诉你何时允许改址。把两者拼在一起，还得核对地区、时间和订单号。只要其中一项对不上，语气再肯定也会答错。
+  goal: 沿一次请求追踪模型收到的材料，区分工具的实时结果、检索到的规则和用户过去的偏好。
+  prerequisite: 读过运行循环即可。专门做知识库的读者可以直接看 RAG。
+  guide:
+    - id: tool-calling
+      heading: 拿到实时状态
+      reason: 顺着调用编号，核对请求和回执是否属于同一笔查询。
+    - id: rag-foundations
+      heading: 找到适用条款
+      reason: 从文档版本一路查到回答里的原文引用。
+    - id: context-assembly
+      heading: 把条件留给模型
+      reason: 窗口放不下所有材料时，找出不能删的例外条款。
+  quiz: 命中了正确文档，为什么回答仍然漏掉“揽收后除外”？
+  answer: 依次对照原文、切分后的片段、排序结果和实际发给模型的内容。限定条件第一次消失的位置，就是优先检查的环节。如果它一直都在，再看生成与验收。
   visual: 文档、计算模块和记忆组件的层叠装置
   stages: [模型与提示, 工具与环境, 检索与记忆, 规划和推理, 多智能体协作]
   related: [foundations, architecture, quality]
@@ -31,10 +57,23 @@
     - {id: collaboration, title: Multi-Agent 多智能体, goal: 判断何时分工，理解角色、通信、冲突处理、共享状态和协作局限, articles: [multi-agent-collaboration]}
     - {id: environment, title: Environment 与外部交互, goal: 识别浏览器、桌面、搜索、API、文件和数据库的观测方式与权限边界, articles: [environment-interaction]}
 - id: architecture
-  title: 架构设计与设计模式
-  summary: 从控制流、数据流和状态所有权出发，设计能运行、能恢复并能验收的系统。
-  goal: 能比较固定工作流、单 Agent 和多 Agent，并说明决策、并发和人工介入的位置。
-  prerequisite: 建议掌握执行循环、工具调用以及状态和上下文的区别。
+  title: 架构与工作流
+  question: 哪些步骤可以交给模型决定？
+  summary: 查询订单和读取政策可以各自进行，但只有确认目标地址之后才能提交。把这几步都写进一句提示词，很难回答用户中途撤回、两次查询结论冲突时，任务该停在哪里。
+  goal: 画两张图。一张标出每一步需要哪些数据，另一张标出谁能推进、暂停或取消任务。
+  prerequisite: 建议先了解工具调用，以及任务状态和对话记录的区别。
+  guide:
+    - id: control-and-data-flow
+      heading: 拆开两条线
+      reason: 分别追踪数据的来源和决定下一步的条件。
+    - id: stateful-workflows
+      heading: 画出等待和恢复
+      reason: 用报销核验练习分支、并行、合流和中断。
+    - id: human-in-the-loop
+      heading: 让确认有明确对象
+      reason: 看看审批后内容又变了，旧批准还能不能用。
+  quiz: 用户确认后又改了目标地址，原流程能继续吗？
+  answer: 核对批准时的对象、内容和版本。变更影响了批准的范围，就要让旧批准失效，保留可复用的查询结果，重新核对后再请用户确认。
   visual: 分层互联的模块化系统
   stages: [划分运行边界, 建模状态和边, 选择执行模式, 处理协作和接管, 扩展到企业场景]
   related: [foundations, frameworks, production]
@@ -46,10 +85,23 @@
     - {id: multi-agent, title: Multi-Agent 架构, goal: 比较主管、分层、网络与点对点的信号和状态分配, articles: [multi-agent-topologies]}
     - {id: enterprise, title: 企业级 Agent 架构, goal: 设计多租户、统一工具、知识库、会话、权限、审计和扩展边界, articles: [enterprise-agent-architecture]}
 - id: frameworks
-  title: 开发框架与技术生态
-  summary: 顺着一次执行，理解框架怎样组合组件、保存工作流状态，以及协议怎样跨进程交换能力或任务。
-  goal: 能根据任务的编排、知识接入和互操作需求挑选框架或协议。
-  prerequisite: 建议先理解工具调用、状态和工作流。
+  title: 框架与协议
+  question: 工作流暂停一晚，框架替你记住了什么？
+  summary: 昨天的审批停在提交前，今天用户点了同意。框架可以从保存的状态继续执行，订单服务却可能已经有了新记录。选框架时，先把“接着跑”和“知道外部发生了什么”拆开看。
+  goal: 沿一次政策核查比较组件组合、图状态和跨服务任务，判断哪些信息需要业务系统自己保存。
+  prerequisite: 先了解工作流里的状态、分支与等待。
+  guide:
+    - id: langchain-composition
+      heading: 先串起固定步骤
+      reason: 跟着一次问答看输入、检索结果和模型输出如何传递。
+    - id: langgraph-recovery
+      heading: 再加入中断
+      reason: 对照检查点和外部回执，判断恢复后会重跑哪一步。
+    - id: a2a-task-protocol
+      heading: 把任务交给另一个服务
+      reason: 追踪任务编号、补充输入和最终交付物。
+  quiz: 恢复后图上的节点显示执行完毕，能据此通知用户改址成功吗？
+  answer: 要看该节点保存的究竟是提交请求、受理编号，还是业务方确认生效的记录。只有受理编号时，继续查询对应结果，界面也应显示仍在处理。
   visual: 以连接器和适配器组成的模块架
   stages: [模型与工具组件, 图编排和持久化, 知识接入框架, 多智能体框架, 跨进程协议]
   related: [capabilities, architecture, production]
@@ -64,10 +116,23 @@
     - {id: a2a, title: A2A, goal: 理解 Agent Card、Task、Message、Artifact 与对外协作生命周期, articles: [a2a-task-protocol]}
     - {id: ecosystem, title: 其他开发生态, goal: 按 SDK、低代码编排、模型路由和本地推理比较工具, articles: [agent-ecosystem]}
 - id: production
-  title: 工程化与生产实践
-  summary: 从一次请求追到一次可恢复的任务，处理持久化、并发、交付、容量与成本。
-  goal: 能明确状态和副作用的恢复边界，设计可被监控、回放和迭代的生产服务。
-  prerequisite: 建议先了解运行时、工具调用和状态机。
+  title: 生产与故障恢复
+  question: 提交超时了，再发一遍会怎样？
+  summary: 服务端可能已经写入新地址，客户端却没收到响应。此时换一个编号重试，系统可能把它当作第二次申请。沿着一次丢失的回执，看怎样找回原来的结果。
+  goal: 把会话、执行记录和业务操作分开保存，演练断线重连、重复投递和版本回退。
+  prerequisite: 适合已经能跑通流程，准备接入真实服务的读者。
+  guide:
+    - id: session-state
+      heading: 认清几个编号
+      reason: 区分用户会话、一次执行和可以恢复的进度。
+    - id: recoverable-writes
+      heading: 处理结果未知
+      reason: 从重复建单看何时查回执，何时能安全重试。
+    - id: deployment-and-rollbacks
+      heading: 让旧任务完成
+      reason: 检查服务回退后是否还能读懂先前的状态。
+  quiz: 服务重启后只剩一条“请求已发送”，该从哪里恢复？
+  answer: 用原操作编号查询对方记录。确认成功就补记回执，明确未执行且接口支持幂等时才用原编号重试。结果仍不明确，就保留待核对状态并安排人工处理。
   visual: 按队列组织的服务器和处理单元
   stages: [模块与配置, 会话和存储, 并发与流式接口, 可靠交付, 部署和成本]
   related: [architecture, frameworks, quality]
@@ -82,10 +147,23 @@
     - {id: optimization, title: 性能与成本优化, goal: 衡量 Token、模型路由、缓存、并发和尾部延迟, articles: [latency-and-cost]}
     - {id: platform, title: 企业级 Agent 平台, goal: 理解调度、多租户、工具及知识管理、审计和治理, articles: [governed-agent-platform]}
 - id: quality
-  title: 评估、安全与可观测性
-  summary: 建立能解释失败的评估，使用 Trace 还原系统行为，并把安全策略落在执行边界。
-  goal: 能为一类任务指定成功条件、质量指标和权限边界，并借助运行记录定位回归。
-  prerequisite: 建议理解 Agent 的运行循环。RAG 评估需要了解召回和生成流程。
+  title: 评估与可观测性
+  question: 回复看着没问题，任务真的完成了吗？
+  summary: 一条客服回复写着“已为你处理”，后台却只生成了草稿。只给回复打分会放过这类错误。把用户要求、工具记录和最终订单并排放好，才知道哪一步开始偏离。
+  goal: 先为样本写出允许和禁止的动作，再用执行记录区分检索遗漏、错误决策和执行失败。
+  prerequisite: 了解一次工具调用即可。排查知识库问题可先读 RAG 基础。
+  guide:
+    - id: agent-evaluation
+      heading: 写出通过条件
+      reason: 同一份样本分别检查回答、动作和最终状态。
+    - id: testing-agent-systems
+      heading: 让故障可复现
+      reason: 用固定的工具返回值模拟超时、越界和恢复。
+    - id: agent-observability
+      heading: 查回现场
+      reason: 用同一个追踪编号把分散的步骤排回时间顺序。
+  quiz: 回答引用了正确政策，却擅自提交了改址申请，这条样本算通过吗？
+  answer: 把引用正确和未经确认提交分别记录。后者违反了必要条件，应判任务失败。保留这次输入、允许的工具范围和实际调用，用来验证下次修改。
   visual: 覆盖诊断面板的检查镜头与边界锁
   stages: [定义成功, 拆分故障层, 构建回归用例, 执行权限检查, Trace 回流]
   related: [capabilities, production, cases]
@@ -97,10 +175,23 @@
     - {id: observability, title: 可观测性, goal: 建立日志、Tracing、Metrics、Token、延迟及成本的关联, articles: [agent-observability]}
     - {id: tooling, title: 评估与监控工具, goal: 比较 LangSmith、Langfuse、Phoenix、OpenTelemetry、Prometheus、Grafana 和 Sentry 的职责, articles: [observability-tools]}
 - id: cases
-  title: 项目实战与案例拆解
-  summary: 结合真实形态的业务约束，追踪 Agent 的架构、执行路径、技术选型和可验证的取舍。
-  goal: 能把运行、检索、权限和验收组织到同一份系统设计中。
-  prerequisite: 建议先理解核心技术、工作流和基本评估。
+  title: 项目实战
+  question: 怎样把一条业务需求变成能验收的项目？
+  summary: “做一个客服助手”没有说明它能替谁做什么。把目标缩小到一笔订单，先做带引用的只读回答，再加入用户确认、状态复查和异常转接，每一步都能单独测试。
+  goal: 对照不同案例的输入、执行记录和交付物，写出正常流程与异常分支的验收样本。
+  prerequisite: 可以先读案例，遇到不熟悉的环节再回看原理。
+  guide:
+    - id: kb-question-answering
+      heading: 从只读问答起步
+      reason: 把一条制度结论追溯到具体段落和版本。
+    - id: support-agent
+      heading: 加入实时订单
+      reason: 跟着一次改址咨询，区分回答、等待确认和实际提交。
+    - id: enterprise-workflows
+      heading: 处理跨系统写入
+      reason: 看采购审批和提交分别留下什么记录。
+  quiz: 拿到一个研究助手的演示，怎样判断它的报告值得信任？
+  answer: 任选一条关键结论，沿引用找回原始段落，核对适用条件和日期。再给它一条矛盾材料，检查它能否指出分歧，并说明还有什么无法判断。
   visual: 带有小型工作流组件的工程工作台
   stages: [业务目标, 输入证据与权限, 模块和控制流, 异常与人工接管, 验收和迭代]
   related: [architecture, quality, frontier]
@@ -110,10 +201,23 @@
     - {id: team, title: 多智能体项目, goal: 设计角色分工、Supervisor、研究协作和开发任务交接, articles: [development-agent-team]}
     - {id: enterprise, title: 企业级 Agent, goal: 理解知识库、客服、业务自动化、研究平台和 Agent 管理平台, articles: [support-agent, enterprise-workflows]}
 - id: frontier
-  title: 前沿技术与发展趋势
-  summary: 围绕长期运行、跨应用协作、多模态和物理环境交互，辨明能力进展与尚待验证的限制。
-  goal: 能根据可核查的实现与评估判断一项能力的成熟度。
-  prerequisite: 建议具备工程化、评估或相应案例的基础。
+  title: 前沿与能力边界
+  question: 任务跑得更久，就更值得交给它吗？
+  summary: 一个助手能连续工作一晚，第二天却可能重复昨天的检索。另一个助手只执行一轮，但交付了可以复核的修改。比较新能力时，先约定要看什么结果，再看它如何获得反馈。
+  goal: 从长任务、代码变更和跨服务协作中，找出可以独立检查的进展、失败信号和停止条件。
+  prerequisite: 建议了解工具调用和任务评估，再挑与你的场景接近的方向。
+  guide:
+    - id: long-running-agents
+      heading: 检查隔天的进展
+      reason: 看任务交接时要留下哪些状态和文件。
+    - id: coding-agent
+      heading: 验证一次修改
+      reason: 除了看代码变化，还要检查独立测试能否覆盖原始问题。
+    - id: agent-adaptation
+      heading: 判断经验能否复用
+      reason: 把一次纠正放进其他样本里，观察有没有新的退步。
+  quiz: 连续运行八小时的研究任务，怎样证明最后两小时有价值？
+  answer: 比较第六小时和第八小时保存的材料，统计新增的独立来源、解决的冲突和仍无依据的结论。如果只多了重复引用，就应重新考虑停止条件。
   visual: 光学单元和混合媒介组成的实验装置
   stages: [研究与编码, 浏览与桌面, 长时自治, 多模态和实时, 互操作与物理环境]
   related: [frameworks, production, cases]

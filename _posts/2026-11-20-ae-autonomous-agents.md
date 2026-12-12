@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "自主 Agent：目标、反馈与终止的工程边界"
-description: "区分运行时间与动作自治，设计可暂停、可核查的反馈循环。"
+description: "持续运行和自行决定下一步是两种能力。沿目标、反馈和预算检查任务能否被暂停，以及何时必须主动结束。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frontier/autonomous-agents/"

@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "LangGraph 图编排：State、Node、Edge 和 Reducer 怎样协作"
-description: "以政策核查工作流解释共享状态、分支、并行更新与子图接口。"
+description: "多个节点同时更新核查结果，最后留下哪一份？沿着节点和边追踪共享状态，用合并规则解释并行更新。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frameworks/langgraph-state/"

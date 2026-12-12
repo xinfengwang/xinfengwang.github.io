@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Hierarchical：让跨层委派保留责任、权限和预算"
-description: "从跨区域核验拆出总协调者、地区主管和执行者，并追踪任务树中的局部恢复。"
+description: "总负责人把核查任务交给地区主管，预算和权限怎样往下分？沿任务树看某个地区出错后，哪些分支需要重新执行。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/architecture/hierarchical/"

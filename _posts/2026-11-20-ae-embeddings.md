@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Embedding：查询和证据为什么能在同一空间比较"
-description: "从双塔与对比学习到余弦和点积，理解向量检索的优势、盲区和选型方法。"
+description: "两种说法用词不同，为什么仍然能搜到同一段材料？从向量的训练目标读到相似度计算，再检查哪些细微差异容易被忽略。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/rag/embeddings/"

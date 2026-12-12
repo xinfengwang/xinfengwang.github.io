@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Transformer：Token 怎样通过注意力形成上下文表示"
-description: "从分词、向量、Q/K/V 读到多头、位置与前馈网络，理解常见 Decoder-only LLM。"
+description: "同一个词出现在不同句子里，模型如何利用前文判断它的含义？从分词开始，跟着一个位置的向量看它怎样选择并汇总上下文。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/capabilities/transformer/"

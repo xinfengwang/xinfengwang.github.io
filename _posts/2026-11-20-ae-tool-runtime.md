@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "工具运行时：从调用 ID、权限判定到并发与回执"
-description: "沿一次报销查询和草稿提交理解 Registry、执行器、并行边界、回填关联及恢复。"
+description: "两笔报销查询同时返回，如何避免把甲的结果交给乙？跟着执行器检查身份、参数和回执，再看提交草稿为何要多一道核对。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/capabilities/tool-runtime/"

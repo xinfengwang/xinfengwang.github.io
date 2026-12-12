@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Agent 设计范式：用任务特征决定何时路由、规划或循环"
-description: "用例子比较 Tool Calling、Router、ReAct、Plan-and-Execute、Reflection 与 Self-Correction。"
+description: "如果能提前列出所有步骤，逐轮请模型做决定有什么代价？对照路由、计划执行和边查边做的例子，找出真正需要灵活判断的那一步。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/foundations/choosing-agent-patterns/"

@@ -6,18 +6,18 @@ permalink: /archive/
 ---
 <div class="narrow-page">
   <p class="eyebrow">ARTICLES / 内容索引</p>
-  <h1>找到你现在需要的内容</h1>
-  <p class="lead">按类型查找项目拆解、工程方法、学习笔记与技术教程。第一次系统学习 Agent，可以从 <a class="text-link" href="{{ '/agent-engineering/' | relative_url }}">Agent Engineering</a> 开始。</p>
+  <h1>全部文章</h1>
+  <p class="lead">用关键词查标题和摘要，或按教程板块、笔记系列筛选。想按顺序读，可以先看<a class="text-link" href="/agent-engineering/">教程目录</a>。</p>
   <form class="article-filters" id="article-filters" hidden role="search" aria-label="筛选文章">
     <label>关键词<input id="archive-query" type="search" placeholder="标题、摘要或标签，如 RAG、失败恢复"></label>
     <label>内容类型<select id="archive-kind"><option value="">全部类型</option><option>技术教程</option><option>项目拆解</option><option>工程方法</option><option>学习笔记</option></select></label>
-    <label>主题<select id="archive-series"><option value="">全部主题</option>{% for series in site.data.series %}<option value="{{ series.id }}">{{ series.short_title }}</option>{% endfor %}</select></label>
+    <label>主题<select id="archive-series"><option value="">全部主题</option><optgroup label="系统教程">{% for topic in site.data.agent_engineering %}<option value="course-{{ topic.id }}">{{ topic.title }}</option>{% endfor %}</optgroup><optgroup label="笔记系列">{% for series in site.data.series %}<option value="{{ series.id }}">{{ series.short_title }}</option>{% endfor %}</optgroup></select></label>
     <button class="button" type="reset">清空筛选</button>
   </form>
   <p class="muted" id="archive-count" role="status" aria-live="polite">共 {{ site.posts.size }} 篇文章，按发布时间排序。</p>
   <div class="archive-list" id="archive-list">
     {% for post in site.posts %}
-    <article class="archive-entry" data-kind="{{ post.content_kind | default: '工程方法' | escape }}" data-series="{{ post.series_key | escape }}">
+    <article class="archive-entry" data-kind="{{ post.content_kind | default: '工程方法' | escape }}" data-series="{% if post.engineering_publish %}course-{{ post.engineering_topic }}{% else %}{{ post.series_key | escape }}{% endif %}">
       <div class="post-meta-row"><span class="content-kind">{{ post.content_kind | default: '工程方法' }}</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>{% if post.updated %}<span>更新 {{ post.updated | date: '%Y-%m-%d' }}</span>{% endif %}</div>
       <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
       <p>{{ post.description | default: post.subtitle | default: post.excerpt | strip_html | truncate: 140 }}</p>

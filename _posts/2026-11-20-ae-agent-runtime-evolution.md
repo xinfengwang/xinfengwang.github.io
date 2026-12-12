@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Agent Runtime 与 Agent OS：从执行循环到资源及状态管理"
-description: "解释运行时如何调度、隔离、恢复，并用 OS 类比标出能力与边界。"
+description: "把执行器称为操作系统，哪些地方说得通？从调度、隔离和任务恢复逐项比较，划清这个类比的边界。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frontier/agent-runtime-evolution/"

@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Agentic RAG：让检索成为有停止条件的决策"
-description: "设计检索路由、动态查询、证据状态和停止规则，并分析多轮何时值得。"
+description: "多查一轮究竟能补上什么？先把已有证据和缺口记下来，再决定下一次查什么、什么时候已经足够回答。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/rag/agentic-rag/"

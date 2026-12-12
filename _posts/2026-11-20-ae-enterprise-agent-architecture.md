@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "企业级 Agent 架构：用租户、任务和工具契约划定边界"
-description: "从工单问答到跨服务写入，梳理控制面、执行面、知识库、权限与审计。"
+description: "两个团队共用知识库和工具，怎样避免一方读到另一方的数据？从工单查询追到跨服务写入，逐步核对身份和责任归属。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/architecture/enterprise-agent-architecture/"

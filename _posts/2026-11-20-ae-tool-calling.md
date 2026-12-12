@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Function Calling：模型怎样提出工具动作，宿主怎样执行"
-description: "沿一次工具调用 ID，理解工具 schema、参数校验、回执关联、并行与结构化输出。"
+description: "模型说“我去查一下”，程序究竟收到了什么？跟着一次调用编号，从工具定义、参数校验走到结果回填，看看模型何时才拿到事实。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/capabilities/tool-calling/"

@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "GraphRAG：关系查询和全局主题怎样利用图结构"
-description: "区分局部图遍历与全局社区摘要，理解建图、证据回溯、评估及增量更新。"
+description: "查两个实体的关联和概括整批材料，需要走不同的路径。沿图里的关系和社区摘要往回找，看看结论能否落到原文。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/rag/graph-rag/"

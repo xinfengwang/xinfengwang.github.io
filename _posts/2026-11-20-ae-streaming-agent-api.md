@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "流式 Agent API：让任务、事件和业务回执各有入口"
-description: "用 REST、SSE 和 WebSocket 设计可断线重连、鉴权与有界订阅的任务服务。"
+description: "网页断线后任务仍在运行。把创建任务、订阅事件和查询最终结果分开设计，让重新连接的读者找回遗漏的进度。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/production/streaming-agent-api/"

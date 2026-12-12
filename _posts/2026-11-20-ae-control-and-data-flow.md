@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Agent 架构基础：把控制流与数据流分别画清楚"
-description: "从权限、状态所有权与异步执行边界出发，设计能够重放和恢复的系统。"
+description: "一份数据经过了哪些模块，谁又有权让任务往下走？把同一次执行分别画成两张图，找出丢失状态和重复执行的风险。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/architecture/control-and-data-flow/"

@@ -1,64 +1,41 @@
 ---
 layout: default
-title: Agent Engineering
-description: 从基础原理到生产级系统，系统学习 Agent 开发。沿八大板块阅读逐篇完成的技术教程。
+title: Agent 系统教程
+description: 从一条改址咨询理解 Agent 如何选择工具、核对证据和恢复任务。按八个板块学习，也可以直接查阅每个板块的三篇推荐文章。
 permalink: /agent-engineering/
 ---
 {% assign curriculum = site.posts | where: 'engineering_publish', true %}
-<div class="wide-page engineering-map">
-  <header class="roadmap-hero engineering-hero">
+<div class="journal engineering-map">
+  <header class="topic-head" id="map">
     <div>
-      <h1>Agent Engineering</h1>
-      <p class="roadmap-intro">从基础原理到生产级系统，系统掌握 Agent 开发。</p>
-      <p>从一次模型决策开始，理解工具、知识检索和执行状态，再把这些能力组织成可交付、可评估的系统。</p>
-      <div class="roadmap-actions">
-        <a class="button primary" href="{{ '/agent-engineering/foundations/' | relative_url }}">从基础理论开始</a>
-        <a class="button" href="{{ '/agent-engineering/rag/' | relative_url }}">阅读 RAG 技术专栏</a>
-      </div>
-      <p class="roadmap-stats">{{ curriculum.size }} 篇正文已发布，目录中的建设中专题会随正文更新。</p>
+      <p class="folio">AGENT ENGINEERING &nbsp; / &nbsp; {{ curriculum.size }} 篇教程</p>
+      <h1>Agent 系统教程</h1>
+      <p>“包裹发了吗？还没发的话，能改地址吗？”</p>
+      <p>这句话里有两类问题。查发货状态要读实时订单，判断能不能改址要查现行政策。如果用户接着说“帮我改一下”，还要确认改到哪里，以及怎样才算改好了。</p>
+      <p>第一次读，可以先看<a href="{{ '/agent-engineering/cases/support-agent/' | relative_url }}">客服案例</a>，再回到下方补原理。已经在做项目，可以直接看<a href="#lifecycle">改址流程的九个检查点</a>。</p>
     </div>
-    {% include engineering-cover.html image='cover' alt='玻璃计算中枢与周围独立的基础设施组件' eager=true %}
   </header>
   <section class="reading-return" data-reading-return hidden aria-label="继续阅读"></section>
-
-  <section class="roadmap-section" aria-labelledby="map">
-    <h2 id="map">知识全景</h2>
-    <p>基础理论和核心技术解释组件如何工作。架构和框架决定怎样组合组件。工程实践与质量保障贯穿部署、实战和后续演进。</p>
-    {% include engineering-cover.html image='ecosystem' alt='' %}
-    <div class="engineering-dependencies" aria-label="板块依赖关系">
-      <div class="engineering-dependency-row"><a href="{{ '/agent-engineering/foundations/' | relative_url }}">基础理论</a><span>→</span><a href="{{ '/agent-engineering/capabilities/' | relative_url }}">核心技术</a></div>
-      <div class="engineering-dependency-arrow" aria-hidden="true">↓</div>
-      <div class="engineering-dependency-row"><a href="{{ '/agent-engineering/architecture/' | relative_url }}">架构设计</a><span>→</span><a href="{{ '/agent-engineering/frameworks/' | relative_url }}">开发框架</a></div>
-      <div class="engineering-dependency-arrow" aria-hidden="true">↓</div>
-      <div class="engineering-dependency-row"><a href="{{ '/agent-engineering/production/' | relative_url }}">工程实践</a><span>↔</span><a href="{{ '/agent-engineering/quality/' | relative_url }}">评估与安全</a></div>
-      <div class="engineering-dependency-arrow" aria-hidden="true">↓</div>
-      <div class="engineering-dependency-row"><a href="{{ '/agent-engineering/cases/' | relative_url }}">项目实战</a><span>→</span><a href="{{ '/agent-engineering/frontier/' | relative_url }}">前沿技术</a></div>
-    </div>
-  </section>
-
-  <section class="roadmap-section" aria-labelledby="topics">
+  <section aria-labelledby="topics">
     <span id="deep-tutorials" class="engineering-anchor"></span>
-    <h2 id="topics">八大板块与学习顺序</h2>
-    <p>先学基础与核心能力。开始设计系统时，把架构和框架配对阅读，再用工程与评估专题检查方案。每个板块列出前置知识和后续阅读方向。</p>
-    {% include engineering-topics.html show_covers=true %}
+    <div class="rule-title"><h2 id="topics">按问题选板块</h2><a href="{{ '/agent-engineering/rag/' | relative_url }}">RAG 专栏 →</a></div>
+    {% include engineering-topics.html %}
   </section>
-
   <section class="roadmap-section" aria-labelledby="lifecycle">
     <span id="scope" class="engineering-anchor"></span><span id="full-path" class="engineering-anchor"></span>
-    <h2 id="lifecycle">Agent 开发全生命周期</h2>
-    <p>以企业政策问答为例，先约定答案必须可核对，再构建检索和生成链路。上线后发现的失败要能对应到一个待修复环节，并回到评估集。</p>
-    {% include engineering-cover.html image='lifecycle' alt='' %}
+    <div class="rule-title"><h2 id="lifecycle">改址流程的九个检查点</h2></div>
+    <p>假设仓库放行前可以申请改址。我们让助手先回答咨询，再处理用户明确要求的变更。下面每一步都可以单独拿出来测试。</p>
     <ol class="roadmap-build engineering-lifecycle">
-      <li><strong>需求分析</strong><span>明确谁在什么情境下使用系统，以及什么算任务完成。</span></li>
-      <li><strong>场景定义</strong><span>列出可回答的问题、可访问的数据和需要升级人工处理的情况。</span></li>
-      <li id="planning"><strong>架构设计</strong><span>划分模型决策、程序校验、数据权限和人工授权的责任。</span></li>
-      <li id="tools"><strong>核心能力建设</strong><span>分别验证工具、检索、记忆和上下文组装，确定模块契约。</span></li>
-      <li id="state"><strong>工作流编排</strong><span>定义任务状态、分支、循环反馈与停止条件。</span></li>
-      <li id="context"><strong>系统实现</strong><span>实现模型和工具适配、持久化、并发、幂等及回执。</span></li>
-      <li id="verification"><strong>评估与安全</strong><span>用代表性任务验证结果、权限和故障恢复，记录已知边界。</span></li>
-      <li id="release"><strong>部署上线</strong><span>按版本逐步放量，配置运行监控、回滚路径和容量限制。</span></li>
-      <li id="evaluation"><strong>监控与迭代</strong><span>根据线上轨迹找到最早的错误，把修复验证写进回归集。</span></li>
+      <li><strong>听清需求</strong><span>用户只问“能改吗”时，回答条件就可以结束。检查后台有没有误发提交请求。</span></li>
+      <li><strong>找对订单</strong><span>同一账户有两笔待发货订单时，让用户选一笔。订单号属于其他账户时，不展示订单详情。</span></li>
+      <li id="planning"><strong>划分职责</strong><span>模型理解问题，订单服务核对归属，仓库系统决定能否受理。用户确认具体的新地址。</span></li>
+      <li id="tools"><strong>核对依据</strong><span>用订单接口查当前状态，再查相应地区的有效条款。两边要能对上同一笔业务。</span></li>
+      <li id="state"><strong>等待确认</strong><span>记录订单版本和地址摘要。用户回来后若仓库已放行，就暂停原申请并说明变化。</span></li>
+      <li id="context"><strong>处理超时</strong><span>用原操作编号查回执。结果未明时显示“待核对”，保留人工接手需要的信息。</span></li>
+      <li id="verification"><strong>设计验收</strong><span>分别模拟旧政策、未确认、重复点击和响应丢失。对照回复内容与最终订单记录。</span></li>
+      <li id="release"><strong>分步开放</strong><span>先开放只读咨询，再小范围开放提交。关闭提交入口后，仍需能查询在途申请。</span></li>
+      <li id="evaluation"><strong>追查误报</strong><span>抽查助手声称成功的订单，核对实际结果。把“已受理却回复已生效”加入回归样本。</span></li>
     </ol>
-    <span id="practice" class="engineering-anchor"></span>
+    <a class="text-link" id="practice" href="{{ '/agent-engineering/cases/support-agent/' | relative_url }}">对照案例检查两条时间线 →</a>
   </section>
 </div>

@@ -8,10 +8,10 @@ description: "Wang Xinfeng 的公开项目：AI Agent 工程、科研工作台�
   <div class="projects-intro">
     <p class="eyebrow">PROJECTS / 项目索引</p>
     <h1>项目与作品</h1>
-    <p class="lead">这些项目围绕三个问题展开：Agent 如何获得可用知识，如何把计划变成受约束的执行，以及如何验证结果。项目页按问题、技术实现和公开资料组织，也保留三维交互与早期产品探索。</p>
+    <p class="lead">报告里的数字从哪儿来？设备执行前，谁来检查方案？手机两个页面都有“设置”，助手怎么找到正确的入口？这三个问题分别对应下面的科研工作台、智能家居和手机操作知识库。</p>
   </div>
 
-  <p class="project-reading-note">看 ReproLab 怎么核对一次分析的输入和产物，智能家居怎么在执行前检查状态，GUI 知识库怎么区分不同页面上名字相同的按钮。</p>
+  <p class="project-reading-note">点项目名看设计和演示，点“项目拆解”读关键取舍。每个仓库旁都标出了现有资料和运行限制。想换换口味，也可以逛逛用 Three.js 搭的雨夜便利店。</p>
 
   <section class="project-directory" aria-label="公开项目总览">
     {% for project in site.data.projects %}

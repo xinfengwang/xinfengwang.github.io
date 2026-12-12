@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "LlamaIndex 数据链路：Document、Node、索引与答案合成"
-description: "从入库到引用验收追踪数据表示、Retriever、Query Engine 和事件工作流。"
+description: "一份文档进入索引后变成许多节点，答案怎样引用回原文？从入库一直追到答案合成，检查中间表示还保留了什么。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frameworks/llamaindex-data-flow/"

@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Plan-and-Execute：让计划成为可验证的执行契约"
-description: "从多供应商比价看计划结构、依赖、局部作废和重新执行。"
+description: "比价做到一半，一家供应商的报价过期了。沿着计划中的依赖关系找到受影响的结论，保留仍然有效的工作。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/architecture/plan-and-execute/"

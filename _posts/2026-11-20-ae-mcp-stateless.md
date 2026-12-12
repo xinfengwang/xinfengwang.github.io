@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "MCP 2026-07-28：无状态请求、能力协商与旧版兼容"
-description: "比较新旧 MCP，追踪工具请求、MRTR、缓存提示、Tasks 扩展与应用层状态。"
+description: "对照两个版本的工具请求，观察能力信息和追问如何传递，再找出需要应用自己保存的任务进度。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frameworks/mcp-stateless/"

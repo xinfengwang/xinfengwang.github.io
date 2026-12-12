@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "大模型推理：Prefill、Decode、KV Cache 与采样"
-description: "理解生成首字与后续 Token 的成本、缓存的边界和 Temperature、Top-K、Top-P。"
+description: "等到第一个字和等到整段话写完，时间花在了不同地方。拆开输入处理与逐词生成，再看缓存省下了哪些计算、采样改变了什么。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/capabilities/model-inference/"

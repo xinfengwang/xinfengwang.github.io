@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Self-RAG 与 Corrective RAG：检索结果有问题时怎样纠正"
-description: "区分模型内部反思信号与外置检索评价，设计证据充分性、纠错回路和无证拒答。"
+description: "第一次检索只找到相邻主题，接下来该改写问题、补查还是停止？比较模型自身的判断和外部检查怎样触发下一轮。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/rag/corrective-retrieval/"

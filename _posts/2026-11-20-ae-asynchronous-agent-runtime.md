@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "异步与并发：从 asyncio 背压到 Worker 重投"
-description: "追踪并行查证、队列租约、截止时间与慢消费者，明确两种并发层次。"
+description: "几路查询同时发出，下游却处理不过来。跟着队列、工作进程和消费者，看等待、限速和重新投递发生在哪里。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/production/asynchronous-agent-runtime/"

@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "数据分析助手实战：从指标口径到只读 SQL 和可复算交付"
-description: "以虚构工单看板为例，追踪指标澄清、语义查询、结果验证和制品。"
+description: "工单完成率为什么和看板对不上？先核对时间范围和分母，再沿只读查询复算数字，留下别人能复查的结果。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/cases/data-analysis-assistant/"

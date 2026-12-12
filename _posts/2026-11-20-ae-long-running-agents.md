@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "长时运行 Agent：任务怎样跨会话继续推进"
-description: "区分上下文、执行状态和制品，分析阶段交接、持久化和持续自治的实际限制。"
+description: "隔天继续工作，怎样避免助手重走昨天的路？对照对话、执行状态和已交付文件，列出交接时不能丢的内容。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frontier/long-running-agents/"

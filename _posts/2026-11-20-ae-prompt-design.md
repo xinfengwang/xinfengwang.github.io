@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Prompt Engineering：把任务、示例、证据和约束组织成上下文"
-description: "理解 Zero-shot、Few-shot、角色设定、模板与回归，以及提示和权限的分工。"
+description: "把指令、例子和检索到的原文混在一起，模型很容易弄错哪些话该照做。逐步调整提示模板，再用同一批问题检查效果。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/capabilities/prompt-design/"

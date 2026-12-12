@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "具身智能与 Physical AI：感知、决策和控制怎样闭环"
-description: "以模拟桌面整理任务区分高层任务模型、连续控制、反馈与仿真迁移。"
+description: "模拟整理桌面时，模型说“拿起杯子”之后还需要哪些反馈？拆开高层决策与连续控制，再看模拟环境遗漏了什么。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frontier/physical-agents/"

@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Agent 评估：从任务成功率追到工具选择和行为边界"
-description: "将结果、动作轨迹、状态与成本分别纳入评估，建设能解释变更的固定回归集。"
+description: "回复写得很完整，后台却没有办成事。用固定样本分别核对结果、工具选择、参数和最终状态，再比较两版系统。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/quality/agent-evaluation/"

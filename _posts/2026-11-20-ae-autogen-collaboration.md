@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "AutoGen AgentChat：消息、发言人选择与团队终止"
-description: "用证据核查团队区分轮流、选择器和交接，同时说明 AutoGen 与 Microsoft Agent Framework 的版本关系。"
+description: "几位核查助手轮流发言，谁来决定换人或结束？对照轮询、选择和交接方式，再看不同框架版本下的实现差别。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frameworks/autogen-collaboration/"

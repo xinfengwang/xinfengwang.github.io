@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "企业业务工作流实战：从采购草稿到批准、提交和补偿"
-description: "用虚构采购流说明流程状态、可重试操作、异步批准与回执核对。"
+description: "采购申请从草稿走到批准，外部提交却中断了。对照流程状态与业务回执，判断该恢复、等待还是补偿。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/cases/enterprise-workflows/"

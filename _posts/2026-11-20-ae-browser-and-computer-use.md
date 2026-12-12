@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Browser Agent 与 Computer Use：从观察界面到核查结果"
-description: "比较 DOM、可访问性与视觉定位，并以已授权的只读目录核查说明验证边界。"
+description: "同一处页面信息，网页结构、无障碍树和截图分别能看到什么？用只读目录核查比较三种观察方式。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frontier/browser-and-computer-use/"

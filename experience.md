@@ -7,7 +7,7 @@ permalink: /experience/
 <div class="narrow-page experience-page">
   <p class="eyebrow">CAREER · EXPERIENCE</p>
   <h1>实习经历</h1>
-  <p class="lead">从 GUI 操作知识与路径检索，到结构化规划、执行引擎和研发 Harness，我的实习实践逐步覆盖 Agent 从获取上下文到执行、验证与迭代的关键环节。</p>
+  <p class="lead">在 vivo，我参与了手机助手的操作路径检索。到了道通科技，我开始关注模型给出的计划怎样交给程序执行。在华为，我参与了研发助手的工作流和评测，继续追问一个问题——怎样知道一次改动真的让任务完成得更好？</p>
 
 
 

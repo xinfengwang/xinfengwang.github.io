@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "LangGraph 并行与子图：superstep、Send、Command 和合流"
-description: "用地区政策核对解释动态扇出、Reducer、子图状态边界以及失败后的恢复。"
+description: "要核查的地区数在运行时才能确定，如何拆出并行任务并收齐结果？用一次地区核对跟踪分发、合并和失败恢复。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frameworks/langgraph-parallel/"

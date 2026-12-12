@@ -137,7 +137,11 @@
       button.setAttribute('aria-label',`${label}：${textOf(heading)}`);
       button.addEventListener('click',()=>open(mode,ctx,button)); control.append(button);
     }
-    heading.after(control);
+    // Place controls after the section text, outside the next section.
+    let boundary = next;
+    while (boundary && boundary.parentElement !== heading.parentElement) boundary = boundary.parentElement;
+    if (boundary && boundary !== heading) boundary.before(control);
+    else heading.parentElement.append(control);
   });
   document.querySelector('[data-whole-feedback]')?.addEventListener('click',event=>{event.preventDefault();open('feedback',makeContext(null),event.currentTarget);});
   document.getElementById('share-article')?.addEventListener('click',event=>open('share',makeContext(null),event.currentTarget));

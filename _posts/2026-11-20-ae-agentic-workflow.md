@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Agentic Workflow：从固定步骤到受控自治"
-description: "用合同核查对比流程、工具循环和动态编排，明确何时让模型决定下一步。"
+description: "核查合同有固定检查项，也会遇到意外条款。逐步比较预设流程和自主查询，找出允许模型临时改变路线的地方。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frontier/agentic-workflow/"

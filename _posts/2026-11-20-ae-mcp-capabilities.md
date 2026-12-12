@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "MCP 能力模型：Tools、Resources、Prompts、Roots 与 Sampling"
-description: "以 2025-11-25 为例解释能力方向，并对照 2026-07-28 的补问和弃用规则。"
+description: "读取资料、选择提示模板、请求模型采样，分别由哪一方发起？沿消息方向读懂能力声明，再对照版本变化。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frameworks/mcp-capabilities/"

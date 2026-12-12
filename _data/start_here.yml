@@ -1,0 +1,24 @@
+- id: support-agent
+  label: 案例精读
+  title: 用户问“能改地址吗”，助手该做到哪一步？
+  note: 查完订单时，包裹还在仓库。等用户填好地址，仓库已经放行。把这几分钟拆成两条时间线，就能看到哪一次确认失效了，以及客服此时应该怎样回复。
+  more: /agent-engineering/cases/
+  next: 更多实战案例
+- id: what-is-an-agent
+  label: 入门
+  title: 会调用工具，就算是 Agent 了吗？
+  note: 聊天机器人、固定流程和 Agent 都能查物流。试着把物流返回值换成“没有扫描记录”，再看谁决定接下来是查承运商、请用户补充信息，还是结束任务。
+  more: /agent-engineering/foundations/
+  next: 基础与运行循环
+- id: rag-evaluation
+  label: 检索排查
+  title: 搜到了正确的文档，为什么答案还是错的？
+  note: 原文写着“超过五万元需要财务复核”，回答却变成了三万元。数字是扫描时认错了，检索时混入了旧版，还是模型读对了又写错了？把这几个环节逐一查清。
+  more: /agent-engineering/rag/
+  next: RAG 系列目录
+- id: recoverable-writes
+  label: 生产实践
+  title: 工单提交超时，再点一次会不会创建两张？
+  note: 服务端写入成功，返回的消息却丢了。对客户端来说，这和请求根本没发出去看起来一样。跟着同一笔操作的编号，看看怎样查回结果，又怎样避免重复提交。
+  more: /agent-engineering/production/
+  next: 生产与故障恢复

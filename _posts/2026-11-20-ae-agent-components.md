@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Agent 核心架构：模型、上下文、状态、记忆与环境怎么分工"
-description: "看运行时如何组合模型和工具，并区分对话、任务快照、长期记忆以及外部业务事实。"
+description: "用户说“还是上次那一单”，程序该翻聊天记录、查任务进度，还是重新调订单接口？先分清每种信息由谁保管、何时会过期。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/foundations/agent-components/"

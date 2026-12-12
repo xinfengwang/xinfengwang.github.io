@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "有状态 Workflow：从顺序、分支与合流到等待恢复"
-description: "用报销核验演算状态机、并行写入、分支契约和检查点恢复。"
+description: "两项报销核验并行结束，一项通过、另一项缺材料。跟着状态变化，看流程怎样等待、合并结果并从中断处继续。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/architecture/stateful-workflows/"

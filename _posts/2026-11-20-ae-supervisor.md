@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Supervisor：把分派、结果整合与终止交给协调者"
-description: "用支持工单解释能力匹配、任务回执、冲突处理和主管故障转移。"
+description: "一个工单交给多人处理后，谁来判断材料齐了？跟着主管分派、收回结果和处理冲突，再看主管中断后如何交接。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/architecture/supervisor/"

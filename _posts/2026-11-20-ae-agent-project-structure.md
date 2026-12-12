@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Agent 项目分层：把业务规则、编排和外部适配器拆开"
-description: "用政策核查服务的最小目录理解依赖方向、启动配置、版本和测试边界。"
+description: "一换模型就要改业务规则，问题出在哪里？从一个小型政策服务的目录入手，给配置、编排、规则和外部接口分工。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/production/agent-project-structure/"

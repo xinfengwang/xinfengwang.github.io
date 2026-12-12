@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "性能与成本：用关键路径、Token 预算和模型路由定位瓶颈"
-description: "通过固定任务对照首 Token、P95、缓存命中和每个成功任务的成本。"
+description: "首字出现更快，为什么整项任务反而变慢？对照并行步骤、缓存和模型选择，把延迟与每个成功任务的成本一起算清。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/production/latency-and-cost/"

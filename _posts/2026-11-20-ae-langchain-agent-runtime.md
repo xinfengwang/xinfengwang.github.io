@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "LangChain v1 Agent：工具循环、中间件与 LangGraph 的边界"
-description: "通过 create_agent 的模型和工具回执解释消息、钩子、运行上下文及下沉到自定义图的时机。"
+description: "从一次工具返回看 create_agent 如何进入下一轮。对照中间件能干预的位置，判断什么时候需要自定义工作流。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frameworks/langchain-agent-runtime/"

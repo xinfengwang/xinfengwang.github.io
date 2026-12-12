@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Contextual Retrieval：让短片段带着它的文档语境进入索引"
-description: "理解入库时补充上下文的机制，区分检索文本与可作为事实依据的原文。"
+description: "片段里只写了“本办法”，单独搜索很难知道它指哪份文件。试着在入库时补上背景，同时保留可以原样引用的正文。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/rag/contextual-indexing/"

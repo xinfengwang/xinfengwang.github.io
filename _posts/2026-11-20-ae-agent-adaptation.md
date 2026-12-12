@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "记忆演进与自我改进：从反馈到可回滚的版本"
-description: "区分会话适应、持久记忆、策略更新与训练，解释可追踪反馈的晋升规则。"
+description: "用户纠正了一次回答，怎样判断这条经验能否留给以后？从临时记忆到策略更新，逐步检查效果和回退方式。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frontier/agent-adaptation/"

@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "部署与回滚：镜像、工作流状态和数据版本怎样一起演进"
-description: "从 CI 构建到 Kubernetes 滚动更新和灰度门禁，说明长任务与独立模型服务怎样交付。"
+description: "发布新版本时还有审批没结束，旧任务该由谁接手？一起检查服务镜像、工作流状态和数据格式能否安全回退。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/production/deployment-and-rollbacks/"

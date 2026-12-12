@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "状态与会话：分清 Session、Thread、Run 和 Checkpoint"
-description: "沿两次对话和一次审批暂停理解状态归属、版本竞争与断点恢复。"
+description: "用户开了两次对话，中间还有一笔审批没结束。顺着几种编号找到应该恢复的任务，避免新消息覆盖旧进度。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/production/session-state/"

@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "混合检索：让词法匹配和向量召回互补"
-description: "通过候选并集、RRF 与加权融合理解排名机制，识别截图中看不到的候选截断和分数失配。"
+description: "关键词检索找到了编号，向量检索找到了同义说法。用两份候选名单演算排名融合，看看哪些结果在合并前就被截掉了。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/rag/hybrid-search/"

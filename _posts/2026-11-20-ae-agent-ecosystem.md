@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Agent 生态选型：SDK、检索管道和低代码编排分别适合什么"
-description: "把同一企业问答任务交给不同生态，比较状态、类型约束、连接器与上线成本。"
+description: "把同一项企业问答需求放进几套工具里，对比接入数据、保留状态、调试错误和部署时各要自己补多少代码。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frameworks/agent-ecosystem/"

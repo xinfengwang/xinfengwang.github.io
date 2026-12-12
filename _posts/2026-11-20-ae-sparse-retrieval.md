@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "稀疏检索：从倒排索引到 BM25"
-description: "解释词项、文档频率、饱和与长度归一化，并处理中文分词、产品编号和同义词。"
+description: "一串产品编号，有时比整句描述更能定位文档。沿倒排表追踪 BM25 的打分过程，看分词、词频和文档长度怎样改变排名。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/rag/sparse-retrieval/"

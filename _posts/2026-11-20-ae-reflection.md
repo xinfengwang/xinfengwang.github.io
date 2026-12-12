@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Reflection：让问题可诊断，修改可验证"
-description: "用一次引用修订区分自评、外部反馈和确定性验证。"
+description: "一句话引用错了，模型自己再读一遍能发现吗？比较自评、读者反馈和原文核对，给修改加上可验证的条件。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/architecture/reflection/"

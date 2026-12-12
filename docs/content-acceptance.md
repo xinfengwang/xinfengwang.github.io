@@ -164,7 +164,7 @@
 - [企业业务工作流实战：从采购草稿到批准、提交和补偿](../_posts/2026-11-20-ae-enterprise-workflows.md)
 - [记忆助手实战：一条偏好怎样写入、读取和撤回](../_posts/2026-11-20-ae-memory-assistant.md)
 - [研究助手实战：从问题拆解到可核查报告](../_posts/2026-11-20-ae-research-assistant.md)
-- [客服 Agent 实战：政策证据、订单状态与人工接管](../_posts/2026-11-20-ae-support-agent.md)
+- [客服 Agent 实战：用户问“能改地址吗”，助手该做到哪一步？](../_posts/2026-11-20-ae-support-agent.md)
 
 **深化**
 

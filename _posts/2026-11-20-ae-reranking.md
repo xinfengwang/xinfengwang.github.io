@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Rerank：召回之后，怎样判断哪条证据能回答问题"
-description: "用 Bi-Encoder 和 Cross-Encoder 的计算差异理解两阶段检索，设计候选、重排和上下文预算。"
+description: "正确条款排在第十位，模型却只能读前三段。比较召回和重排怎样计算相关性，判断该扩大候选范围，还是花时间重新排序。"
 date: "2026-11-20 12:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/rag/reranking/"

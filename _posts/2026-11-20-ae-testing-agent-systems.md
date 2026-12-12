@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Agent 测试体系：从可控回执到长任务故障演练"
-description: "以政策核查和草稿提交为例，设计单元、集成、端到端和回归的分层验收。"
+description: "让工具稳定地返回缺证、超时或重复回执。看看哪些错误用单元测试就能拦住，哪些必须把整条长任务跑一遍。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/quality/testing-agent-systems/"

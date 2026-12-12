@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Coding Agent：从仓库理解到候选补丁与独立验证"
-description: "用维护类改动解释状态、工具边界、反馈循环和软件工程基准。"
+description: "从一次代码维护任务看助手如何理解仓库、提出补丁，再用独立于修改过程的检查验证它有没有修对。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frontier/coding-agent/"

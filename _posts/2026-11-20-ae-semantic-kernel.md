@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Semantic Kernel：把业务服务暴露为可信的 Plugin 和 Function"
-description: "从 .NET 核心对象、插件、提示词、过滤器到 Process，说明 Agent 的运行边界和迁移路径。"
+description: "已有的 .NET 服务怎样交给模型调用？从函数注册到过滤器和业务流程，逐步确认哪些判断依然留在应用里。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/frameworks/semantic-kernel/"

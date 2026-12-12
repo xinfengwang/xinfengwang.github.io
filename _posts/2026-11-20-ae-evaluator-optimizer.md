@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Evaluator–Optimizer：用独立评分组织有界改进"
-description: "将引文质量、业务硬门槛和改进预算分开，比较反馈循环与单次反思。"
+description: "一份报告经过几次修改，得分提高了，引用却仍然无效。把必须通过的检查和可优化的评分拆开，给修改轮数设限。"
 date: "2026-11-20 18:00:00 +0800"
 category: "Tech"
 permalink: "/agent-engineering/architecture/evaluator-optimizer/"
