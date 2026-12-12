@@ -128,34 +128,7 @@
   .article-body h3 { font-size:20px }
 }
 
-/* Each volume has a single introduction and direct links to its chapters. */
-.volumes { max-width:1050px; margin-inline:auto }
-.volume-header { padding-bottom:34px; max-width:42em }
-.volume-header p { margin-top:14px; font-size:17px }
-.volume { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0,1.95fr); gap:7%; border-top:1px solid var(--line); padding:38px 0 }
-.volume { position:relative }
-.volume > span,.compact-volumes > span { display:block; position:absolute; height:0 }
-.volume-intro h2 { display:flex; flex-direction:column; font:700 clamp(22px,2vw,27px)/1.5 Georgia,"Noto Serif SC","Songti SC",SimSun,serif }
-.volume-intro h2 span { font:italic 21px Georgia,serif; margin-bottom:10px; color:var(--accent) }
-.volume-intro p,.volume-articles p { margin-top:10px; font-size:15px }
-.volume-articles { list-style:none; padding:0; margin:0 }
-.volume-articles li+li { border-top:1px solid var(--line) }
-.volume-articles a { display:grid; grid-template-columns:18px minmax(0,1fr); gap:12px; padding:18px 0 }
-.volume-articles li:first-child a { padding-top:0 }
-.volume-articles li:last-child a { padding-bottom:0 }
-.chapter-no { color:var(--muted); font:italic 17px/1.7 Georgia,serif }
-.volume-articles h3 { font-size:19px; line-height:1.55 }
-.volume-articles p { color:var(--muted); line-height:1.85; margin-top:6px }
-.volume-articles a:hover { text-decoration:none }
-.volume-articles a:hover h3 { text-decoration:underline; text-underline-offset:5px }
-.compact-volumes { max-width:none }
-.compact-volumes .volume { padding:32px 0; grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) }
-.compact-volumes .volume:first-of-type { border-top:none }
-.compact-volumes .volume-intro h2 { flex-direction:row; gap:15px; align-items:baseline }
-.compact-volumes .volume-intro h2 span { margin-bottom:0 }
-.compact-volumes .volume-articles h3 { font-size:18px; font-weight:550 }
-.compact-volumes .volume-articles a { padding:13px 0 }
-.volume-end { padding-top:18px; border-top:1px solid var(--line); color:var(--accent) }
+/* Series pages and chapter navigation */
 .volume-reader .article-header h1 { text-wrap:balance; font-size:clamp(26px,3.1vw,40px); line-height:1.42 }
 .volume-reader .legacy-anchor { height:0; margin:0 }
 .volume-reader .volume-location,.volume-end-nav>a { color:var(--accent); font-size:15px; font-weight:600 }
@@ -166,7 +139,7 @@
 .volume-reader .toc nav { margin-top:8px }
 .volume-reader .toc nav a { font-size:14px; padding:7px 0 }
 .volume-end-nav { margin-top:32px; border-top:2px solid var(--ink); padding:18px 0 0 }
-.volume-end-nav ol { margin:10px 0; padding-left:1.3em }
+.volume-end-nav ol { margin:10px 0; list-style:none; padding-left:0 }
 .volume-end-nav li { padding:7px 0 7px 4px }
 .volume-end-nav li::marker { color:var(--muted); font-family:Georgia,serif }
 .volume-end-nav li a { color:var(--muted) }
@@ -177,15 +150,43 @@
 .note-list .engineering-series h3 { margin-top:20px }
 .note-list .engineering-series>.text-link { display:block; margin:8px 0 12px }
 .note-list .lesson-check { margin-top:32px }
-@media(max-width:820px) {
-  .volumes .volume { grid-template-columns:minmax(0,1fr); gap:18px; padding:25px 0 }
-  .volume-intro h2 { flex-direction:row; gap:12px; align-items:baseline }
-  .volume-intro h2 span { margin:0; font-size:18px }
-  .volume-intro p { margin-top:8px }
-  .volume-articles a { gap:8px; padding:14px 0 }
-  .volumes .volume-articles h3 { font-size:17px; text-wrap:balance }
-  .compact-volumes .volume-articles a { padding:10px 0 }
-  .compact-volumes .volume-articles li:first-child a { padding-top:0 }
-  .volume-header { padding-bottom:22px }
-  .volume-header p { font-size:16px }
+:root:not([data-theme="dark"]):has(.development,.volume-reader) { --bg:#fff; --ink:#383e46; --line:#e7e9ec; --muted:#555e6a; --accent:#27658a }
+.development .mast { margin-bottom:20px; grid-template-columns:1.5fr 1fr }
+.development .mast figure img { aspect-ratio:2.05 }
+.development .mast h1+p { max-width:34em }
+.series-intro { padding-bottom:24px }
+.series-intro h1 { font-size:clamp(29px,3vw,39px) }
+.series-intro p { margin-top:9px; font-size:17px }
+.development-feed { border-top:1px solid var(--line); scroll-margin-top:80px }
+.development-feed span[id] { position:absolute; scroll-margin-top:85px }
+.chapter-preview { padding:30px 0 36px; border-bottom:1px solid var(--line) }
+.chapter-link { display:block }
+.journal .chapter-link:hover { text-decoration:none; color:inherit }
+.chapter-preview h2 { font:750 clamp(26px,2.55vw,34px)/1.4 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; text-wrap:balance; letter-spacing:-.015em }
+.chapter-link:hover h2,.chapter-link:focus-visible h2 { color:var(--accent) }
+.chapter-preview p[lang] { font:300 20px/1.5 "Segoe UI",sans-serif; margin:5px 0 10px }
+.chapter-preview .chapter-description { color:var(--muted); font-size:18px; font-style:italic; line-height:1.68; text-wrap:pretty }
+.chapter-credit { display:flex; flex-wrap:wrap; align-items:baseline; margin-top:5px; color:var(--muted); font:italic 19px/1.6 Georgia,serif; gap:0 14px }
+.chapter-credit a { color:var(--ink); text-decoration:underline; text-underline-offset:3px }
+.chapter-credit time::before,.chapter-credit time::after { content:"|"; font-style:normal; color:color-mix(in srgb,var(--muted) 60%,transparent) }
+.chapter-credit time::before { margin-right:12px }
+.chapter-credit time::after { margin-left:12px }
+.chapter-credit>span:last-of-type,.chapter-credit button { font:16px/1.65 "Microsoft YaHei",sans-serif }
+.chapter-credit button { background:none; color:inherit; border:0; padding:0; cursor:pointer }
+.chapter-credit button:hover { color:var(--accent); text-decoration:underline }
+.more-writing { display:inline-block; margin-top:26px; color:var(--accent) }
+.volume-reader .article-header .article-subtitle { margin:0 0 12px; font-weight:350; color:var(--muted) }
+
+@media(max-width:760px) {
+  .development .mast { grid-template-columns:1fr }
+  .development .mast figure img { aspect-ratio:2.7 }
+  .series-intro p,.chapter-preview .chapter-description { font-size:16px; line-height:1.82 }
+  .chapter-preview { padding:23px 0 26px }
+  .chapter-preview h2 { font-size:clamp(21px,5.7vw,26px) }
+  .chapter-preview p[lang] { font-size:17px; line-height:1.4 }
+  .chapter-credit { font-size:16px; column-gap:10px; margin-top:9px }
+  .chapter-credit time::after { display:none }
+  .chapter-credit { display:grid; grid-template-columns:auto 1fr; justify-items:start }
+  .chapter-credit>span:last-of-type,.chapter-credit button { font-size:14px }
+  .chapter-credit>span:last-of-type { margin-right:8px }
 }

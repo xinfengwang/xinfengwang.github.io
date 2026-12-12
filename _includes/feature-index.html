@@ -1,21 +1,23 @@
 {% for group in site.data.collections_guide %}
-<section class="volume" id="{{ group.id }}" aria-labelledby="title-{{ group.id }}">
-  {% unless include.compact %}{% for anchor in group.anchors %}<span id="{{ anchor }}"></span>{% endfor %}{% endunless %}
-  <div class="volume-intro">
-    <h2 id="title-{{ group.id }}"><span>0{{ forloop.index }}</span>{{ group.title }}</h2>
-    <p>{{ group.intro }}</p>
-  </div>
-  <ol class="volume-articles">
-    {% for address in group.articles %}
-      {% assign story = site.posts | where: 'url', address | first %}
-      <li><a href="{{ address | relative_url }}">
-        <span class="chapter-no">{{ forloop.index }}</span>
-        <div>
-          <h3>{{ story.title | escape }}</h3>
-          {% unless include.compact %}<p>{{ story.description | escape }}</p>{% endunless %}
-        </div>
-      </a></li>
-    {% endfor %}
-  </ol>
+<section class="development-feed" id="{{ group.id }}" aria-label="{{ group.title }}系列文章">
+  {% for anchor in group.anchors %}<span id="{{ anchor }}"></span>{% endfor %}
+  {% for address in group.articles %}
+    {% assign story = site.posts | where: 'url', address | first %}
+    <article class="chapter-preview">
+      {% for anchor in story.legacy_sections %}<span id="{{ anchor }}"></span>{% endfor %}
+      <a class="chapter-link" href="{{ story.url | relative_url }}" aria-labelledby="chapter-{{ forloop.index }}">
+        <h2 id="chapter-{{ forloop.index }}">{{ story.title | escape }}</h2>
+        <p lang="en">{{ story.subtitle | escape }}</p>
+        <p class="chapter-description">{{ story.description | escape }}</p>
+      </a>
+      <footer class="chapter-credit">
+        <span>Posted by <a href="{{ '/about/' | relative_url }}" rel="author">王新峰</a></span>
+        <time lang="en" datetime="{{ story.date | date_to_xmlschema }}">{{ story.date | date: "%B %-d, %Y" }}</time>
+        <span>阅读{% include reading-time.html body=story.content compact=true %}</span>
+        <button type="button" data-copy-article="{{ story.url | absolute_url }}" hidden>分享</button>
+      </footer>
+    </article>
+  {% endfor %}
 </section>
 {% endfor %}
+<script defer src="{{ '/assets/js/share-chapter.js' | relative_url }}"></script>

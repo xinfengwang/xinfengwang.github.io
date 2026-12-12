@@ -45,7 +45,7 @@ layout: default
       {% endif %}
       <h1>{{ page.title }}</h1>
       {% if page.engineering_publish %}<p class="course-lead">{{ page.description | escape }}</p>{% endif %}
-      {% if page.subtitle and volume == nil %}<p class="article-subtitle">{{ page.subtitle }}</p>{% endif %}
+      {% if page.subtitle %}<p class="article-subtitle">{{ page.subtitle }}</p>{% endif %}
       <div class="article-meta">{% if chapter_position %}本板块第 {{ chapter_position }} / {{ chapter_count }} 篇 · {% endif %}王新峰 · {{ page.date | date: "%Y-%m-%d" }}{% if page.updated %} · 更新于 {{ page.updated }}{% endif %} · {% include reading-time.html body=content %}</div>
     </header>
 

@@ -1,24 +1,10 @@
-- id: execution
-  title: Agent 如何执行任务
-  intro: 从一句“帮我列一张发版清单”开始。先让助手自己查手册，再让它等人确认。等任务需要分给几个助手时，再看谁负责收尾。
-  anchors: [map, planning, tools, state, scope, full-path]
+- id: development
+  title: Agent 开发
+  anchors: [map, scope, full-path]
   articles:
-    - /2026/11/18/build-a-document-agent/
-    - /agent-engineering/document-workflow/
-    - /2026/11/19/agent-orchestration-after-delegation/
-- id: knowledge
-  title: 知识检索与记忆
-  intro: 旧手册里的规定昨天还对，今天就错了。跟着一条规定，从文档入库一路追到模型引用，再看项目改版后，哪些经验还能用。
-  anchors: [context, deep-tutorials]
-  articles:
-    - /agent-engineering/handbook-index/
-    - /2026/11/18/document-agent-context/
-    - /2026/11/19/coding-agent-project-ontology/
-- id: reliability
-  title: 故障恢复与上线
-  intro: 草稿已经保存，页面却还在转圈。把进程停在最容易出错的时刻，看看怎样恢复这笔操作，再把它变成下一次发布前的检查。
-  anchors: [lifecycle, verification, release, evaluation, practice]
-  articles:
-    - /2026/11/18/document-agent-durable-write/
-    - /2026/11/18/document-agent-regression/
-    - /2026/11/18/document-agent-release/
+    - /agent-engineering/system-design/
+    - /agent-engineering/agent-loop/
+    - /agent-engineering/tool-design/
+    - /agent-engineering/agent-context/
+    - /agent-engineering/orchestration/
+    - /agent-engineering/evaluation-deployment/

@@ -1,13 +1,13 @@
 ---
 layout: default
 ---
-<div class="journal">
+<div class="journal development">
   <header class="mast">
     <div>
       <p class="byline">Wang Xinfeng</p>
       <h1>王新峰的技术博客</h1>
-      <p>我在这里记录自己做 AI Agent 时遇到的问题。助手从哪儿找答案，什么时候该等人确认，出错后又该从哪一步接着做？我会结合代码和案例，把这些选择的来龙去脉写下来。</p>
-      <div class="mast-links"><a href="{{ '/reading-guide/' | relative_url }}">第一次来，从这里读 →</a><a href="{{ '/archive/' | relative_url }}">浏览全部文章</a></div>
+      <p>大模型能回答问题，怎样让它用上工具、办成一件事？我用一个日程助手的例子，讲解从设计到上线的 Agent 开发过程。</p>
+      <div class="mast-links"><a href="{{ '/reading-guide/' | relative_url }}">阅读指南 →</a><a href="{{ '/archive/' | relative_url }}">浏览全部文章</a></div>
     </div>
     <figure>
       <img src="{{ '/assets/img/shenzhen-bay.jpg' | relative_url }}" alt="深圳湾公园树荫下的行人和在海边眺望远山的人们" width="1340" height="893" fetchpriority="high">
@@ -15,13 +15,8 @@ layout: default
     </figure>
   </header>
   <section class="reading-return" data-reading-return hidden aria-label="继续阅读"></section>
-  <section class="volumes compact-volumes" id="agent-knowledge-map" aria-label="系列文章">
-    <div class="rule-title"><h2 id="start">系列文章</h2><a href="{{ '/agent-engineering/' | relative_url }}">阅读导览 →</a></div>
-    <span id="essays"></span>
-    {% include feature-index.html compact=true %}
-  </section>
-  <section class="workbench" aria-labelledby="selected-projects">
-    <div class="rule-title"><h2 id="selected-projects">项目拆解</h2><a href="{{ '/projects/' | relative_url }}">全部项目与源码 →</a></div>
-    <div>{% for project in site.data.projects %}{% if project.featured %}<a href="{{ project.article | relative_url }}"><h3>{{ project.name }} ↗</h3><p>{{ project.focus | default: project.summary }}</p></a>{% endif %}{% endfor %}</div>
-  </section>
+  <div id="agent-knowledge-map"><span id="start"></span><span id="essays"></span>
+    {% include feature-index.html %}
+  </div>
+  <a class="more-writing" id="selected-projects" href="{{ '/projects/' | relative_url }}">查看项目与源码 →</a>
 </div>

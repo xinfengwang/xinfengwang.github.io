@@ -843,7 +843,12 @@
         "reason": "共同主题：Badcase、Evaluation"
       }
     ],
-    "backlinks": []
+    "backlinks": [
+      {
+        "url": "/agent-engineering/agent-context/",
+        "title": "Agent 开发（04）：上下文、检索与记忆"
+      }
+    ]
   },
   "/2026/09/15/rag-basics/": {
     "source_sha256": "62881175e001d1e28bba0c60f1a39ae2e26c69237919842e31950d790675f7e1",
@@ -2609,6 +2614,96 @@
   },
   "/agent-engineering/foundations/what-is-an-agent/": {
     "source_sha256": "36be5db8b06cdf34d22be9b46651e6a2658b2e24693d9ec806851cfc7bec6324",
+    "related": [],
+    "backlinks": []
+  },
+  "/agent-engineering/agent-context/": {
+    "source_sha256": "cbb33f3639119f806f59eb8e35a80b0f2258b97843d8efc44349f07dc129540e",
+    "related": [
+      {
+        "url": "/2026/09/15/rag-badcase-debugging/",
+        "title": "RAG Badcase：知识库有答案却检索不到，怎么排查？",
+        "reason": "本文引用的延伸阅读"
+      },
+      {
+        "url": "/2026/09/08/rag-for-agent-planning/",
+        "title": "Agent Planning 的 RAG，为什么和普通问答 RAG 不一样？",
+        "reason": "共同主题：RAG"
+      },
+      {
+        "url": "/2026/09/13/context-engineering-workspace-codebase/",
+        "title": "Context Engineering：Workspace 与 Codebase 应该怎么分？",
+        "reason": "共同主题：RAG"
+      }
+    ],
+    "backlinks": []
+  },
+  "/agent-engineering/agent-loop/": {
+    "source_sha256": "488e65698388ef3d72d4fa7dc93fb8e970583910ac00cdaa48e24d786b7c5699",
+    "related": [
+      {
+        "url": "/agent-engineering/system-design/",
+        "title": "Agent 开发（01）：从需求到系统架构",
+        "reason": "这篇文章引用了本文"
+      }
+    ],
+    "backlinks": [
+      {
+        "url": "/agent-engineering/system-design/",
+        "title": "Agent 开发（01）：从需求到系统架构"
+      }
+    ]
+  },
+  "/agent-engineering/evaluation-deployment/": {
+    "source_sha256": "32030d31253d26ea8ac5ace31e52de409381799ceabce5995f7adcc2549220ab",
+    "related": [
+      {
+        "url": "/agent-engineering/system-design/",
+        "title": "Agent 开发（01）：从需求到系统架构",
+        "reason": "本文引用的延伸阅读"
+      }
+    ],
+    "backlinks": []
+  },
+  "/agent-engineering/orchestration/": {
+    "source_sha256": "708840e88fcd97ba3fad6ea166947e12d52ce28171438bb2ac0797e92f1c816e",
+    "related": [
+      {
+        "url": "/agent-engineering/system-design/",
+        "title": "Agent 开发（01）：从需求到系统架构",
+        "reason": "共同主题：工作流"
+      }
+    ],
+    "backlinks": []
+  },
+  "/agent-engineering/system-design/": {
+    "source_sha256": "890443744c3180de1f7dc5d5db89c5b2c20c95d21acf58f609ab72e49b23b17b",
+    "related": [
+      {
+        "url": "/agent-engineering/agent-loop/",
+        "title": "Agent 开发（02）：模型接入与执行循环",
+        "reason": "本文引用的延伸阅读"
+      },
+      {
+        "url": "/agent-engineering/evaluation-deployment/",
+        "title": "Agent 开发（06）：评估、调试与上线",
+        "reason": "这篇文章引用了本文"
+      },
+      {
+        "url": "/agent-engineering/orchestration/",
+        "title": "Agent 开发（05）：任务规划与工作流编排",
+        "reason": "共同主题：工作流"
+      }
+    ],
+    "backlinks": [
+      {
+        "url": "/agent-engineering/evaluation-deployment/",
+        "title": "Agent 开发（06）：评估、调试与上线"
+      }
+    ]
+  },
+  "/agent-engineering/tool-design/": {
+    "source_sha256": "247a22d5d9674103278699281abebfa58476b509787b0661573253b1f110d4c4",
     "related": [],
     "backlinks": []
   },

@@ -22,7 +22,7 @@ permalink: /about/
   <p class="muted">项目页标明公开资料与当前边界；方法文章用于说明设计思路，具体实现范围以仓库资料为准。</p>
 
   <h2>这个博客记录什么</h2>
-  <p>想看具体实现，可以从 ReproLab 和智能家居项目开始。想按顺序学 Agent 开发，可以先读<a class="text-link" href="/reading-guide/">阅读指南</a>，跟着一个文档助手看完整的处理过程。</p>
+  <p>想看具体实现，可以从 ReproLab 和智能家居项目开始。想按顺序学 Agent 开发，可以先读<a class="text-link" href="/reading-guide/">阅读指南</a>，从一个日程助手的需求出发，了解模型、工具和执行程序如何配合。</p>
   <p><a class="text-link" href="{{ '/projects/' | relative_url }}">浏览项目与作品 →</a> · <a class="text-link" href="{{ '/agent-engineering/' | relative_url }}">阅读系列文章 →</a> · <a class="text-link" href="{{ '/experience/' | relative_url }}">完整实习经历 →</a></p>
   <h2>实习与工程经历</h2>
   <div class="timeline">

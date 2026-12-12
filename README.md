@@ -8,4 +8,4 @@ Jekyll / GitHub Pages 技术博客。
 
 深度教程写作见[文章规范](scripts/engineering-writing.md)和[可复用文章模板](scripts/templates/engineering-article.md)。专题的已有内容、缺口、问答状态与建设顺序见[知识覆盖清单](scripts/engineering-content-map.md)。
 
-首页和系列文章共用 `_data/collections_guide.yml`。每组文章按固定链接排序，随笔和实验可以放在同一组里。旧的专题页保留供查阅，新增文章会自动进入归档和全文搜索。
+首页和系列文章共用 `_data/collections_guide.yml`。Agent 开发按固定链接排序，预览使用文章的中英文标题、导读和日期。旧的专题页保留供查阅，新增文章会自动进入归档和全文搜索。
