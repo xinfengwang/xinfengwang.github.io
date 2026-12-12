@@ -22,8 +22,8 @@ permalink: /about/
   <p class="muted">项目页标明公开资料与当前边界；方法文章用于说明设计思路，具体实现范围以仓库资料为准。</p>
 
   <h2>这个博客记录什么</h2>
-  <p>想看具体实现，可以从 ReproLab 和智能家居项目开始。想按顺序学 Agent 开发，可以先读<a class="text-link" href="/reading-guide/">阅读指南</a>，跟着一个改址咨询看完整的处理过程。</p>
-  <p><a class="text-link" href="{{ '/projects/' | relative_url }}">浏览项目与作品 →</a> · <a class="text-link" href="{{ '/agent-engineering/' | relative_url }}">阅读系统教程 →</a> · <a class="text-link" href="{{ '/experience/' | relative_url }}">完整实习经历 →</a></p>
+  <p>想看具体实现，可以从 ReproLab 和智能家居项目开始。想按顺序学 Agent 开发，可以先读<a class="text-link" href="/reading-guide/">阅读指南</a>，跟着一个文档助手看完整的处理过程。</p>
+  <p><a class="text-link" href="{{ '/projects/' | relative_url }}">浏览项目与作品 →</a> · <a class="text-link" href="{{ '/agent-engineering/' | relative_url }}">阅读系列文章 →</a> · <a class="text-link" href="{{ '/experience/' | relative_url }}">完整实习经历 →</a></p>
   <h2>实习与工程经历</h2>
   <div class="timeline">
     <div class="timeline-item"><div class="timeline-date">2026.07 — 2026.10</div><div><h3>华为 · AI 应用开发实习生</h3><p>参与 Agent Harness 的工作流编排、状态管理、上下文工程与评测体系建设。关注状态机、Manager Agent、工具约束、验证闭环与 Benchmark 驱动迭代。</p></div></div>

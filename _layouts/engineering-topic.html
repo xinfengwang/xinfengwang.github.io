@@ -6,38 +6,26 @@ layout: default
 <div class="journal engineering-map">
   <header class="topic-head">
     <div>
-      <a class="folio" href="{{ '/agent-engineering/#topics' | relative_url }}">← 系统教程 &nbsp; / &nbsp; {{ lessons.size }} 篇</a>
+      <a class="folio" href="{{ '/agent-engineering/#topics' | relative_url }}">← 系列文章 &nbsp; / &nbsp; {{ lessons.size }} 篇</a>
       <h1>{{ topic.title }}</h1>
       <h2>{{ topic.question }}</h2>
       <p>{{ topic.summary }}</p>
       <p>{{ topic.goal }}</p>
     </div>
   </header>
-  <section aria-labelledby="topic-path">
-    <div class="rule-title"><h2 id="topic-path">先读这三篇</h2><a href="#topic-content">完整目录 ↓</a></div>
-    <p>{{ topic.prerequisite }}</p>
-    <ol class="pointers">
-      {% for step in topic.guide %}
-      {% assign post = lessons | where: 'engineering_id', step.id | first %}
-      <li><a href="{{ post.url | relative_url }}"><span>0{{ forloop.index }}</span><h3>{{ step.heading }} →</h3><p>{{ step.reason }}</p></a></li>
-      {% endfor %}
-    </ol>
-    {% assign diagram = site.data.engineering_diagrams[topic.id] %}
-    {% if diagram %}<details class="further"><summary>展开本板块的流程图</summary><div class="engineering-diagram"><pre><code class="language-mermaid">{{ diagram | escape }}</code></pre></div></details>{% endif %}
-  </section>
-  <div class="engineering-topic-layout roadmap-section">
+  <span id="topic-path"></span>
+  <div class="note-list">
     <section aria-labelledby="topic-content">
-      <div class="rule-title"><h2 id="topic-content">完整目录</h2><a href="#review">跳到自测 ↓</a></div>
+      <div class="rule-title"><h2 id="topic-content">专题笔记</h2><a href="#review">跳到自测 ↓</a></div>
       {% for unit in topic.series %}{% include engineering-series.html series=unit %}{% endfor %}
+      {% assign diagram = site.data.engineering_diagrams[topic.id] %}
+      {% if diagram %}<details class="further"><summary>查看流程图</summary><div class="engineering-diagram"><pre><code class="language-mermaid">{{ diagram | escape }}</code></pre></div></details>{% endif %}
       <section id="review" class="lesson-check"><h2>读完想一想</h2><p>{{ topic.quiz }}</p><details><summary>展开参考思路</summary><p>{{ topic.answer }}</p></details></section>
       <nav class="course-turn" aria-label="接着读">
         {% for topic_id in topic.related limit: 2 %}{% assign other = site.data.agent_engineering | where: 'id', topic_id | first %}
         <a href="{{ '/agent-engineering/' | append: other.id | append: '/' | relative_url }}"><small>{{ other.title }} →</small>{{ other.question }}</a>{% endfor %}
       </nav>
     </section>
-    <aside class="engineering-sidebar" aria-label="本页导航">
-      <h2>本页导航</h2>
-      <nav>{% for unit in topic.series %}<a href="#{{ unit.id }}">{{ unit.title }}</a>{% endfor %}<a href="#review">读完想一想</a></nav>
-    </aside>
+
   </div>
 </div>

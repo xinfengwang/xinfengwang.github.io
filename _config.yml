@@ -18,10 +18,8 @@ profile:
 nav:
   - title: 首页
     url: /
-  - title: 系统教程
+  - title: 系列文章
     url: /agent-engineering/
-  - title: 技术随笔
-    url: /agent-topics/
   - title: 全部文章
     url: /archive/
   - title: 面试笔记

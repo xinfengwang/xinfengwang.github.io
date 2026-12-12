@@ -1194,7 +1194,7 @@
       {
         "url": "/2026/11/18/document-agent-durable-write/",
         "title": "写入成功，为什么 Agent 还显示未完成？",
-        "reason": "这篇文章引用了本文"
+        "reason": "共同主题：Checkpoint、Idempotency"
       },
       {
         "url": "/2026/11/01/reliable-development-agent-harness/",
@@ -1206,10 +1206,6 @@
       {
         "url": "/2026/09/15/retry-rollback-replan/",
         "title": "Retry、Rollback 与 Replan：Agent 失败以后怎么继续？"
-      },
-      {
-        "url": "/2026/11/18/document-agent-durable-write/",
-        "title": "写入成功，为什么 Agent 还显示未完成？"
       }
     ]
   },
@@ -1283,157 +1279,102 @@
     "backlinks": []
   },
   "/2026/11/18/build-a-document-agent/": {
-    "source_sha256": "056cfda4c35f42616e9e9730195bc731a6a8efffcc91818b7c1d29cf5efc9b66",
+    "source_sha256": "e9837441fa3aa56889f315894781438a74d3c86ff9592ea4e1a1130f0e5d8e73",
     "related": [
-      {
-        "url": "/2026/11/18/document-agent-context/",
-        "title": "明明检索到了，Agent 为什么没把那段话用上？",
-        "reason": "本文引用的延伸阅读"
-      },
       {
         "url": "/2026/11/18/document-agent-durable-write/",
         "title": "写入成功，为什么 Agent 还显示未完成？",
         "reason": "本文引用的延伸阅读"
       },
       {
+        "url": "/2026/11/18/document-agent-context/",
+        "title": "明明检索到了，Agent 为什么没把那段话用上？",
+        "reason": "这篇文章引用了本文"
+      },
+      {
+        "url": "/2026/09/12/why-agent-workflow-needs-state-machine/",
+        "title": "为什么 Agent Workflow 需要状态机，而不是让 LLM 自由流转？",
+        "reason": "共同主题：Evaluation、Workflow"
+      }
+    ],
+    "backlinks": [
+      {
+        "url": "/2026/11/18/document-agent-context/",
+        "title": "明明检索到了，Agent 为什么没把那段话用上？"
+      },
+      {
+        "url": "/2026/11/18/document-agent-durable-write/",
+        "title": "写入成功，为什么 Agent 还显示未完成？"
+      }
+    ]
+  },
+  "/2026/11/18/document-agent-context/": {
+    "source_sha256": "52eeec3ec9f35c8f7a82ac18c324387df30491829de2f23d181d3af86dc9a9b8",
+    "related": [
+      {
+        "url": "/2026/11/18/build-a-document-agent/",
+        "title": "从零写一个文档 Agent：工具、状态和验收",
+        "reason": "本文引用的延伸阅读"
+      },
+      {
         "url": "/2026/11/18/document-agent-regression/",
         "title": "Agent 改完真的更好吗？拿一次漏检索做回归",
+        "reason": "共同主题：RAG、Tracing"
+      },
+      {
+        "url": "/2026/11/18/document-agent-release/",
+        "title": "总完成率没变，为什么还要回滚 Agent？",
+        "reason": "共同主题：RAG、Tracing"
+      }
+    ],
+    "backlinks": []
+  },
+  "/2026/11/18/document-agent-durable-write/": {
+    "source_sha256": "d00e96d502771c2fab93e7473829b76d80e703ae80be9ea55100c8af61726e7b",
+    "related": [
+      {
+        "url": "/2026/11/18/build-a-document-agent/",
+        "title": "从零写一个文档 Agent：工具、状态和验收",
+        "reason": "本文引用的延伸阅读"
+      },
+      {
+        "url": "/2026/11/05/agent-checkpoint-idempotency/",
+        "title": "Agent 任务恢复后，怎么避免把同一个动作做两遍？",
+        "reason": "共同主题：Checkpoint、Idempotency"
+      },
+      {
+        "url": "/agent-engineering/document-workflow/",
+        "title": "两项检查都通过了，为什么还不能保存草稿？",
         "reason": "这篇文章引用了本文"
       }
     ],
     "backlinks": [
       {
-        "url": "/2026/11/18/document-agent-context/",
-        "title": "明明检索到了，Agent 为什么没把那段话用上？"
-      },
-      {
-        "url": "/2026/11/18/document-agent-durable-write/",
-        "title": "写入成功，为什么 Agent 还显示未完成？"
-      },
-      {
-        "url": "/2026/11/18/document-agent-regression/",
-        "title": "Agent 改完真的更好吗？拿一次漏检索做回归"
-      }
-    ]
-  },
-  "/2026/11/18/document-agent-context/": {
-    "source_sha256": "82959270e69fd1275e63bca790a6918b937dc6f618b181aab86d5adb7f30f976",
-    "related": [
-      {
-        "url": "/2026/11/18/document-agent-release/",
-        "title": "总完成率没变，为什么还要回滚 Agent？",
-        "reason": "本文引用的延伸阅读"
-      },
-      {
-        "url": "/2026/11/18/build-a-document-agent/",
-        "title": "从零写一个文档 Agent：工具、状态和验收",
-        "reason": "本文引用的延伸阅读"
-      },
-      {
-        "url": "/2026/11/18/document-agent-durable-write/",
-        "title": "写入成功，为什么 Agent 还显示未完成？",
-        "reason": "本文引用的延伸阅读"
-      }
-    ],
-    "backlinks": [
-      {
         "url": "/2026/11/18/build-a-document-agent/",
         "title": "从零写一个文档 Agent：工具、状态和验收"
       },
       {
-        "url": "/2026/11/18/document-agent-durable-write/",
-        "title": "写入成功，为什么 Agent 还显示未完成？"
-      },
-      {
         "url": "/2026/11/18/document-agent-release/",
         "title": "总完成率没变，为什么还要回滚 Agent？"
-      }
-    ]
-  },
-  "/2026/11/18/document-agent-durable-write/": {
-    "source_sha256": "d69226417ea5de989c8e77b6732513cda2129a51ba9843a1289ed872eec01d06",
-    "related": [
-      {
-        "url": "/2026/11/05/agent-checkpoint-idempotency/",
-        "title": "Agent 任务恢复后，怎么避免把同一个动作做两遍？",
-        "reason": "本文引用的延伸阅读"
       },
       {
-        "url": "/2026/11/18/build-a-document-agent/",
-        "title": "从零写一个文档 Agent：工具、状态和验收",
-        "reason": "本文引用的延伸阅读"
-      },
-      {
-        "url": "/2026/11/18/document-agent-context/",
-        "title": "明明检索到了，Agent 为什么没把那段话用上？",
-        "reason": "本文引用的延伸阅读"
-      }
-    ],
-    "backlinks": [
-      {
-        "url": "/2026/11/18/build-a-document-agent/",
-        "title": "从零写一个文档 Agent：工具、状态和验收"
-      },
-      {
-        "url": "/2026/11/18/document-agent-context/",
-        "title": "明明检索到了，Agent 为什么没把那段话用上？"
-      },
-      {
-        "url": "/2026/11/18/document-agent-regression/",
-        "title": "Agent 改完真的更好吗？拿一次漏检索做回归"
-      },
-      {
-        "url": "/2026/11/18/document-agent-release/",
-        "title": "总完成率没变，为什么还要回滚 Agent？"
+        "url": "/agent-engineering/document-workflow/",
+        "title": "两项检查都通过了，为什么还不能保存草稿？"
       }
     ]
   },
   "/2026/11/18/document-agent-regression/": {
-    "source_sha256": "4770f9f9f419aa6a28c7329c4ca6ffef23a4c21c3774b3c32c22251ed0d1e63c",
+    "source_sha256": "6ff541c74c34393b40a63a2fd610ddab698611028eae389f2c9bc2f3a2622af3",
     "related": [
       {
         "url": "/2026/11/18/document-agent-release/",
         "title": "总完成率没变，为什么还要回滚 Agent？",
-        "reason": "本文引用的延伸阅读"
+        "reason": "这篇文章引用了本文"
       },
       {
-        "url": "/2026/11/18/build-a-document-agent/",
-        "title": "从零写一个文档 Agent：工具、状态和验收",
-        "reason": "本文引用的延伸阅读"
-      },
-      {
-        "url": "/2026/11/18/document-agent-durable-write/",
-        "title": "写入成功，为什么 Agent 还显示未完成？",
-        "reason": "本文引用的延伸阅读"
-      }
-    ],
-    "backlinks": [
-      {
-        "url": "/2026/11/18/document-agent-context/",
-        "title": "明明检索到了，Agent 为什么没把那段话用上？"
-      },
-      {
-        "url": "/2026/11/18/document-agent-durable-write/",
-        "title": "写入成功，为什么 Agent 还显示未完成？"
-      },
-      {
-        "url": "/2026/11/18/document-agent-release/",
-        "title": "总完成率没变，为什么还要回滚 Agent？"
-      }
-    ]
-  },
-  "/2026/11/18/document-agent-release/": {
-    "source_sha256": "94716d1acaa02f3feb5ea12e3b871909da26dfc133344dc249f61fbcc87835ba",
-    "related": [
-      {
-        "url": "/2026/11/18/document-agent-regression/",
-        "title": "Agent 改完真的更好吗？拿一次漏检索做回归",
-        "reason": "本文引用的延伸阅读"
-      },
-      {
-        "url": "/2026/11/18/document-agent-context/",
-        "title": "明明检索到了，Agent 为什么没把那段话用上？",
-        "reason": "本文引用的延伸阅读"
+        "url": "/2026/09/15/evaluation-overview/",
+        "title": "总纲：为什么 Agent 的评测比聊天机器人难",
+        "reason": "共同主题：Benchmark、Evaluation"
       },
       {
         "url": "/2026/09/11/agent-tracing/",
@@ -1443,23 +1384,35 @@
     ],
     "backlinks": [
       {
-        "url": "/2026/11/18/document-agent-context/",
-        "title": "明明检索到了，Agent 为什么没把那段话用上？"
-      },
-      {
-        "url": "/2026/11/18/document-agent-regression/",
-        "title": "Agent 改完真的更好吗？拿一次漏检索做回归"
+        "url": "/2026/11/18/document-agent-release/",
+        "title": "总完成率没变，为什么还要回滚 Agent？"
       }
     ]
   },
-  "/2026/11/19/agent-orchestration-after-delegation/": {
-    "source_sha256": "3d1208606cbbe5da861d4860ab038a44edad27cf9f53a3366b9b0dd347d15104",
+  "/2026/11/18/document-agent-release/": {
+    "source_sha256": "812ac9e0786fa635f7855ee2bbfb61a73a5290cd75f4ab9d2db68416c2ca3871",
     "related": [
       {
-        "url": "/2026/11/19/coding-agent-project-ontology/",
-        "title": "Coding Agent 记住了项目，为什么还是会改错？",
+        "url": "/2026/11/18/document-agent-regression/",
+        "title": "Agent 改完真的更好吗？拿一次漏检索做回归",
         "reason": "本文引用的延伸阅读"
       },
+      {
+        "url": "/2026/09/11/agent-tracing/",
+        "title": "Agent Tracing：一次失败到底错在哪一层？",
+        "reason": "共同主题：Evaluation、Tracing"
+      },
+      {
+        "url": "/2026/09/15/agent-badcase-loop/",
+        "title": "Badcase 闭环：怎么把一次 Agent 失败变成下一版系统的能力？",
+        "reason": "共同主题：Evaluation、Tracing"
+      }
+    ],
+    "backlinks": []
+  },
+  "/2026/11/19/agent-orchestration-after-delegation/": {
+    "source_sha256": "83f787a4dea713dc1a3de0cc8b52bdcb612f30bb40f68593336195cc39b8ca82",
+    "related": [
       {
         "url": "/2026/09/03/langgraph-for-multi-agent/",
         "title": "LangGraph 为什么更适合 Multi-Agent？",
@@ -1469,23 +1422,18 @@
         "url": "/2026/09/09/smart-home-agent-loop/",
         "title": "Smart Home：感知—预测—决策—验证—执行闭环怎么设计？",
         "reason": "共同主题：Multi-Agent"
+      },
+      {
+        "url": "/2026/09/10/coding-agent-harness/",
+        "title": "Coding Agent 到底比普通 Agent 多了什么？",
+        "reason": "共同主题：Harness"
       }
     ],
-    "backlinks": [
-      {
-        "url": "/2026/11/19/coding-agent-project-ontology/",
-        "title": "Coding Agent 记住了项目，为什么还是会改错？"
-      }
-    ]
+    "backlinks": []
   },
   "/2026/11/19/coding-agent-project-ontology/": {
-    "source_sha256": "ed26bd25c6f585844d2101e14c102bb3013fd04259263df224c6fa8d2d24841b",
+    "source_sha256": "87359a0a6cb61ac363c52f468c6b6fb89827615e7099b224f3420586136e8420",
     "related": [
-      {
-        "url": "/2026/11/19/agent-orchestration-after-delegation/",
-        "title": "任务交给多个 Agent 之后，谁负责把事情做完？",
-        "reason": "本文引用的延伸阅读"
-      },
       {
         "url": "/2026/09/15/agent-foundations-overview/",
         "title": "总纲：AI Agent 到底在解决什么问题？",
@@ -1495,14 +1443,14 @@
         "url": "/2026/09/15/agent-memory/",
         "title": "Agent Memory：短期记忆、长期记忆与可控召回",
         "reason": "共同主题：Memory"
+      },
+      {
+        "url": "/2026/11/18/document-agent-context/",
+        "title": "明明检索到了，Agent 为什么没把那段话用上？",
+        "reason": "共同主题：Context Engineering"
       }
     ],
-    "backlinks": [
-      {
-        "url": "/2026/11/19/agent-orchestration-after-delegation/",
-        "title": "任务交给多个 Agent 之后，谁负责把事情做完？"
-      }
-    ]
+    "backlinks": []
   },
   "/agent-engineering/frameworks/a2a-task-protocol/": {
     "source_sha256": "730fa23137fc66603cc4409afa8ecdbe3cea023e1ec2fad53851d5f3ab73c29c",
@@ -2662,6 +2610,48 @@
   "/agent-engineering/foundations/what-is-an-agent/": {
     "source_sha256": "36be5db8b06cdf34d22be9b46651e6a2658b2e24693d9ec806851cfc7bec6324",
     "related": [],
+    "backlinks": []
+  },
+  "/agent-engineering/document-workflow/": {
+    "source_sha256": "70176df6fc7aca8ccae32a98358bf097f01e4e139f6943bbf87e14bce0db5f9b",
+    "related": [
+      {
+        "url": "/2026/11/18/document-agent-durable-write/",
+        "title": "写入成功，为什么 Agent 还显示未完成？",
+        "reason": "本文引用的延伸阅读"
+      },
+      {
+        "url": "/2026/09/03/langgraph-for-multi-agent/",
+        "title": "LangGraph 为什么更适合 Multi-Agent？",
+        "reason": "共同主题：Workflow"
+      },
+      {
+        "url": "/2026/09/12/why-agent-workflow-needs-state-machine/",
+        "title": "为什么 Agent Workflow 需要状态机，而不是让 LLM 自由流转？",
+        "reason": "共同主题：Workflow"
+      }
+    ],
+    "backlinks": []
+  },
+  "/agent-engineering/handbook-index/": {
+    "source_sha256": "0d0e61e237178a8c60c51f6859fe27837a2357a5f726bf426c962610a6c20a52",
+    "related": [
+      {
+        "url": "/2026/09/08/rag-for-agent-planning/",
+        "title": "Agent Planning 的 RAG，为什么和普通问答 RAG 不一样？",
+        "reason": "共同主题：RAG"
+      },
+      {
+        "url": "/2026/09/13/context-engineering-workspace-codebase/",
+        "title": "Context Engineering：Workspace 与 Codebase 应该怎么分？",
+        "reason": "共同主题：RAG"
+      },
+      {
+        "url": "/2026/09/15/agent-memory/",
+        "title": "Agent Memory：短期记忆、长期记忆与可控召回",
+        "reason": "共同主题：RAG"
+      }
+    ],
     "backlinks": []
   }
 }

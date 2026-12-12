@@ -1,41 +1,15 @@
 ---
 layout: default
-title: Agent 系统教程
-description: 从一条改址咨询理解 Agent 如何选择工具、核对证据和恢复任务。按八个板块学习，也可以直接查阅每个板块的三篇推荐文章。
+title: 系列文章
+description: 用一个文档助手讲清任务执行、知识检索和故障恢复。每个主题三篇，包含代码、实验和项目随笔。
 permalink: /agent-engineering/
 ---
-{% assign curriculum = site.posts | where: 'engineering_publish', true %}
-<div class="journal engineering-map">
-  <header class="topic-head" id="map">
-    <div>
-      <p class="folio">AGENT ENGINEERING &nbsp; / &nbsp; {{ curriculum.size }} 篇教程</p>
-      <h1>Agent 系统教程</h1>
-      <p>“包裹发了吗？还没发的话，能改地址吗？”</p>
-      <p>这句话里有两类问题。查发货状态要读实时订单，判断能不能改址要查现行政策。如果用户接着说“帮我改一下”，还要确认改到哪里，以及怎样才算改好了。</p>
-      <p>第一次读，可以先看<a href="{{ '/agent-engineering/cases/support-agent/' | relative_url }}">客服案例</a>，再回到下方补原理。已经在做项目，可以直接看<a href="#lifecycle">改址流程的九个检查点</a>。</p>
-    </div>
+<div class="journal volumes" id="topics">
+  <header class="volume-header">
+    <h1>系列文章</h1>
+    <p>“帮我按最新手册列一张发版清单，等我看完再保存。”从这句话出发，我们可以一路追到工具调用、手册换版和保存失败。每个主题都能单独读。</p>
   </header>
   <section class="reading-return" data-reading-return hidden aria-label="继续阅读"></section>
-  <section aria-labelledby="topics">
-    <span id="deep-tutorials" class="engineering-anchor"></span>
-    <div class="rule-title"><h2 id="topics">按问题选板块</h2><a href="{{ '/agent-engineering/rag/' | relative_url }}">RAG 专栏 →</a></div>
-    {% include engineering-topics.html %}
-  </section>
-  <section class="roadmap-section" aria-labelledby="lifecycle">
-    <span id="scope" class="engineering-anchor"></span><span id="full-path" class="engineering-anchor"></span>
-    <div class="rule-title"><h2 id="lifecycle">改址流程的九个检查点</h2></div>
-    <p>假设仓库放行前可以申请改址。我们让助手先回答咨询，再处理用户明确要求的变更。下面每一步都可以单独拿出来测试。</p>
-    <ol class="roadmap-build engineering-lifecycle">
-      <li><strong>听清需求</strong><span>用户只问“能改吗”时，回答条件就可以结束。检查后台有没有误发提交请求。</span></li>
-      <li><strong>找对订单</strong><span>同一账户有两笔待发货订单时，让用户选一笔。订单号属于其他账户时，不展示订单详情。</span></li>
-      <li id="planning"><strong>划分职责</strong><span>模型理解问题，订单服务核对归属，仓库系统决定能否受理。用户确认具体的新地址。</span></li>
-      <li id="tools"><strong>核对依据</strong><span>用订单接口查当前状态，再查相应地区的有效条款。两边要能对上同一笔业务。</span></li>
-      <li id="state"><strong>等待确认</strong><span>记录订单版本和地址摘要。用户回来后若仓库已放行，就暂停原申请并说明变化。</span></li>
-      <li id="context"><strong>处理超时</strong><span>用原操作编号查回执。结果未明时显示“待核对”，保留人工接手需要的信息。</span></li>
-      <li id="verification"><strong>设计验收</strong><span>分别模拟旧政策、未确认、重复点击和响应丢失。对照回复内容与最终订单记录。</span></li>
-      <li id="release"><strong>分步开放</strong><span>先开放只读咨询，再小范围开放提交。关闭提交入口后，仍需能查询在途申请。</span></li>
-      <li id="evaluation"><strong>追查误报</strong><span>抽查助手声称成功的订单，核对实际结果。把“已受理却回复已生效”加入回归样本。</span></li>
-    </ol>
-    <a class="text-link" id="practice" href="{{ '/agent-engineering/cases/support-agent/' | relative_url }}">对照案例检查两条时间线 →</a>
-  </section>
+  {% include feature-index.html %}
+  <p class="volume-end"><a href="{{ '/archive/' | relative_url }}">查找其他文章和专题笔记 →</a></p>
 </div>

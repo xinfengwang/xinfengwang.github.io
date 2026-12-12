@@ -1,0 +1,21 @@
+{% for group in site.data.collections_guide %}
+<section class="volume" id="{{ group.id }}" aria-labelledby="title-{{ group.id }}">
+  {% unless include.compact %}{% for anchor in group.anchors %}<span id="{{ anchor }}"></span>{% endfor %}{% endunless %}
+  <div class="volume-intro">
+    <h2 id="title-{{ group.id }}"><span>0{{ forloop.index }}</span>{{ group.title }}</h2>
+    <p>{{ group.intro }}</p>
+  </div>
+  <ol class="volume-articles">
+    {% for address in group.articles %}
+      {% assign story = site.posts | where: 'url', address | first %}
+      <li><a href="{{ address | relative_url }}">
+        <span class="chapter-no">{{ forloop.index }}</span>
+        <div>
+          <h3>{{ story.title | escape }}</h3>
+          {% unless include.compact %}<p>{{ story.description | escape }}</p>{% endunless %}
+        </div>
+      </a></li>
+    {% endfor %}
+  </ol>
+</section>
+{% endfor %}

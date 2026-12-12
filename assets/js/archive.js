@@ -14,7 +14,7 @@
     const terms = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     let count = 0;
     index.forEach(({el, text}) => {
-      el.hidden = !(terms.every(t => text.includes(t)) && (!kind.value || kind.value === el.dataset.kind) && (!series.value || series.value === el.dataset.series));
+      el.hidden = !(terms.every(t => text.includes(t)) && (!kind.value || kind.value === el.dataset.kind) && (!series.value || series.value === el.dataset.series || series.value === el.dataset.volume));
       if (!el.hidden) count++;
     });
     document.getElementById('archive-count').textContent = `找到 ${count} / ${entries.length} 篇文章，按发布时间排序。`;

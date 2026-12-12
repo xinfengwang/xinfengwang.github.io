@@ -7,7 +7,7 @@ layout: default
       <p class="byline">Wang Xinfeng</p>
       <h1>王新峰的技术博客</h1>
       <p>我在这里记录自己做 AI Agent 时遇到的问题。助手从哪儿找答案，什么时候该等人确认，出错后又该从哪一步接着做？我会结合代码和案例，把这些选择的来龙去脉写下来。</p>
-      <div class="mast-links"><a href="{{ '/reading-guide/' | relative_url }}">第一次来，从这里读 →</a><a href="{{ '/agent-engineering/' | relative_url }}">系统教程</a></div>
+      <div class="mast-links"><a href="{{ '/reading-guide/' | relative_url }}">第一次来，从这里读 →</a><a href="{{ '/archive/' | relative_url }}">浏览全部文章</a></div>
     </div>
     <figure>
       <img src="{{ '/assets/img/shenzhen-bay.jpg' | relative_url }}" alt="深圳湾公园树荫下的行人和在海边眺望远山的人们" width="1340" height="893" fetchpriority="high">
@@ -15,41 +15,11 @@ layout: default
     </figure>
   </header>
   <section class="reading-return" data-reading-return hidden aria-label="继续阅读"></section>
-  <div class="desk">
-    <div>
-      <section aria-labelledby="start">
-        <div class="rule-title"><h2 id="start">从一个问题读起</h2><a href="{{ '/archive/' | relative_url }}">全部 {{ site.posts.size }} 篇 →</a></div>
-        {% assign picks = site.data.start_here %}
-        {% for pick in picks %}
-        {% assign chosen = site.posts | where: 'engineering_id', pick.id | first %}
-        <article class="story">
-          <div class="folio">{{ pick.label }} <span>·</span> {% include reading-time.html body=chosen.content compact=true %}</div>
-          <h3><a href="{{ chosen.url | relative_url }}">{{ pick.title }}</a></h3>
-          <p>{{ pick.note }}</p>
-          <div class="story-links"><a href="{{ chosen.url | relative_url }}">阅读全文 →</a><a href="{{ pick.more | relative_url }}">{{ pick.next }}</a></div>
-        </article>
-        {% endfor %}
-      </section>
-      <section class="dispatch" aria-labelledby="essays">
-        <div class="rule-title"><h2 id="essays">技术随笔</h2><a href="{{ '/agent-topics/' | relative_url }}">查看全部 →</a></div>
-        {% assign features = site.posts | where: 'editorial', true %}
-        {% for post in features limit: 3 %}
-        <a class="dispatch-item" href="{{ post.url | relative_url }}"><div><h3>{{ post.title }}</h3><p>{{ post.subtitle }}</p></div></a>
-        {% endfor %}
-      </section>
-    </div>
-    <aside class="desk-side" id="agent-knowledge-map">
-      <div class="rule-title"><h2>系统教程</h2><a href="{{ '/agent-engineering/' | relative_url }}">完整目录 →</a></div>
-      <ol class="mini-index">
-        {% for topic in site.data.agent_engineering %}
-        <li><a href="{{ '/agent-engineering/' | append: topic.id | append: '/' | relative_url }}"><span>0{{ forloop.index }}</span><div><strong>{{ topic.title }}</strong><small>{{ topic.question }}</small></div></a></li>
-        {% endfor %}
-      </ol>
-      <div class="rule-title"><h2>动手做个文档助手</h2></div>
-      <p>从一份手册出发，让助手查到原文、保存草稿，再试着中断程序，看看它能不能恢复。</p>
-      <ol class="labs">{% for lab in site.data.document_agent_labs %}<li><a href="{{ lab.url | relative_url }}">{{ lab.title }}</a></li>{% endfor %}</ol>
-    </aside>
-  </div>
+  <section class="volumes compact-volumes" id="agent-knowledge-map" aria-label="系列文章">
+    <div class="rule-title"><h2 id="start">系列文章</h2><a href="{{ '/agent-engineering/' | relative_url }}">阅读导览 →</a></div>
+    <span id="essays"></span>
+    {% include feature-index.html compact=true %}
+  </section>
   <section class="workbench" aria-labelledby="selected-projects">
     <div class="rule-title"><h2 id="selected-projects">项目拆解</h2><a href="{{ '/projects/' | relative_url }}">全部项目与源码 →</a></div>
     <div>{% for project in site.data.projects %}{% if project.featured %}<a href="{{ project.article | relative_url }}"><h3>{{ project.name }} ↗</h3><p>{{ project.focus | default: project.summary }}</p></a>{% endif %}{% endfor %}</div>

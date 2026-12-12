@@ -1,9 +1,9 @@
 {% assign unit = include.series %}
 {% assign published = site.posts | where: 'engineering_publish', true %}
 <section class="engineering-series" id="{{ unit.id | escape }}">
-  {% unless include.expand %}
+  {% if unit.url and include.expand != true %}
     <h3>{{ unit.title | escape }}</h3>
-  {% endunless %}
+  {% endif %}
   {% if unit.url and include.expand != true %}
     <p>{{ unit.goal | escape }}。</p>
     <a class="text-link" href="{{ unit.url | relative_url }}">进入{{ unit.title | escape }}{% if unit.articles.size > 1 %} · {{ unit.articles.size }} 篇{% endif %} →</a>
@@ -12,7 +12,7 @@
       {% for article_id in unit.articles %}
         {% assign entry = published | where: 'engineering_id', article_id | first %}
         {% if entry %}
-        <li><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a><p>{{ entry.description | escape }}</p></li>
+        <li><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a>{% if include.expand %}<p>{{ entry.description | escape }}</p>{% endif %}</li>
         {% endif %}
       {% endfor %}
     </ol>
