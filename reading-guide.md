@@ -10,19 +10,21 @@ permalink: /reading-guide/
 
 # 从这里开始阅读
 
-你好，我是王新峰。如果你用过大模型，想自己动手做一个能办事的助手，可以从 [Agent 开发](/agent-engineering/) 开始。六篇文章围绕同一个例子展开。你会看到用户的一句话怎样变成一次工具调用，又怎样从日历返回的数据中得到可供选择的时间。
+你好，我是王新峰。这组 [Agent 开发](/agent-engineering/) 文章写给用过大语言模型、想自己动手开发应用的读者。六篇按一个应用从设计到上线的顺序展开。每篇可以单独阅读，文末也有完整目录。
 
 ## 从哪里读起
 
-第一次接触 Agent，建议先读[系统架构](/agent-engineering/system-design/)，再跟着[执行循环](/agent-engineering/agent-loop/)运行示例。试着在日历中去掉一个空档，看看助手下一步会怎么做。
+第一次接触 Agent，可以从[原理与系统架构](/agent-engineering/system-design/)开始。挑一个自己熟悉的任务，写下期望结果和允许的操作，再跟着[模型交互与执行循环](/agent-engineering/agent-loop/)观察一条请求怎样经过多轮调用得到答案。
 
-如果你已经能调用模型，可以从[工具设计](/agent-engineering/tool-design/)和[上下文管理](/agent-engineering/agent-context/)开始。需要把多个步骤接起来，或准备让别人试用时，再看[任务编排](/agent-engineering/orchestration/)和[上线评估](/agent-engineering/evaluation-deployment/)。
+已经有了能运行的原型，想把它连到外部服务，可以从[工具调用与能力扩展](/agent-engineering/tool-design/)开始。模型引用了错误资料，或在长对话里遗忘了条件，可以对照[上下文工程与知识管理](/agent-engineering/agent-context/)检查信息在哪一步丢失。
 
-文末有完整目录，当前一篇会加粗。想查具体名词，可以用[全文搜索](/search/)。文档助手实验、项目拆解和技术随笔都在[全部文章](/archive/)里。
+当任务需要分工、等待用户确认或中断后继续执行时，读[任务规划与多智能体协作](/agent-engineering/orchestration/)。准备开放给真实用户时，用[评估体系与生产实践](/agent-engineering/evaluation-deployment/)文末的检查表回看设计。
 
 ## 怎样使用示例和阅读工具
 
-文中的小实验可以在本地运行。用 Node.js 24 执行文章里给出的命令，把同一篇要用的文件放进同一个文件夹。默认示例使用模拟数据，无需模型密钥。
+下载 <a href="/assets/examples/agent-lab.mjs" download>agent-lab.mjs</a>，在文件所在目录用 Node.js 24 运行 `node agent-lab.mjs run` 查看一次执行过程，运行 `node agent-lab.mjs test` 做回归检查。示例采用虚构资料，默认在本地运行。第二篇另有可选的模型 API 接入说明。
+
+想查具体名词，可以用[全文搜索](/search/)。其他技术笔记都收录在[全部文章](/archive/)里。
 
 文章会记住阅读位置，下次打开时可以点“继续上次阅读”。首页和系列文章页也会提供继续阅读入口。读完后可以展开文末的“收藏、分享与勘误”，点“标记已读”。
 
