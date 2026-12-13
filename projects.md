@@ -7,20 +7,17 @@ title: 项目
 permalink: /projects/
 description: "王新峰的 GitHub 公开项目，涵盖交互原型、三维场景、科研工具与智能体应用。收录项目介绍、在线示例、演示视频和技术文档。"
 ---
-{% assign featured = site.data.projects | where: "featured", true %}
-{% assign others = site.data.projects | where: "featured", false %}
 <div class="wide-page projects-page">
   <nav class="project-index" aria-label="跳到项目">
-    {% for project in featured %}
+    {% for project in site.data.projects %}
     <a href="#{{ project.id }}">{{ project.short }}</a>
     {% endfor %}
-    <a href="#more-projects">更多项目</a>
     <a href="{{ site.profile.github }}?tab=repositories" target="_blank" rel="noreferrer">GitHub ↗</a>
   </nav>
 
-  {% for project in featured %}
+  {% for project in site.data.projects %}
   {% assign repo = site.profile.github | append: '/' | append: project.repo %}
-  {% assign preview = '/assets/img/projects/' | append: project.image | relative_url %}
+  {% if project.id == 'comfort-system' %}<div id="more-projects"></div>{% endif %}
   <article class="project-showcase" id="{{ project.id }}">
     <div class="project-copy">
       <span class="project-kicker">{{ project.group }}</span>
@@ -44,7 +41,17 @@ description: "王新峰的 GitHub 公开项目，涵盖交互原型、三维场�
       {% endif %}
     </div>
     <figure>
-      {% if project.video %}
+      {% assign preview = '/assets/img/projects/' | append: project.image | relative_url %}
+      {% if project.comparison %}
+      <table class="project-comparison" aria-label="{{ project.name }}功能对照">
+        <thead><tr>{% for heading in project.comparison.headings %}<th scope="col">{{ heading }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for row in project.comparison.rows %}
+          <tr><th scope="row">{{ row[0] }}</th><td>{{ row[1] }}</td><td>{{ row[2] }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% elsif project.video %}
       <video controls playsinline preload="none" width="{{ project.width }}" height="{{ project.height }}" poster="{{ preview }}" aria-label="{{ project.name }} 演示" src="{{ '/assets/video/' | append: project.video | relative_url }}"></video>
       <figcaption>{{ project.caption }}</figcaption>
       {% else %}
@@ -56,13 +63,4 @@ description: "王新峰的 GitHub 公开项目，涵盖交互原型、三维场�
   </article>
   {% endfor %}
 
-  <section id="more-projects">
-    <h2>其他项目与学习笔记</h2>
-    {% for project in others %}
-    <article class="project-directory-row" id="{{ project.id }}">
-      <h3><a href="{{ site.profile.github }}/{{ project.repo }}" target="_blank" rel="noreferrer">{{ project.name }} ↗</a></h3>
-      <p>{{ project.summary }}</p>
-    </article>
-    {% endfor %}
-  </section>
 </div>
