@@ -83,8 +83,3 @@ html[data-reader-width=wide] .reading-page .volume-reader { padding-inline:0; gr
 .request-flow>div:not(.flow-reads) { max-width:300px; margin:auto }
 .request-flow>div.flow-review { border-color:var(--teal); color:var(--teal); background:color-mix(in srgb,var(--teal) 8%,var(--paper)) }
 .flow-reads { display:grid; grid-template-columns:1fr 1fr; gap:16px }
-.confirm-loss { max-width:640px; border-block:1px solid var(--line); padding:20px 0 }
-.confirm-loss div { display:grid; grid-template-columns:3em 1fr 4em; gap:10px; align-items:center; margin-top:12px }
-.confirm-loss span { background:var(--soft) }
-.confirm-loss i { display:block; height:16px; background:var(--teal) }
-.confirm-loss div:first-of-type i { background:var(--muted) }

@@ -12,4 +12,4 @@ Jekyll / GitHub Pages 技术博客。
 
 ## AI Agent 全栈开发六讲
 
-Tech、/tech/ 和 Series 共用六篇主线文章。顺序由 _data/collections_guide.yml 控制，文章的 stage 字段用于系列导航，comment_issue 指向本仓库的固定公开讨论帖。阅读页使用 _includes/volume-start.html、_includes/comments.html 和 assets/css/agent-series.css。评论按需从公开 API 读取，发表和回复在 GitHub 完成。旧工具篇链接跳转到第二篇工具小节。
+Tech、/tech/ 和 Series 共用六篇主线文章。按《AI Agent 全栈开发技术体系与实施路线图》第 2 至 7 章编排，正文各有 7、8、9、9、9、9 个主节，共 51 节，技术选型与验收材料随所属阶段呈现。顺序由 _data/collections_guide.yml 控制，文章的 stage 字段用于系列导航，comment_issue 指向本仓库的固定公开讨论帖。阅读页使用 _includes/volume-start.html、_includes/comments.html 和 assets/css/agent-series.css。评论按需从公开 API 读取，发表和回复在 GitHub 完成。旧工具篇链接跳转到第二篇工具小节。

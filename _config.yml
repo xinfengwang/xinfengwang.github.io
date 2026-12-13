@@ -1,5 +1,5 @@
 title: "Wang Xinfeng's Blog"
-description: "王新峰的技术博客。用实例讲解 AI Agent 开发，从系统设计和模型调用，到知识检索、任务编排、评估与上线。"
+description: "王新峰的技术博客。用六篇文章讲解 AI Agent 全栈开发，涵盖需求与架构、核心能力、知识库、工作流与多智能体、集成部署和运营优化。"
 url: "https://xinfengwang.github.io"
 baseurl: ""
 lang: zh-CN

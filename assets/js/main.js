@@ -82,6 +82,12 @@
           if (i === index) link.setAttribute('aria-current', 'location');
           else link.removeAttribute('aria-current');
         });
+        const panel = tocList.closest('.volume-reader .toc');
+        if (!panel || panel.matches(':hover, :focus-within') || !links[index].offsetHeight) return;
+        const offset = links[index].getBoundingClientRect().top - panel.getBoundingClientRect().top;
+        if (offset < 0 || offset + links[index].offsetHeight > panel.clientHeight) {
+          panel.scrollTop += offset - panel.clientHeight / 2;
+        }
       }
       highlight();
       window.addEventListener('scroll', highlight, {passive: true});

@@ -69,7 +69,9 @@
     .sort((a,b) => b[1].updated - a[1].updated);
   document.querySelectorAll('[data-reading-return]').forEach(el => {
     const series = document.querySelector('[data-series-progress]')?.dataset.seriesProgress;
-    const entry = recent.find(([path]) => !series || byPath.get(path).series === series);
+    const journal = el.closest('.development');
+    const chapters = journal && new Set([...journal.querySelectorAll('.chapter-link')].map(a => a.pathname));
+    const entry = recent.find(([path]) => (!chapters || chapters.has(path)) && (!series || byPath.get(path).series === series));
     if (!entry) return;
     const [path, record] = entry;
     const prefix = document.createElement('span'); prefix.textContent = '接着上次读';

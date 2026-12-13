@@ -2655,7 +2655,7 @@
     "backlinks": []
   },
   "/agent-engineering/agent-context/": {
-    "source_sha256": "83e8b5d51c7d78b0a7c3b79b83c218e6eba14f8b6f47260782579c4c3c8a697e",
+    "source_sha256": "47912b1d1093923765e695c0f417d307fe9a0cd26914fef7e4a3e7c9818462e8",
     "related": [
       {
         "url": "/agent-engineering/orchestration/",
@@ -2681,7 +2681,7 @@
     ]
   },
   "/agent-engineering/agent-loop/": {
-    "source_sha256": "7a138f8affb6548f08c7e15444e462d303b4d72916a544a2fe28911f592d7417",
+    "source_sha256": "017cfb1d0d16a01f9eac9e8bc17e84cacff929e8fedb04ec2a1a79f5308150ba",
     "related": [
       {
         "url": "/agent-engineering/agent-context/",
@@ -2707,17 +2707,17 @@
     ]
   },
   "/agent-engineering/evaluation-deployment/": {
-    "source_sha256": "745d58b18fd0c8bdf8f580eed89fe7fdbf14ee6f52058189fbc87ac3665c7d56",
+    "source_sha256": "383070d7f7a2658fc0ec64e6b6cad15ff7afa98cd4cc33894ff49102c37a4e98",
     "related": [
-      {
-        "url": "/agent-engineering/orchestration/",
-        "title": "Agent 开发（04）｜工作流与多智能体协作",
-        "reason": "本文引用的延伸阅读"
-      },
       {
         "url": "/agent-engineering/operations/",
         "title": "Agent 开发（06）｜运营维护与持续优化",
         "reason": "本文引用的延伸阅读"
+      },
+      {
+        "url": "/agent-engineering/orchestration/",
+        "title": "Agent 开发（04）｜工作流与多智能体协作",
+        "reason": "这篇文章引用了本文"
       }
     ],
     "backlinks": [
@@ -2728,7 +2728,7 @@
     ]
   },
   "/agent-engineering/operations/": {
-    "source_sha256": "9aa040a80d0c6e66c1644af96c9c820cd994f00607d72d0bb6b7c950bf9ab93d",
+    "source_sha256": "b621f33eede3838c551c42ce00d6bfbf69aeec88cf1284ef8c382f28aa3a4ec9",
     "related": [
       {
         "url": "/agent-engineering/system-design/",
@@ -2749,7 +2749,7 @@
     ]
   },
   "/agent-engineering/orchestration/": {
-    "source_sha256": "632599f319008b2345908fd83e758a3b4a784fb83aa51722711ab5635c0f4e7e",
+    "source_sha256": "96b8649fc76c223ea50af033c5f65ef840d5a20cee79104a2f0fbd12a7812e45",
     "related": [
       {
         "url": "/agent-engineering/evaluation-deployment/",
@@ -2757,14 +2757,14 @@
         "reason": "本文引用的延伸阅读"
       },
       {
-        "url": "/agent-engineering/agent-context/",
-        "title": "Agent 开发（03）｜知识库与数据系统建设",
-        "reason": "这篇文章引用了本文"
+        "url": "/2026/09/03/langgraph-for-multi-agent/",
+        "title": "LangGraph 为什么更适合 Multi-Agent？",
+        "reason": "共同主题：Multi-Agent、Workflow"
       },
       {
-        "url": "/agent-engineering/agent-loop/",
-        "title": "Agent 开发（02）｜Agent 核心能力开发",
-        "reason": "这篇文章引用了本文"
+        "url": "/2026/09/12/why-agent-workflow-needs-state-machine/",
+        "title": "为什么 Agent Workflow 需要状态机，而不是让 LLM 自由流转？",
+        "reason": "共同主题：Multi-Agent、Workflow"
       }
     ],
     "backlinks": [
@@ -2775,28 +2775,15 @@
       {
         "url": "/agent-engineering/agent-loop/",
         "title": "Agent 开发（02）｜Agent 核心能力开发"
-      },
-      {
-        "url": "/agent-engineering/evaluation-deployment/",
-        "title": "Agent 开发（05）｜系统集成、测试与部署"
-      },
-      {
-        "url": "/agent-engineering/system-design/",
-        "title": "Agent 开发（01）｜需求分析与整体架构设计"
       }
     ]
   },
   "/agent-engineering/system-design/": {
-    "source_sha256": "505b302ccf3fc33a8fb5516bc90cef629ead4954d22beb63af9f44bdd91d7978",
+    "source_sha256": "9eb7540925213c5e97b034f1582fc8d3c72c72540801f86e3787e30208836382",
     "related": [
       {
         "url": "/agent-engineering/agent-loop/",
         "title": "Agent 开发（02）｜Agent 核心能力开发",
-        "reason": "本文引用的延伸阅读"
-      },
-      {
-        "url": "/agent-engineering/orchestration/",
-        "title": "Agent 开发（04）｜工作流与多智能体协作",
         "reason": "本文引用的延伸阅读"
       },
       {
