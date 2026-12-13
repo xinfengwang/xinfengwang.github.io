@@ -1,13 +1,14 @@
 ---
-layout: default
+layout: section
+banner: photo
+heading: Projects
+deck: 项目与作品
 title: 项目
 permalink: /projects/
 description: "Wang Xinfeng 的公开项目：AI Agent 工程、科研工作台，以及 SoraMart 三维交互与创意编程实验。"
 ---
 <div class="wide-page projects-page">
   <div class="projects-intro">
-    <p class="eyebrow">PROJECTS / 项目索引</p>
-    <h1>项目与作品</h1>
     <p class="lead">报告里的数字从哪儿来？设备执行前，谁来检查方案？手机两个页面都有“设置”，助手怎么找到正确的入口？这三个问题分别对应下面的科研工作台、智能家居和手机操作知识库。</p>
   </div>
 

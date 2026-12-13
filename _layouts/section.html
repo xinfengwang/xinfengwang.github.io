@@ -1,0 +1,12 @@
+---
+layout: default
+---
+{% include blog-banner.html heading=page.heading subtitle=page.deck style=page.banner %}
+{% if page.with_sidebar %}
+  <div class="journal-columns section-columns">
+    <div class="section-main">{{ content }}</div>
+    {% include journal-side.html %}
+  </div>
+{% else %}
+  <div class="section-main">{{ content }}</div>
+{% endif %}

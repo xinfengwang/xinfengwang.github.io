@@ -1,0 +1,7 @@
+<header class="blog-banner {% if include.style == 'paper' %}paper-banner{% else %}photo-banner{% endif %}">
+  <h1>{{ include.heading | escape }}</h1>
+  {% if include.subtitle %}<p>{{ include.subtitle | escape }}</p>{% endif %}
+  {% unless include.style == 'paper' %}
+    <a class="photo-credit" href="https://unsplash.com/photos/a-group-of-people-walking-down-a-street-next-to-a-body-of-water-3v4NnM-lwWc" rel="noreferrer">深圳湾公园 · Cai Fang / Unsplash</a>
+  {% endunless %}
+</header>

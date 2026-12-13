@@ -1,12 +1,13 @@
 ---
-layout: default
+layout: section
+banner: photo
+heading: Experience
+deck: 实习与工程经历
 title: 实习与工程经历
 description: "王新峰的实习与工程实践经历，包含华为、vivo 等实习经历、深圳零一学院实践及相关证明材料预览。"
 permalink: /experience/
 ---
 <div class="narrow-page experience-page">
-  <p class="eyebrow">CAREER · EXPERIENCE</p>
-  <h1>实习经历</h1>
   <p class="lead">在 vivo，我参与了手机助手的操作路径检索。到了道通科技，我开始关注模型给出的计划怎样交给程序执行。在华为，我参与了研发助手的工作流和评测，继续追问一个问题——怎样知道一次改动真的让任务完成得更好？</p>
 
 

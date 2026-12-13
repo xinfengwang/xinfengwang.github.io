@@ -1,12 +1,14 @@
 ---
-layout: default
+layout: section
+banner: photo
+heading: About
+deck: 王新峰 · Wang Xinfeng
+with_sidebar: true
 title: 关于我
 description: 王新峰，深圳大学电子信息工程硕士在读，求职方向为 AI Agent 与大模型应用研发。介绍实习经验、代表项目、技术能力与教育背景。
 permalink: /about/
 ---
 <div class="narrow-page">
-  <p class="eyebrow">ABOUT</p>
-  <h1>王新峰 · Wang Xinfeng</h1>
   <p class="lead">你好，我是王新峰，在深圳大学读电子信息工程硕士。我在 vivo、道通科技和华为参与过 Agent 系统研发，目前希望从事 AI Agent 与大模型应用开发。</p>
 
   <div class="quote-block">手机里有好几个“设置”按钮，助手怎么知道用户想点哪一个？沿着操作路径往回看，就会发现前一个页面和按钮本身一样重要。我喜欢从这些细节入手，把一项任务从理解到执行的过程讲清楚。</div>

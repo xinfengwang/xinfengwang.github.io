@@ -109,7 +109,7 @@
   const siteHeader = document.querySelector('.site-header');
   if (siteHeader) {
     const placeOutline = () => {
-      bank.style.setProperty('--interview-sticky-top', `${Math.ceil(siteHeader.getBoundingClientRect().height) + 12}px`);
+      bank.style.setProperty('--interview-sticky-top', `${getComputedStyle(siteHeader).position === 'sticky' ? Math.ceil(siteHeader.getBoundingClientRect().height) + 12 : 12}px`);
       scheduleCurrent();
     };
     new ResizeObserver(placeOutline).observe(siteHeader);

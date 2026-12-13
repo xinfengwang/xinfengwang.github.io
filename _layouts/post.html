@@ -47,6 +47,7 @@ layout: default
       {% if page.engineering_publish %}<p class="course-lead">{{ page.description | escape }}</p>{% endif %}
       {% if page.subtitle %}<p class="article-subtitle">{{ page.subtitle }}</p>{% endif %}
       <div class="article-meta">{% if chapter_position %}本板块第 {{ chapter_position }} / {{ chapter_count }} 篇 · {% endif %}王新峰 · {{ page.date | date: "%Y-%m-%d" }}{% if page.updated %} · 更新于 {{ page.updated }}{% endif %} · {% include reading-time.html body=content compact=volume %}</div>
+      {% include tag-links.html items=page.tags %}
     </header>
 
     <div class="reader-toolbar" aria-label="阅读设置">
@@ -108,7 +109,6 @@ layout: default
       {{ content }}
       {% include chapter-questions.html %}
     </div>
-    {% include tag-links.html items=page.tags %}
     {% if volume %}
       {% include volume-end.html %}
     {% elsif page.engineering_publish %}
@@ -193,7 +193,7 @@ layout: default
     {% endunless %}
   </article>
   <aside class="toc" id="toc" hidden>
-    <div class="toc-title">本文目录</div>
+    <div class="toc-title">Outline</div>
     {% unless volume %}<input id="toc-filter" type="search" placeholder="筛选小节…" aria-label="筛选小节">{% endunless %}
     <nav id="toc-list"></nav>
   </aside>

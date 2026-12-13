@@ -1,5 +1,8 @@
 ---
-layout: default
+layout: section
+banner: photo
+heading: 面试笔记
+deck: 算法手撕 · Agent 工程 · AI 技术应用
 title: 面试笔记
 description: 算法手撕、Agent 工程和 AI 技术应用面试题。先看题自测，点击展开参考答案。
 permalink: /interviews/
@@ -7,11 +10,9 @@ permalink: /interviews/
 {% assign groups = site.data.interviews.coding | concat: site.data.interviews.agent | concat: site.data.interviews.ai %}
 <article class="wide-page interview-page" data-interview-bank>
   <header class="interview-header">
-    <h1>面试笔记</h1>
-    <p class="lead">算法题可以先写出思路和复杂度，工程题可以先讲自己的取舍，再举一个方案会失效的例子。答完后展开参考答案，看看漏掉了哪些条件。</p>
     <div class="interview-filter" hidden>
       <label for="interview-search">搜索题目</label>
-      <input id="interview-search" type="search" placeholder="例如 LoRA、滑动窗口、LC146" autocomplete="off">
+      <input id="interview-search" type="search" placeholder="例如滑动窗口、LoRA、LC146" autocomplete="off">
       <p class="interview-status" role="status"></p>
     </div>
   </header>
@@ -47,7 +48,7 @@ permalink: /interviews/
               <h3>{{ question.title | escape }}</h3>
               {% if question.prompt %}<p class="interview-prompt">{{ question.prompt | escape }}</p>{% endif %}
               <details class="interview-answer">
-                <summary>答案</summary>
+                <summary>参考答案</summary>
                 <div class="interview-answer-body">
                   {% for part in question.answer %}
                     <p>{% if part.label %}<strong>{{ part.label | escape }}</strong> {% endif %}{{ part.text | escape }}</p>
@@ -63,4 +64,4 @@ permalink: /interviews/
     {% endfor %}
   </div>
 </article>
-<script src="{{ '/assets/js/interviews.js' | relative_url }}?v=outline" defer></script>
+<script src="{{ '/assets/js/interviews.js' | relative_url }}?v=notes-2" defer></script>

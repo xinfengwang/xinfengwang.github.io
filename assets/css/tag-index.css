@@ -1,23 +1,23 @@
 /* Full-width mastheads and transparent navigation on the index pages. */
-:root:not([data-theme="dark"]):has(.banner-page) {
-  --ink:#373e46; --bg:white; --accent:#007c95; --muted:#545f6b; --line:#e9ecef
+:root:not([data-theme="dark"]) {
+  --ink:#373e46; --bg:white; --accent:#007c95; --muted:#545f6b; --line:#e4e9ed; --paper:#fff; --soft:#f4f7f9
 }
-.banner-page { --tag-text:#496077; --teal:#007990 }
-[data-theme=dark] .banner-page { --tag-text:#c0cbd6; --teal:#77d5e8 }
-.banner-page .site-header {
+.blog-page { --tag-text:#496077; --teal:#007990 }
+[data-theme=dark] .blog-page { --tag-text:#c0cbd6; --teal:#77d5e8 }
+body.banner-page .site-header {
   background:linear-gradient(#0002,transparent); border:0; backdrop-filter:none; position:absolute; inset:0 0 auto;
   color:#fff; box-shadow:none
 }
-.banner-page .nav-shell { max-width:none; padding-inline:20px; height:60px }
-.banner-page .brand { color:white; font:850 18px/1.3 "Segoe UI",sans-serif; letter-spacing:-.25px }
-.banner-page .main-nav { align-items:center; gap:clamp(18px,2.6vw,44px) }
-.banner-page .site-header .main-nav a,.banner-page .main-nav .theme-toggle {
+.blog-page .nav-shell { max-width:none; align-items:center; padding-inline:20px; height:60px }
+.blog-page .brand { color:white; font:850 18px/1.3 "Segoe UI",sans-serif; letter-spacing:-.25px }
+.blog-page .main-nav { align-items:center; gap:clamp(18px,2.6vw,44px) }
+.blog-page .site-header .main-nav a,.blog-page .main-nav .theme-toggle {
   color:#fff; font:800 13px/1.4 "Segoe UI",sans-serif; letter-spacing:.8px;
   text-transform:uppercase; text-shadow:0 1px 5px #0004
 }
-.banner-page .main-nav .theme-toggle { border:0; background:none; padding:0; font-size:18px; order:1 }
-.banner-page .main-nav .search-link { order:2; display:flex; align-items:center }
-.banner-page .main-nav a:hover,.banner-page .main-nav button:hover { opacity:.78 }
+.blog-page .main-nav .theme-toggle { border:0; background:none; padding:0; font-size:18px; order:1 }
+.blog-page .main-nav .search-link { order:2; display:flex; align-items:center }
+.blog-page .main-nav a:hover,.blog-page .main-nav button:hover { opacity:.78 }
 .banner-page .page-shell { max-width:none; padding:0 }
 .banner-page .development { padding:0 0 70px }
 .blog-banner {
@@ -33,9 +33,9 @@
   min-height:clamp(340px,27.2vw,430px);
   background:linear-gradient(#0c18257d,#0b132076),url('../img/shenzhen-bay.jpg') center 63% / cover
 }
-.development .blog-banner p { font-size:18px; font-weight:350; margin:7px 0 0; color:white; line-height:1.65; text-shadow:0 1px 4px #162536 }
+.blog-banner p { font-size:18px; font-weight:350; margin:7px 0 0; color:white; line-height:1.65; text-shadow:0 1px 4px #162536 }
 .photo-credit { position:absolute; right:14px; bottom:9px; font-size:11px; color:#fff; text-shadow:0 1px 4px #000 }
-.journal a.photo-credit:hover { color:#fff }
+.blog-banner a.photo-credit:hover { color:#fff }
 .paper-banner {
   min-height:clamp(206px,13.55vw,262px); padding-block:18px;
   background:
@@ -107,10 +107,10 @@ html:has(.tag-directory) { scroll-behavior:auto }
 .topic-links-inline { gap:8px 14px; font-size:14px; color:var(--muted); margin-top:16px }
 .topic-links-inline a:hover { text-decoration:underline; text-underline-offset:4px }
 @media (max-width:970px) {
-  .banner-page .site-header .nav-disclosure:not([hidden]) { color:white }
-  .banner-page .site-header .main-nav { background:var(--bg); padding:14px; border-radius:4px; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; box-shadow:0 6px 17px #0002 }
-  .banner-page .site-header .main-nav a,.banner-page .site-header .main-nav .theme-toggle { font-size:12px; text-shadow:none; color:var(--ink); justify-content:center }
-  .banner-page .site-header .main-nav .theme-toggle { font-size:17px }
+  .blog-page .site-header .nav-disclosure:not([hidden]) { color:white }
+  .blog-page .site-header .main-nav { background:var(--bg); padding:14px; border-radius:4px; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; box-shadow:0 6px 17px #0002 }
+  .blog-page .site-header .main-nav a,.blog-page .site-header .main-nav .theme-toggle { font-size:12px; text-shadow:none; color:var(--ink); justify-content:center }
+  .blog-page .site-header .main-nav .theme-toggle { font-size:17px }
   .journal-columns { width:calc(100% - 48px); grid-template-columns:1fr; gap:30px }
   .journal-tags { margin-top:0; border-top:none }
   .journal-side { display:flex; flex-direction:column-reverse; gap:25px }
@@ -121,10 +121,10 @@ html:has(.tag-directory) { scroll-behavior:auto }
   .photo-banner { min-height:300px; padding-top:60px }
 }
 @media (max-width:600px) {
-  .banner-page .nav-shell { padding-inline:14px }
-  .banner-page .site-header .main-nav { column-gap:1px; padding-inline:5px }
-  .banner-page .brand { font-size:16px }
-  .banner-page .site-header .main-nav a { font-size:11px; letter-spacing:.3px }
+  .blog-page .nav-shell { padding-inline:14px }
+  .blog-page .site-header .main-nav { column-gap:1px; padding-inline:5px }
+  .blog-page .brand { font-size:16px }
+  .blog-page .site-header .main-nav a { font-size:11px; letter-spacing:.3px }
   .journal-columns,.tag-directory { width:calc(100% - 36px) }
   .journal-columns .chapter-preview h2 { font-size:clamp(21px,5.7vw,26px); text-wrap:balance }
   .topic-cloud { gap:6px 16px }
@@ -134,9 +134,92 @@ html:has(.tag-directory) { scroll-behavior:auto }
   .topic-cloud .weight-3 { font-size:18px }
   .topic-cloud .weight-2 { font-size:16px }
   .photo-banner { min-height:274px }
-  .development .photo-banner h1 { font-size:clamp(31px,8.5vw,46px); letter-spacing:-.03em }
-  .development .blog-banner p { font-size:15px }
+  .photo-banner h1 { font-size:clamp(31px,8.5vw,46px); letter-spacing:-.03em }
+  .blog-banner p { font-size:15px }
   .photo-credit { font-size:10px }
   .topic-story { padding:15px 5px }
   .topic-story h3 { font-size:17px }
+}
+
+/* Consistent type and color across directory pages, reading views and tools. */
+.blog-page { --progress:var(--teal); --accent:var(--teal); --heading-font:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif }
+html[data-theme=dark] .blog-page { --soft:#21272e; --muted:#bfc9d4; --line:#363e47; --paper:#1d2125 }
+.blog-page .site-header .main-nav a[aria-current] { text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:2px }
+.blog-page .site-footer a { white-space:nowrap }
+.blog-page .site-footer { color:var(--muted); padding-block:26px }
+.blog-page :is(.narrow-page,.wide-page,.article,.engineering-map) :is(h1,h2,h3),.blog-page .quote-block {
+  font-family:var(--heading-font); letter-spacing:normal; line-height:1.45
+}
+.blog-page :is(.lead,.project-reading-note,.project-copy>p,.project-directory-row p,.experience-role,.experience-feature>p,.experience-tags li,.experience-note p,.offer-intro,.article-subtitle,.post-meta-row,.article-meta,.badge-gallery-heading,.badge-gallery-item figcaption span,.badge-gallery-heading span:first-child,.skill-grid span,.project-slogan,.toc a,.toc-title,.project-metrics span,.tag-post time) { color:var(--muted) }
+.blog-page :is(.badge-gallery-item figcaption,.toc a:hover,.toc a.current) { color:var(--ink) }
+.blog-page :is(.button,.article-tool,.reader-toolbar button,.reader-settings summary,.library-filters button) { background:var(--soft); border-color:var(--line); color:var(--ink); font-family:inherit }
+.blog-page :is(.button.primary,.library-filters button[aria-pressed=true],.reader-toolbar button[aria-pressed=true]) { background:var(--teal); border-color:var(--teal); color:var(--bg) }
+.blog-page .lead { font-size:18px; margin-bottom:28px; line-height:1.95 }
+.blog-page .site-footer,.blog-page .page-shell { min-width:0 }
+.blog-page .journal-side h2 { margin-top:0 }
+.blog-page .section-main { min-width:0 }
+.section-main>:is(.wide-page,.narrow-page) { padding:34px 0 80px; width:95%; margin-inline:auto }
+.section-main>.narrow-page { max-width:940px }
+.section-main>.projects-page { max-width:1340px }
+.section-main>.interview-page { width:95% }
+.section-columns { padding-bottom:65px }
+.section-columns .section-main>.narrow-page { margin:0; width:auto; max-width:none; padding:0 }
+.section-columns .archive-list { border-color:var(--line); border-width:1px }
+.blog-page .archive-entry h2 { margin:6px 0 8px; font-size:clamp(21px,1.65vw,28px) }
+.archive-page .archive-entry>p { font-size:16px; font-style:italic; line-height:1.75 }
+.archive-page .article-filters { border:1px solid var(--line); border-radius:6px; padding:16px }
+.archive-page .article-filters :is(input,select) { background:var(--paper); color:var(--ink); border-color:var(--line); min-width:0; width:100% }
+.archive-page .article-filters button { color:var(--teal); background:var(--paper) }
+.section-columns .journal-about p { color:var(--muted); margin-bottom:0 }
+.section-main .projects-intro .lead { margin-top:0 }
+.blog-page .experience-feature { border-width:1px 0 0; padding-inline:0 }
+.blog-page .experience-mark { color:var(--teal) }
+.blog-page .capability-list article { border-width:1px 0 0; padding:18px 0 }
+.blog-page .quote-block { line-height:1.9; font-size:17px }
+.section-main .interview-sidebar { min-width:0 }
+.blog-page .interview-section h2 { margin-top:0 }
+.blog-page .interview-answer summary { min-height:38px }
+.blog-page .interview-index a { color:var(--muted) }
+.blog-page .interview-index a[aria-current],.blog-page .interview-index a:hover { color:var(--teal) }
+
+/* Articles use the same menu on a compact bar so the text starts above the fold. */
+body.reading-page .site-header { background:var(--soft); border-bottom:1px solid var(--line); box-shadow:none; backdrop-filter:none }
+body.reading-page .site-header :is(.brand,.main-nav a,.theme-toggle,.nav-disclosure:not([hidden])) { color:var(--ink); text-shadow:none }
+body.reading-page .site-header .main-nav a:is(:hover,[aria-current]) { color:var(--teal) }
+.reading-page .page-shell { max-width:1320px }
+.reading-page .article-layout { padding-block:40px 90px; gap:clamp(32px,4vw,68px); grid-template-columns:minmax(0,850px) minmax(190px,260px) }
+.reading-page .article-layout .article-header h1 { font:750 clamp(30px,3vw,46px)/1.32 var(--heading-font); letter-spacing:-.02em; text-wrap:pretty }
+.reading-page .article-header { padding-bottom:18px }
+.reading-page .article-header :is(.volume-location,.eyebrow,.course-crumbs) { margin:0 0 12px; color:var(--teal) }
+.reading-page .article-header .article-subtitle { margin:8px 0 12px; line-height:1.55 }
+.reading-page .article-header .article-meta { font:14px/1.7 var(--heading-font) }
+.reading-page .article-header .topic-links-inline { display:flex; gap:8px; margin:12px 0 0; flex-wrap:wrap }
+.reading-page .article-header .topic-links-inline a { color:var(--teal); background:color-mix(in srgb,var(--teal) 9%,var(--bg)); font-size:13px; padding:1px 8px; border-radius:4px }
+.reading-page .article-body h2 { border-bottom:1px solid var(--line); padding-bottom:9px }
+.reading-page .toc { top:84px; border:0; padding:0 }
+.reading-page .toc-title { text-transform:uppercase; font-size:14px; letter-spacing:.07em; color:var(--ink) }
+.reading-page .toc input { background:var(--soft); color:var(--ink) }
+.reading-page .toc nav a { font-size:14px; line-height:1.55; padding-block:6px }
+.reading-page .toc nav a.current { color:var(--teal) }
+@media (max-width:970px) {
+  .blog-page .nav-shell { height:auto; gap:0 10px }
+  .section-main>:is(.wide-page,.narrow-page) { width:calc(100% - 48px) }
+  .section-columns .section-main>.narrow-page { width:auto }
+  .section-main>.interview-page { gap:24px }
+}
+@media (max-width:920px) {
+  .reading-page .article-layout { grid-template-columns:minmax(0,1fr) }
+}
+@media (max-width:600px) {
+  .section-main>:is(.wide-page,.narrow-page) { width:calc(100% - 36px); padding-top:24px }
+  .section-main .interview-filter input { padding-inline:10px; font-size:15px }
+  .blog-page .lead { font-size:16px }
+  .reading-page .article-layout .article-header h1 { font-size:clamp(25px,6.8vw,32px); text-wrap:balance }
+  .reading-page .article-layout { padding-top:24px }
+  .reading-page .article-header .article-meta { font-size:13px }
+  .reading-page .article-header .article-subtitle { font-size:17px }
+  .archive-page .article-filters label { min-width:100% }
+  .blog-page .interview-section h2 { font-size:23px }
+  .section-columns .section-main>.narrow-page { padding-top:0 }
+  .blog-page .site-footer { margin:0; padding-inline:18px }
 }
