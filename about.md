@@ -11,8 +11,6 @@ permalink: /about/
 <div class="narrow-page">
   <p class="lead">你好，我是王新峰，正在深圳大学攻读电子信息工程硕士学位，预计 2027 年 6 月毕业。我曾在 vivo、道通科技和华为实习，目前正在寻找 AI Agent 与大模型应用研发方向的工作。</p>
 
-  <div class="quote-block">「帮我设个明早七点的闹钟。」手机助手点了保存，任务就算完成了吗？我希望它能再查一次闹钟列表，确认闹钟已启用，下次响铃时间是明早七点。让 Agent 学会核对自己的执行结果，是我最感兴趣的工程问题之一。</div>
-
   <h2>实习经历</h2>
   <div class="timeline">
     <div class="timeline-item"><div class="timeline-date">2026.07 — 2026.10</div><div><h3>华为 · AI 应用开发实习生</h3><p>参与研发助手的工作流设计与自动化评测。用状态机管理从需求分析到代码检视的各个阶段，自动检查每个阶段的交付成果，并支持失败重试和断点续传。</p></div></div>
