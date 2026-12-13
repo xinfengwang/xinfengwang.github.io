@@ -5,12 +5,12 @@
   status: 源码与交互示例
   repo: hifi-html
   featured: true
-  summary: HiFi HTML 是我给 Codex 和 Claude Code 写的原型工具。说清楚页面长什么样、点了会发生什么，它就会生成一个双击就能打开的 HTML 文件。
-  story: 比如这份《山野志》校样，前一段写松林，下一段却出现了冷杉。点一下「冷杉」，看看编辑留了什么批注。
+  summary: HiFi HTML 是一款适用于 Codex 和 Claude Code 的原型设计工具，可根据需求描述、界面截图或产品文档生成支持离线交互的 HTML 原型。
+  story: 杂志审校示例支持在正文中定位和处理批注。旅行预订示例展示了从选择路线、核算费用到提交和取消订单的完整流程。
   links:
-    - label: 打开校样
+    - label: 杂志审校
       url: /hifi-html/examples/proof.html
-    - label: 试订行程
+    - label: 旅行预订
       url: /hifi-html/examples/roam.html
     - label: 更多示例
       url: /hifi-html/start.html
@@ -26,8 +26,8 @@
   status: 源码与演示视频
   repo: soramart-rainy-night
   featured: true
-  summary: 我用 Three.js 在街角开了一家便利店。外面一直在下雨，隔着橱窗能看见一排排货架。
-  story: 进店挑一份便当，拿起来转个面，看看包装。到收银台结完账，还能拿到一张购物小票。
+  summary: SoraMart 是基于 Three.js 构建的三维交互作品。场景以雨夜街角的便利店为背景，支持在街景全貌与店内视角之间切换。
+  story: 进入店内后，可沿货架自由移动，旋转查看商品包装，调整购物篮中的商品数量，并在模拟结账后生成购物小票。
   links:
     - label: 本地运行说明
       url: https://github.com/xinfengwang/soramart-rainy-night#快速开始
@@ -36,7 +36,7 @@
   height: 720
   alt: 雨夜的街角，撑伞的行人经过亮着灯的便利店
   video: soramart.mp4
-  caption: 72 秒逛完便利店，从街角走到收银台
+  caption: 场景演示 · 街景浏览、商品选购与模拟结账（72 秒）
 
 - id: reprolab
   name: ReproLab · 科研工作台
@@ -45,15 +45,15 @@
   status: 源码与运行文档
   repo: reprolab
   featured: true
-  summary: 隔了几周再改报告，一张图到底是用哪版数据画的，常常得翻半天文件夹。做 ReproLab 时，我把画图用的数据、代码和运行环境都跟图表关联起来了。
-  story: 现在从报告里选一张图，就能找到当时的运行记录。换了数据，还可以再跑一遍，对比两次结果。
+  summary: ReproLab 是面向科研数据分析与结果复现的本地工作台。每次分析都会记录输入数据、执行代码和运行环境，并将这些信息与生成的图表关联。
+  story: 研究人员可从报告中的图表追溯原始运行记录，在数据更新后重新执行分析，比较两次结果的差异。
   links:
-    - label: 看图表如何溯源
+    - label: 图表溯源机制
       url: https://github.com/xinfengwang/reprolab/blob/main/docs/05-PROVENANCE.md
     - label: 本地运行指南
       url: https://github.com/xinfengwang/reprolab/blob/main/docs/12-RUNBOOK.md
-  detail: 重跑时怎样比较结果
-  note: ReproLab 先检查运行环境，再按类型和标题配对两次生成的图表和表格，比较数值时允许一定的误差。这个版本适合在本地使用，多人部署还需要配置身份验证和代码执行隔离。
+  detail: 复现方法与部署条件
+  note: 复现时，系统先核对运行环境，再按类型和标题匹配两次分析生成的图表与表格，并根据设定的误差范围比较数值。当前版本适合本地使用，多用户部署需另行配置身份验证和代码执行隔离。
   sources:
     - label: 数据、代码与环境的哈希
       path: backend/app/services/lineage/hashing.py
@@ -71,15 +71,15 @@
   status: 源码与仿真场景
   repo: smart-home-multi-agent
   featured: true
-  summary: 我搭了一个模拟的家，给几个 Agent 分了工。一个看传感器读数，一个预测接下来的室温，另一个决定要不要调空调。
-  story: 最后一个专门负责检查方案。发现问题就写明原因，退回去重做。只有检查通过，空调才会启动。
+  summary: Smart Home 是面向居家照护的多智能体系统，采用 LangGraph 协调环境监测、趋势预测、方案校验与设备控制。
+  story: 在空调控制仿真中，系统根据传感器读数预测室温变化，制定调节方案。若方案未通过校验，决策模块会根据反馈调整方案。
   links:
-    - label: 看仿真演示
+    - label: 仿真演示
       url: https://raw.githubusercontent.com/xinfengwang/smart-home-multi-agent/main/docs/showcase/showcase-demo.gif
-    - label: 看系统架构
+    - label: 系统架构
       url: https://github.com/xinfengwang/smart-home-multi-agent/blob/main/docs/architecture.svg
-  detail: 从仿真到真实设备
-  note: 我用 LangGraph 记录每轮决策和检查结果。重试次数用完后，流程会停下来，只有通过检查的方案才能发给设备。仿真可以用模拟模型，接入真实设备需要另外配置 Home Assistant 并联调。
+  detail: 仿真环境与设备接入
+  note: 系统记录每轮决策与校验结果。若方案在达到重试上限后仍未通过校验，流程终止，系统不下发控制指令。仿真环境可使用模拟模型，接入实际设备需配置 Home Assistant 并完成联调。
   sources:
     - label: 任务调度
       path: agent_engine/agents/supervisor.py
@@ -97,44 +97,44 @@
   status: 设计文档与交互快照
   repo: vivo-gui-instruction-agent
   featured: true
-  summary: 「帮我加个闹铃」和「新建一个闹钟」说的是同一件事。在手机上，两句话都指向「时钟 → 闹钟 → 添加闹钟」。
-  story: 我把 47 个应用里的操作路径整理成了一个知识库。选一个功能，展开就能看到它对应的各种说法。
+  summary: 该知识库收录了 47 个手机应用的操作路径，将自然语言指令与具体的界面操作关联，支持按应用、功能和操作节点检索。
+  story: 以设置闹钟为例，「添加闹铃」和「新建闹钟」两种表达均对应「时钟 → 闹钟 → 添加闹钟」这一路径。
   links:
-    - label: 看知识库是怎么做的
+    - label: 知识库构建流程
       url: https://github.com/xinfengwang/vivo-gui-instruction-agent/blob/main/docs/knowledge-pipeline.md
-  detail: 公开了哪些数据
-  note: 展示快照涵盖 47 个应用、5,285 个操作节点和 37,166 条基础指令。仓库里有设计文档和处理后的交互快照，未公开原始截图、完整采集源码或自动执行评测。
+  detail: 数据规模与公开范围
+  note: 公开快照包含 5,285 个操作节点和 37,166 条基础指令。仓库提供设计文档和可交互的数据快照，未公开原始截图、完整采集源码及自动执行评测结果。
   image: gui.png
   width: 1440
   height: 1100
   alt: 手机操作知识库的应用列表与指令统计
   video: gui-knowledge.mp4
-  caption: 21 秒演示，查找应用、操作节点和指令
+  caption: 检索演示 · 应用、操作节点与自然语言指令（21 秒）
 
 - id: comfort-system
   name: SmartHome Comfort · 室内舒适度
   status: 源码与操作说明
   repo: SmartHome-Comfort-System
   featured: false
-  summary: 在手机上调整偏好的温度，电脑上的面板会同步更新。还能顺着温湿度曲线，看看一天里什么时候最舒服。
+  summary: 根据室内温湿度和个人偏好生成环境调节建议。手机端与桌面端实时同步温度设置和监测数据。
 
 - id: elderly-health
   name: 智慧养老健康管理
   status: 源码与使用说明
   repo: elderly-health-management
   featured: false
-  summary: 可以记录血压和心率，查看最近一周的变化，设置用药提醒。我还用 Ollama 接了一个本地模型，做了问答功能。
+  summary: 面向居家养老的健康管理系统，提供血压与心率记录、近七天趋势图和用药提醒，并通过 Ollama 接入本地语言模型，支持健康信息问答。
 
 - id: coding-notes
   name: 华为算法面试速记
   status: 分类索引与题图
   repo: huawei-coding-interview
   featured: false
-  summary: 我按解题思路整理了常见的手写代码题。比如复习双指针时，可以把「三数之和」和「接雨水」放在一起看。
+  summary: 按哈希、双指针、滑动窗口、动态规划等主题整理常见算法面试题，提供分类索引、题图与解题要点。
 
 - id: blog
-  name: 这个博客
+  name: 技术博客源码
   status: 网站源码
   repo: xinfengwang.github.io
   featured: false
-  summary: 我用 Jekyll 和 GitHub Pages 搭了这个站。文章目录、站内搜索和你正在看的项目页，源码都在这里。
+  summary: 本站采用 Jekyll 构建，通过 GitHub Pages 发布。仓库包含文章源文件、页面模板，以及站内搜索和项目展示功能的实现。

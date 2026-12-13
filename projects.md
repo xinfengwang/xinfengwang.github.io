@@ -2,10 +2,10 @@
 layout: section
 banner: photo
 heading: Projects
-deck: 我在 GitHub 上的项目
+deck: GitHub 项目集
 title: 项目
 permalink: /projects/
-description: "王新峰的 GitHub 项目。试用 HiFi HTML 做的杂志校样和旅行预订页，逛逛雨夜便利店，看看我做的科研工作台、智能家居和手机操作知识库。"
+description: "王新峰的 GitHub 公开项目，涵盖交互原型、三维场景、科研工具与智能体应用。收录项目介绍、在线示例、演示视频和技术文档。"
 ---
 {% assign featured = site.data.projects | where: "featured", true %}
 {% assign others = site.data.projects | where: "featured", false %}
@@ -57,7 +57,7 @@ description: "王新峰的 GitHub 项目。试用 HiFi HTML 做的杂志校样�
   {% endfor %}
 
   <section id="more-projects">
-    <h2>更多项目和笔记</h2>
+    <h2>其他项目与学习笔记</h2>
     {% for project in others %}
     <article class="project-directory-row" id="{{ project.id }}">
       <h3><a href="{{ site.profile.github }}/{{ project.repo }}" target="_blank" rel="noreferrer">{{ project.name }} ↗</a></h3>
