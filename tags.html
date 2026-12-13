@@ -1,21 +1,13 @@
 ---
 layout: default
-title: 文章标签
+title: Tags
+description: 按标签浏览王新峰博客的全部文章，查找 Agent 开发、RAG、工具调用与评估相关内容。
 permalink: /tags/
+banner: tags
 ---
-<div class="narrow-page">
-  <p class="eyebrow">TAGS</p>
-  <h1>文章标签</h1>
-  {% assign tags = site.tags | sort %}
-  {% assign used_tags = '|' %}
-  {% for tag in tags %}
-    {% assign tag_id = tag[0] | replace: ' ', '-' %}
-    {% assign key = tag_id | prepend: '|' | append: '|' %}
-    {% if used_tags contains key %}{% assign tag_id = tag_id | append: '-' | append: forloop.index %}{% endif %}
-    {% assign used_tags = used_tags | append: key %}
-    <section class="tag-section" id="{{ tag_id | escape }}">
-      <h2>{{ tag[0] }} <span>{{ tag[1].size }}</span></h2>
-      {% for post in tag[1] %}<div class="tag-post"><time>{{ post.date | date: "%Y-%m-%d" }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></div>{% endfor %}
-    </section>
-  {% endfor %}
+<header class="blog-banner paper-banner"><h1>Tags</h1></header>
+<div class="tag-directory">
+  <nav class="topic-cloud" aria-label="全部标签" id="tag-cloud">{% include tag-index.html %}</nav>
+  {% include tag-index.html groups=true %}
+  <a class="tags-back" href="#tag-cloud" aria-label="回到标签云" title="回到标签云">↑</a>
 </div>

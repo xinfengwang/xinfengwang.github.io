@@ -108,6 +108,7 @@ layout: default
       {{ content }}
       {% include chapter-questions.html %}
     </div>
+    {% include tag-links.html items=page.tags %}
     {% if volume %}
       {% include volume-end.html %}
     {% elsif page.engineering_publish %}

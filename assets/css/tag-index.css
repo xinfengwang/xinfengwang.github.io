@@ -1,0 +1,142 @@
+/* Full-width mastheads and transparent navigation on the index pages. */
+:root:not([data-theme="dark"]):has(.banner-page) {
+  --ink:#373e46; --bg:white; --accent:#007c95; --muted:#545f6b; --line:#e9ecef
+}
+.banner-page { --tag-text:#496077; --teal:#007990 }
+[data-theme=dark] .banner-page { --tag-text:#c0cbd6; --teal:#77d5e8 }
+.banner-page .site-header {
+  background:linear-gradient(#0002,transparent); border:0; backdrop-filter:none; position:absolute; inset:0 0 auto;
+  color:#fff; box-shadow:none
+}
+.banner-page .nav-shell { max-width:none; padding-inline:20px; height:60px }
+.banner-page .brand { color:white; font:850 18px/1.3 "Segoe UI",sans-serif; letter-spacing:-.25px }
+.banner-page .main-nav { align-items:center; gap:clamp(18px,2.6vw,44px) }
+.banner-page .site-header .main-nav a,.banner-page .main-nav .theme-toggle {
+  color:#fff; font:800 13px/1.4 "Segoe UI",sans-serif; letter-spacing:.8px;
+  text-transform:uppercase; text-shadow:0 1px 5px #0004
+}
+.banner-page .main-nav .theme-toggle { border:0; background:none; padding:0; font-size:18px; order:1 }
+.banner-page .main-nav .search-link { order:2; display:flex; align-items:center }
+.banner-page .main-nav a:hover,.banner-page .main-nav button:hover { opacity:.78 }
+.banner-page .page-shell { max-width:none; padding:0 }
+.banner-page .development { padding:0 0 70px }
+.blog-banner {
+  position:relative; isolation:isolate; overflow:hidden; width:100%; display:flex;
+  flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  color:white; padding:36px 18px 15px
+}
+.blog-banner h1,.development .blog-banner h1 {
+  color:white; font:750 clamp(46px,5.4vw,88px)/1.13 "Segoe UI","Microsoft YaHei",sans-serif;
+  letter-spacing:-.035em; margin:0; text-wrap:balance
+}
+.photo-banner {
+  min-height:clamp(340px,27.2vw,430px);
+  background:linear-gradient(#0c18257d,#0b132076),url('../img/shenzhen-bay.jpg') center 63% / cover
+}
+.development .blog-banner p { font-size:18px; font-weight:350; margin:7px 0 0; color:white; line-height:1.65; text-shadow:0 1px 4px #162536 }
+.photo-credit { position:absolute; right:14px; bottom:9px; font-size:11px; color:#fff; text-shadow:0 1px 4px #000 }
+.journal a.photo-credit:hover { color:#fff }
+.paper-banner {
+  min-height:clamp(206px,13.55vw,262px); padding-block:18px;
+  background:
+    linear-gradient(135deg,transparent 80%,#12283244 81%,#867e14 81.15%,#aaa21b 85%,#183e4a 85.1%,#245466 87%),
+    linear-gradient(135deg,transparent 30%,#315d6e66 31%,#346c80 31.2%,#22566c 89%),
+    linear-gradient(45deg,#113949 16%,#081e27 17%,#507782 17.15%,#486d76 34%,#163d4c 34.15%,#215064 38%,#142c36 39%,#507584 39.15%)
+}
+.paper-banner::before,.paper-banner::after { content:""; position:absolute; inset:0; z-index:-1 }
+.paper-banner::before { background:linear-gradient(135deg,#a09a23 9%,#777215 13%,#09283899 13.12%,transparent 14%) }
+.paper-banner::after {
+  opacity:.2; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.9' d='M0 0h150v150H0z'/%3E%3C/svg%3E")
+}
+.journal-columns {
+  width:95%; max-width:1800px; margin:0 auto; display:grid; align-items:start;
+  grid-template-columns:minmax(0,3.5fr) minmax(245px,1fr); gap:3.7%; padding-top:30px
+}
+.journal-columns .development-feed { border-top:0 }
+.journal-columns .chapter-preview { padding-block:30px 34px }
+.journal-columns .chapter-preview:first-of-type { padding-top:16px }
+.journal-columns .chapter-preview h2 { font-size:clamp(25px,1.8vw,34px); text-wrap:pretty }
+.journal-columns .chapter-preview p[lang] { font-size:clamp(17px,1.1vw,20px) }
+.journal-columns .chapter-description { font-size:clamp(16px,1vw,18px) }
+.journal-columns .chapter-credit { font-size:clamp(17px,1.1vw,21px) }
+.journal-columns .mast-links { margin-top:22px }
+.journal-side h2 { margin:0 0 18px; font:650 14px/1.45 "Segoe UI",sans-serif; text-transform:uppercase; letter-spacing:.07em }
+.journal-avatar[hidden] { display:none }
+.journal-avatar { display:block; width:65%; max-width:160px }
+.journal-avatar img { width:100%; height:auto; object-fit:cover; display:block; border-radius:5px }
+.journal-about p { font-size:14px; line-height:1.8; margin-top:16px }
+.social-row { display:flex; gap:12px; margin-top:18px }
+.social-row a { display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:#535b64; color:white }
+.social-row a:hover { background:var(--teal); color:var(--bg) }
+.social-row svg { width:19px; height:19px; fill:currentColor }
+.journal-tags { border-top:1px solid var(--line); margin-top:22px; padding-top:20px }
+/* The full tag cloud and the sidebar share the same five frequency bands. */
+.tag-directory { width:calc(100% - 48px); max-width:clamp(960px,63vw,1260px); margin:46px auto 84px }
+.topic-cloud { display:flex; align-items:baseline; flex-wrap:wrap; gap:9px 20px; scroll-margin-top:20px }
+.topic-cloud a {
+  display:inline-flex; align-items:baseline; font-size:16px; line-height:1.68; padding:2px 0;
+  font-weight:400; color:var(--tag-text); max-width:100%; overflow-wrap:anywhere
+}
+.topic-cloud .weight-2 { font-size:18px }
+.topic-cloud .weight-3 { font-size:20px; font-weight:550 }
+.topic-cloud .weight-4 { font-size:24px; color:var(--teal); font-weight:550 }
+.topic-cloud .weight-5 { font-size:30px; color:var(--teal); font-weight:750 }
+.topic-cloud sup { font:400 12px/1 "Segoe UI",sans-serif; margin-left:4px; top:-.45em; position:relative }
+.topic-cloud a:hover,.journal .topic-cloud a:hover { text-decoration:none; color:var(--teal) }
+.topic-cloud a:is(:hover,:focus-visible) span { text-decoration:underline; text-underline-offset:4px }
+.journal-tags .topic-cloud { gap:5px 15px }
+.journal-tags .topic-cloud a { font-size:14px }
+.journal-tags .topic-cloud .weight-2 { font-size:15px }
+.journal-tags .topic-cloud .weight-3 { font-size:17px }
+.journal-tags .topic-cloud .weight-4 { font-size:19px }
+.journal-tags .topic-cloud .weight-5 { font-size:22px }
+.journal-tags sup { font-size:10px }
+html:has(.tag-directory) { scroll-behavior:auto }
+.topic-group>span[id] { scroll-margin-top:10px }
+.topic-group { scroll-margin-top:0; padding-top:10px; margin:26px 0; outline:none }
+.topic-group h2 { margin:0 0 8px; font-size:20px; line-height:1.4; font-weight:400; color:var(--teal); display:flex; gap:6px; align-items:center }
+.topic-group h2 svg { width:20px; height:20px }
+.topic-story { display:block; padding:18px 20px; border-bottom:1px solid var(--line) }
+.topic-story h3 { text-wrap:pretty; font-size:18px; font-weight:500; line-height:1.5; margin:0 }
+.topic-story p,.topic-story time { display:block; font-size:14px; font-weight:350; line-height:1.6; margin:6px 0 0; color:var(--muted) }
+.topic-story:is(:hover,:focus-visible) :is(h3,p,time) { color:var(--teal) }
+.topic-group:last-of-type:target { min-height:95vh }
+.tags-back { display:none; position:fixed; right:3%; bottom:32px; background:var(--bg); color:var(--teal); font:22px/1 sans-serif; border:1px solid var(--line); width:38px; height:38px; border-radius:50%; place-items:center }
+.tag-directory:has(.topic-group:target) .tags-back { display:grid }
+.topic-links-inline { gap:8px 14px; font-size:14px; color:var(--muted); margin-top:16px }
+.topic-links-inline a:hover { text-decoration:underline; text-underline-offset:4px }
+@media (max-width:970px) {
+  .banner-page .site-header .nav-disclosure:not([hidden]) { color:white }
+  .banner-page .site-header .main-nav { background:var(--bg); padding:14px; border-radius:4px; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; box-shadow:0 6px 17px #0002 }
+  .banner-page .site-header .main-nav a,.banner-page .site-header .main-nav .theme-toggle { font-size:12px; text-shadow:none; color:var(--ink); justify-content:center }
+  .banner-page .site-header .main-nav .theme-toggle { font-size:17px }
+  .journal-columns { width:calc(100% - 48px); grid-template-columns:1fr; gap:30px }
+  .journal-tags { margin-top:0; border-top:none }
+  .journal-side { display:flex; flex-direction:column-reverse; gap:25px }
+  .journal-about { border-top:1px solid var(--line); padding-top:22px }
+  .journal-avatar { width:112px }
+  .tag-directory { margin-top:30px }
+  .paper-banner { padding-top:48px }
+  .photo-banner { min-height:300px; padding-top:60px }
+}
+@media (max-width:600px) {
+  .banner-page .nav-shell { padding-inline:14px }
+  .banner-page .site-header .main-nav { column-gap:1px; padding-inline:5px }
+  .banner-page .brand { font-size:16px }
+  .banner-page .site-header .main-nav a { font-size:11px; letter-spacing:.3px }
+  .journal-columns,.tag-directory { width:calc(100% - 36px) }
+  .journal-columns .chapter-preview h2 { font-size:clamp(21px,5.7vw,26px); text-wrap:balance }
+  .topic-cloud { gap:6px 16px }
+  .topic-cloud a { font-size:15px; min-height:32px }
+  .topic-cloud .weight-5 { font-size:24px }
+  .topic-cloud .weight-4 { font-size:21px }
+  .topic-cloud .weight-3 { font-size:18px }
+  .topic-cloud .weight-2 { font-size:16px }
+  .photo-banner { min-height:274px }
+  .development .photo-banner h1 { font-size:clamp(31px,8.5vw,46px); letter-spacing:-.03em }
+  .development .blog-banner p { font-size:15px }
+  .photo-credit { font-size:10px }
+  .topic-story { padding:15px 5px }
+  .topic-story h3 { font-size:17px }
+}

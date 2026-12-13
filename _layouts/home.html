@@ -1,22 +1,4 @@
 ---
 layout: default
 ---
-<div class="journal development">
-  <header class="mast">
-    <div>
-      <p class="byline">Wang Xinfeng</p>
-      <h1>王新峰的技术博客</h1>
-      <p>我在这里写 AI Agent 的设计与开发。从判断一个任务是否需要 Agent 开始，逐步讲清模型如何使用工具、获取知识、调整计划，以及我们怎样检验它是否完成了任务。</p>
-      <div class="mast-links"><a href="{{ '/reading-guide/' | relative_url }}">阅读指南 →</a><a href="{{ '/archive/' | relative_url }}">浏览全部文章</a></div>
-    </div>
-    <figure>
-      <img src="{{ '/assets/img/shenzhen-bay.jpg' | relative_url }}" alt="深圳湾公园树荫下的行人和在海边眺望远山的人们" width="1340" height="893" fetchpriority="high">
-      <figcaption>深圳湾公园 &nbsp;·&nbsp; <a href="https://unsplash.com/photos/a-group-of-people-walking-down-a-street-next-to-a-body-of-water-3v4NnM-lwWc" rel="noreferrer">Cai Fang / Unsplash</a></figcaption>
-    </figure>
-  </header>
-  <section class="reading-return" data-reading-return hidden aria-label="继续阅读"></section>
-  <div id="agent-knowledge-map"><span id="start"></span><span id="essays"></span>
-    {% include feature-index.html %}
-  </div>
-  <a class="more-writing" id="selected-projects" href="{{ '/projects/' | relative_url }}">查看项目与源码 →</a>
-</div>
+{% include journal-list.html heading=site.title subtitle="王新峰的技术博客 · AI Agent 与大模型应用开发" %}

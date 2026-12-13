@@ -1,0 +1,19 @@
+<div class="journal development">
+  <header class="blog-banner photo-banner">
+    <h1>{{ include.heading | escape }}</h1>
+    <p>{{ include.subtitle | escape }}</p>
+    <a class="photo-credit" href="https://unsplash.com/photos/a-group-of-people-walking-down-a-street-next-to-a-body-of-water-3v4NnM-lwWc" rel="noreferrer">深圳湾公园 · Cai Fang / Unsplash</a>
+  </header>
+  <div class="journal-columns">
+    <div id="agent-knowledge-map">
+      <span id="start"></span><span id="essays"></span>
+      <section class="reading-return" data-reading-return hidden aria-label="继续阅读"></section>
+      {% include feature-index.html %}
+      <div id="selected-projects" class="mast-links">
+        <a href="{{ '/reading-guide/' | relative_url }}">阅读指南 →</a>
+        <a href="{{ '/archive/' | relative_url }}">全部文章 →</a>
+      </div>
+    </div>
+    {% include journal-side.html %}
+  </div>
+</div>

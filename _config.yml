@@ -17,18 +17,28 @@ profile:
 
 nav:
   - title: 首页
+    short: Tech
     url: /
   - title: Agent 开发
+    short: Series
     url: /agent-engineering/
   - title: 全部文章
+    short: Archive
     url: /archive/
+  - title: Tags
+    short: Tags
+    url: /tags/
   - title: 面试笔记
+    short: Notes
     url: /interviews/
   - title: 项目
+    short: Projects
     url: /projects/
   - title: 个人经历
+    short: Experience
     url: /experience/
   - title: 关于我
+    short: About
     url: /about/
 
 exclude:

@@ -42,8 +42,9 @@
   {% endif %}
   {% if page.url == "/interviews/" %}<link rel="stylesheet" href="{{ '/assets/css/interviews.css' | relative_url }}?v=outline">{% endif %}
   <link rel="stylesheet" href="{{ '/assets/css/journal.css' | relative_url }}?v=development-1">
+  <link rel="stylesheet" href="{{ '/assets/css/tag-index.css' | relative_url }}?v=1">
 </head>
-<body>
+<body{% if page.layout == "home" or page.banner %} class="banner-page"{% endif %}>
   <a class="skip-link" href="#main-content">跳到正文</a>
   {% include header.html %}
   <main class="page-shell" id="main-content" tabindex="-1">{{ content }}</main>

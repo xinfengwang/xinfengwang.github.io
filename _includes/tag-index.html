@@ -1,0 +1,35 @@
+{% assign tag_pairs = site.tags | sort %}
+{% for pair in tag_pairs %}
+  {% assign topic_name = pair[0] %}
+  {% assign topic_id = topic_name | replace: ' ', '-' %}
+  {% assign topic_spaced = topic_id | replace: '-', ' ' %}
+  {% if topic_name == topic_id and topic_id != topic_spaced and site.tags[topic_spaced] %}{% continue %}{% endif %}
+  {% assign tagged_posts = pair[1] %}
+  {% if topic_name != topic_id and site.tags[topic_id] %}
+    {% assign tagged_posts = tagged_posts | concat: site.tags[topic_id] | uniq | sort: 'date' | reverse %}
+  {% endif %}
+  {% assign topic_count = tagged_posts.size %}
+  {% if include.groups %}
+    <section class="topic-group" id="{{ topic_id | escape }}" tabindex="-1">
+      {% case topic_id %}
+        {% when 'Coding-Agent' %}<span id="Coding-Agent-21"></span>
+        {% when 'Context-Engineering' %}<span id="Context-Engineering-23"></span>
+        {% when 'Function-Calling' %}<span id="Function-Calling-33"></span>
+      {% endcase %}
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 3a1 1 0 0 1 1-1h9l10 10a1.4 1.4 0 0 1 0 2l-8 8a1.4 1.4 0 0 1-2 0L2 12ZM6 7a1.6 1.6 0 1 0 3.2 0A1.6 1.6 0 1 0 6 7"/></svg>{{ topic_name | escape }}</h2>
+      {% for entry in tagged_posts %}
+        <a class="topic-story" href="{{ entry.url | relative_url }}">
+          <h3>{{ entry.title | escape }}</h3>
+          {% if entry.subtitle %}<p>{{ entry.subtitle | escape }}</p>{% else %}<time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%Y-%m-%d" }}</time>{% endif %}
+        </a>
+      {% endfor %}
+    </section>
+  {% else %}
+    {% if topic_count >= 20 %}{% assign weight = 5 %}
+    {% elsif topic_count >= 10 %}{% assign weight = 4 %}
+    {% elsif topic_count >= 5 %}{% assign weight = 3 %}
+    {% elsif topic_count >= 2 %}{% assign weight = 2 %}
+    {% else %}{% assign weight = 1 %}{% endif %}
+    <a href="{{ '/tags/' | relative_url }}#{{ topic_id | uri_escape }}" class="weight-{{ weight }}" title="{{ topic_name | escape }} · {{ topic_count }} 篇"><span>{{ topic_name | escape }}</span><sup>{{ topic_count }}</sup></a>
+  {% endif %}
+{% endfor %}

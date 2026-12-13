@@ -3,13 +3,6 @@ layout: default
 title: Agent 开发
 description: 从需求和系统架构出发，用六篇文章串起模型接入、工具调用、上下文管理、任务编排和上线评估。
 permalink: /agent-engineering/
+banner: series
 ---
-<div class="journal development" id="topics">
-  <header class="series-intro">
-    <h1>Agent 开发</h1>
-    <p>怎样从一次模型调用开始，做出一个能独立完成任务的 Agent？这六篇按开发顺序展开，从明确需求、编写执行循环，到接入工具与知识库、编排长任务，再到评估和上线。</p>
-  </header>
-  <section class="reading-return" data-reading-return hidden aria-label="继续阅读"></section>
-  {% include feature-index.html %}
-  <a class="more-writing" href="{{ '/archive/' | relative_url }}">浏览全部文章与项目笔记 →</a>
-</div>
+<div id="topics">{% include journal-list.html heading=page.title subtitle="从系统设计、工具调用与知识检索，到任务编排、评估和上线" %}</div>
