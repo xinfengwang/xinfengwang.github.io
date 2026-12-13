@@ -106,6 +106,8 @@ layout: default
 
     <details class="mobile-toc" id="mobile-toc" hidden>
       <summary>本文目录</summary>
+      <input id="mobile-toc-filter" type="search" placeholder="查找小节或知识点…" aria-label="查找小节或知识点">
+      <p id="mobile-toc-empty" hidden>没有匹配的内容</p>
       <nav id="mobile-toc-list" aria-label="本文目录"></nav>
     </details>
 
@@ -203,9 +205,9 @@ layout: default
   <aside class="toc" id="toc" hidden>
     <div class="toc-title">Outline{% if volume %}<button id="outline-toggle" type="button" aria-controls="outline-links" aria-expanded="true">收起</button>{% endif %}</div>
     <div id="outline-links">
-    <input id="toc-filter" type="search" placeholder="筛选小节…" aria-label="筛选小节">
+    <input id="toc-filter" type="search" placeholder="查找小节或知识点…" aria-label="查找小节或知识点">
     <nav id="toc-list" aria-label="文章大纲"></nav>
-    <p id="toc-empty" hidden>没有匹配的小节</p>
+    <p id="toc-empty" hidden>没有匹配的内容</p>
     {% if volume %}<div class="outline-footer"><a href="#comments">评论</a><a href="#main-content">回到顶部 ↑</a></div>
     {% include volume-end.html %}{% endif %}
     </div>

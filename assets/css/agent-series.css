@@ -83,3 +83,28 @@ html[data-reader-width=wide] .reading-page .volume-reader { padding-inline:0; gr
 .request-flow>div:not(.flow-reads) { max-width:300px; margin:auto }
 .request-flow>div.flow-review { border-color:var(--teal); color:var(--teal); background:color-mix(in srgb,var(--teal) 8%,var(--paper)) }
 .flow-reads { display:grid; grid-template-columns:1fr 1fr; gap:16px }
+
+/* Standalone, deep-linkable entries within each section. */
+.volume-reader .article-body .practice-heading { margin:1.6em 0 .6em; font-size:1.1em }
+.volume-reader .point-list { margin:0 0 1.2em; border-bottom:1px solid var(--line) }
+.volume-reader .article-body .point-list p {
+  margin:0; display:grid; grid-template-columns:minmax(145px,26%) minmax(0,1fr);
+  gap:1.25em; align-items:baseline; border-top:1px solid var(--line); padding:.8em .3em;
+  line-height:1.78; scroll-margin-top:96px
+}
+.volume-reader .point-list .point-title { font-weight:650; font-size:.95em; line-height:1.6; text-decoration:none; color:var(--ink) }
+.volume-reader .point-title:is(:hover,:focus-visible) { color:var(--teal); text-decoration:underline }
+.volume-reader .stack-table tr { scroll-margin-top:96px }
+.volume-reader .stack-table th:first-child { width:17% }
+.volume-reader .stack-table td:nth-child(2) { width:27% }
+.volume-reader .point-list p:target,.volume-reader .stack-table tr:target td {
+  background:color-mix(in srgb,var(--teal) 9%,var(--paper)); outline-offset:2px
+}
+.volume-reader .point-list p:target .point-title,.volume-reader .toc a.point-hit { color:var(--teal) }
+.volume-reader .toc a.point-hit { font-weight:500; border-bottom:1px solid var(--line) }
+.volume-reader .mobile-toc input { padding:.6em; width:100%; margin:.8em 0; font:inherit; color:inherit; border:1px solid var(--line); border-radius:4px; background:var(--soft) }
+.volume-reader :is(.toc,.mobile-toc) [hidden] { display:none }
+@media(max-width:680px) {
+  .volume-reader .article-body .point-list p { display:block; padding:.8em .1em }
+  .volume-reader .point-list .point-title { display:block; margin-bottom:.3em; font-size:1em }
+}

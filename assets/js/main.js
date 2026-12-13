@@ -102,16 +102,38 @@
       toggle.textContent = panel.hidden ? '展开' : '收起';
     });
 
-    const filter = document.getElementById('toc-filter');
-    if (filter && tocList) {
-      filter.addEventListener('input', () => {
-        const q = filter.value.trim().toLowerCase();
-        const links = [...tocList.querySelectorAll('a')];
-        links.forEach(a => a.hidden = !a.dataset.text.includes(q));
-        const empty = document.getElementById('toc-empty');
-        if (empty) empty.hidden = links.some(a => !a.hidden);
+    // Keep the initial outline short. A search also exposes the individual
+    // implementation notes and technology comparison rows, in reading order.
+    const topics = [...article.querySelectorAll('.point-list > p, .stack-table tbody tr')].map(node => ({
+      id: node.id,
+      title: node.querySelector('.point-title, th').textContent,
+      text: node.textContent.toLowerCase()
+    }));
+    function enableSearch(input, nav, empty) {
+      if (!input || !nav) return;
+      const original = [...nav.children];
+      input.addEventListener('input', () => {
+        const query = input.value.trim().toLowerCase();
+        const terms = query.split(/\s+/);
+        const matches = text => terms.every(term => text.includes(term));
+        original.forEach(a => a.hidden = !matches(a.dataset.text));
+        nav.querySelectorAll('.point-hit').forEach(a => a.remove());
+        if (query) {
+          for (const topic of topics) {
+            if (!matches(topic.text)) continue;
+            const link = document.createElement('a');
+            link.href = '#' + topic.id;
+            link.className = 'point-hit';
+            link.textContent = topic.title;
+            if (nav === mobileTocList) link.addEventListener('click', () => { mobileToc.open = false; });
+            nav.append(link);
+          }
+        }
+        if (empty) empty.hidden = !!nav.querySelector('a:not([hidden])');
       });
     }
+    enableSearch(document.getElementById('toc-filter'), tocList, document.getElementById('toc-empty'));
+    enableSearch(document.getElementById('mobile-toc-filter'), mobileTocList, document.getElementById('mobile-toc-empty'));
 
     article.querySelectorAll('table').forEach(table => {
       const wrap = document.createElement('div');

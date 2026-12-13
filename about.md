@@ -14,12 +14,12 @@ permalink: /about/
   <div class="quote-block">手机里有好几个“设置”按钮，助手怎么知道用户想点哪一个？沿着操作路径往回看，就会发现前一个页面和按钮本身一样重要。我喜欢从这些细节入手，把一项任务从理解到执行的过程讲清楚。</div>
 
   <h2 id="capabilities">技术能力与代表实践</h2>
-  <p>下面四组文章分别讲助手怎么找信息、怎么行动、怎么核对结果，以及怎样把工作交给下一个人。</p>
+  <p>下面四个方向分别涉及助手怎么找信息、怎么行动、怎么核对结果，以及怎样把工作交给下一个人。</p>
   <div class="capability-list">
-    <article><h3>检索与上下文</h3><p>把手机里的操作路径整理成可检索的记录，再结合关键词和语义查找候选。遇到误选时，沿着检索结果查清正确路径是没找到，还是排名太靠后。</p><p><a href="{{ '/2026/09/15/gui-agent-function-tree/' | relative_url }}">GUI 知识构建案例 →</a> · <a href="{{ '/2026/09/15/rag-badcase-debugging/' | relative_url }}">RAG 排查方法 →</a></p></article>
-    <article><h3>编排与执行边界</h3><p>我参与过规划器和执行器的设计。在智能家居原型里，助手先读取环境，再提出方案。校验没通过时，流程会根据原因决定是否重新规划。</p><p><a href="{{ '/2026/09/09/smart-home-agent-loop/' | relative_url }}">智能家居工作流 →</a> · <a href="{{ '/2026/11/05/agent-checkpoint-idempotency/' | relative_url }}">检查点与幂等设计 →</a></p></article>
-    <article><h3>结果验证与可追溯性</h3><p>在 ReproLab 里，从报告中的数字可以找回生成它的代码、数据和运行记录。重新执行后，再比较两次结果，检查哪些地方发生了变化。</p><p><a href="{{ '/2026/09/15/reprolab-provenance/' | relative_url }}">ReproLab 溯源设计 →</a> · <a href="{{ '/2026/09/11/agent-tracing/' | relative_url }}">Trace 分层定位 →</a></p></article>
-    <article><h3>研发 Agent 工程</h3><p>研发任务常常跨越多轮对话。把需求、设计、代码变更和验证结果分别留下来，接手的人才能知道哪些结论已经核实，哪些还需要检查。</p><p><a href="{{ '/2026/11/01/reliable-development-agent-harness/' | relative_url }}">Harness 方法复盘 →</a> · <a href="{{ '/experience/' | relative_url }}">实习职责与经历 →</a></p></article>
+    <article><h3>检索与上下文</h3><p>把手机里的操作路径整理成可检索的记录，再结合关键词和语义查找候选。遇到误选时，沿着检索结果查清正确路径是没找到，还是排名太靠后。</p><p><a href="{{ '/agent-engineering/agent-context/#ingestion' | relative_url }}">数据采集与预处理 →</a> · <a href="{{ '/agent-engineering/operations/#knowledge' | relative_url }}">检索优化方法 →</a></p></article>
+    <article><h3>编排与执行边界</h3><p>我参与过规划器和执行器的设计。在智能家居原型里，助手先读取环境，再提出方案。校验没通过时，流程会根据原因决定是否重新规划。</p><p><a href="{{ '/agent-engineering/orchestration/#workflow' | relative_url }}">工作流设计 →</a> · <a href="{{ '/agent-engineering/orchestration/#automation' | relative_url }}">审批与异常恢复 →</a></p></article>
+    <article><h3>结果验证与可追溯性</h3><p>在 ReproLab 里，从报告中的数字可以找回生成它的代码、数据和运行记录。重新执行后，再比较两次结果，检查哪些地方发生了变化。</p><p><a href="{{ '/agent-engineering/agent-context/#advanced' | relative_url }}">知识溯源与引用 →</a> · <a href="{{ '/agent-engineering/evaluation-deployment/#tracing' | relative_url }}">日志与可观测性 →</a></p></article>
+    <article><h3>研发 Agent 工程</h3><p>研发任务常常跨越多轮对话。把需求、设计、代码变更和验证结果分别留下来，接手的人才能知道哪些结论已经核实，哪些还需要检查。</p><p><a href="{{ '/agent-engineering/evaluation-deployment/#testing' | relative_url }}">测试与评估 →</a> · <a href="{{ '/experience/' | relative_url }}">实习职责与经历 →</a></p></article>
   </div>
   <p class="muted">项目页标明公开资料与当前边界；方法文章用于说明设计思路，具体实现范围以仓库资料为准。</p>
 

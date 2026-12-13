@@ -22,7 +22,7 @@ permalink: /experience/
           <li><strong>上下文工程：</strong>构建 Workspace + Codebase 双层上下文体系，Workspace 沉淀全局业务、架构事实与工程约束，Codebase 承载单服务 SDD、代码及开发态上下文，支持 RR/IR 到 US 不同粒度研发任务的动态上下文注入。</li>
           <li><strong>自动化评测与质量闭环：</strong>搭建 DSABench 三层组合评测与七维评分体系，并结合 verify.py、CodeReview、DT 等机制对阶段产物进行独立校验；通过 Benchmark / Badcase 持续定位问题并驱动 Harness 迭代，累计支撑 4000+ 次内部调用。</li>
         </ul>
-        <p><a class="text-link" href="{{ '/2026/11/01/reliable-development-agent-harness/' | relative_url }}">技术复盘：研发 Agent 的流程、上下文与验证闭环 →</a></p>
+        <p><a class="text-link" href="{{ '/agent-engineering/orchestration/' | relative_url }}">相关技术 · 工作流与多智能体协作 →</a></p>
         <figure class="offer-preview">
           <a href="{{ '/assets/img/huawei-internship-certificate.png' | relative_url }}" target="_blank" rel="noreferrer"><img src="{{ '/assets/img/huawei-internship-certificate.png' | relative_url }}" alt="华为实习证明节选，盖章单位为华为技术有限公司，落款日期为 2026 年 10 月 16 日" loading="lazy"></a>
           <figcaption>华为实习证明 · 节选预览 · 2026.10.16</figcaption>

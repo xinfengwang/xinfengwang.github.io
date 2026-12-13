@@ -19,7 +19,6 @@ comment_issue: 8
 
 > 一次改动要能回答四个问题。哪里出了问题，用什么样本复现，哪项调整产生了变化，以及哪些原有能力可能被破坏。
 
-
 <h2 id="monitoring">一、Agent 运行监控</h2>
 
 ### 从系统健康看到任务结果
@@ -42,6 +41,20 @@ comment_issue: 8
 
 监控维度可以放模型版本、工具名称和任务类型。具体用户与任务标识用于权限受控的追踪查询，避免把每个任务都变成时序指标上的独立标签。
 
+<h4 class="practice-heading">从服务健康到业务结果</h4>
+<div class="point-list">
+<p id="monitoring-1"><a class="point-title" href="#monitoring-1">Agent 在线状态监控</a> <span>从不同入口发起无副作用的探测，分别检查服务进程、模型就绪和最短业务路径。单看端口响应会漏掉内部依赖故障。</span></p>
+<p id="monitoring-2"><a class="point-title" href="#monitoring-2">Agent 任务执行状态监控</a> <span>按状态观察任务数量与停留时间。单独标出等待用户、排队和执行中的最老任务，区分合理暂停与卡死。</span></p>
+<p id="monitoring-3"><a class="point-title" href="#monitoring-3">用户请求量与并发量监控</a> <span>同时看单位时间新请求数和正在处理的请求数。流量稳定而并发上升时，优先检查耗时和下游积压。</span></p>
+<p id="monitoring-4"><a class="point-title" href="#monitoring-4">模型调用成功率监控</a> <span>按模型版本统计成功尝试数与总尝试数，把初次成功和重试成功分开。最终任务成功可能掩盖供应商波动。</span></p>
+<p id="monitoring-5"><a class="point-title" href="#monitoring-5">API 响应时间监控</a> <span>把首字、完整响应和队列等待分别画成分布。按接口与任务类别比较尾部延迟，避免长任务拉高所有请求的均值。</span></p>
+<p id="monitoring-6"><a class="point-title" href="#monitoring-6">工具调用成功率监控</a> <span>分别记录连接成功、参数有效和业务执行成功。异常增加时按工具版本、错误类别和租户定位范围。</span></p>
+<p id="monitoring-7"><a class="point-title" href="#monitoring-7">RAG 检索命中率监控</a> <span>明确命中的定义。返回非空结果只代表有候选，真正找到有效依据需要标注样本或抽样核查。</span></p>
+<p id="monitoring-8"><a class="point-title" href="#monitoring-8">Token 消耗量监控</a> <span>按模板、模型和任务拆分输入、输出及重试用量。输入突然增长时对比最近的历史保留与检索回填策略。</span></p>
+<p id="monitoring-9"><a class="point-title" href="#monitoring-9">系统资源使用监控</a> <span>同时观察 CPU、内存、显存、磁盘与连接池。用排队时间和吞吐变化验证资源占用是否已影响业务。</span></p>
+<p id="monitoring-10"><a class="point-title" href="#monitoring-10">异常日志与故障报警</a> <span>同类错误按依赖和时间窗口聚合，告警带一条脱敏样本与处理入口。恢复后统计发现与修复耗时。</span></p>
+<p id="monitoring-11"><a class="point-title" href="#monitoring-11">关键业务链路和服务依赖健康检查</a> <span>定期走一遍鉴权、检索、调用和结果保存链路。使用专用测试数据，避免健康探测产生真实对外动作。</span></p>
+</div>
 
 <h2 id="evaluation">二、Agent 效果评估</h2>
 
@@ -73,6 +86,21 @@ comment_issue: 8
 
 先检查退化的六道题。如果里面有权限隔离或关键工具误用，就不能用其他六道题的改善抵消。保留一份稳定的基准集，另建一份持续收集线上新问题的挑战集。用于调试的样本和最终验收的样本分开管理，防止对已知答案过度优化。
 
+<h4 class="practice-heading">不同指标分别怎样计算</h4>
+<div class="point-list">
+<p id="evaluation-1"><a class="point-title" href="#evaluation-1">用户满意度评估</a> <span>满意度和反馈覆盖率一起展示。对主动评分和随机抽访分别统计，再从未评分用户中抽查潜在问题。</span></p>
+<p id="evaluation-2"><a class="point-title" href="#evaluation-2">任务完成率分析</a> <span>先固定任务范围与观察期，再按入口、版本和难度分组。排除重复提交后，把每项未完成任务归到首次流失阶段。</span></p>
+<p id="evaluation-3"><a class="point-title" href="#evaluation-3">Agent 回答准确率评估</a> <span>把答案拆成可核实的事实与建议。对照权威资料标注正确、错误和无法判定，并报告未判定比例。</span></p>
+<p id="evaluation-4"><a class="point-title" href="#evaluation-4">意图识别准确率评估</a> <span>构建意图混淆矩阵，检查哪些类别最易互相误判。低频但代价高的意图单独看召回率与误触发率。</span></p>
+<p id="evaluation-5"><a class="point-title" href="#evaluation-5">工具调用成功率评估</a> <span>除调用尝试的成功率外，再统计一次选对工具且参数正确的比例，识别依靠多次重试才完成的任务。</span></p>
+<p id="evaluation-6"><a class="point-title" href="#evaluation-6">知识库召回率与准确率评估</a> <span>用同一份相关证据标注分别衡量 Precision@K 与 Recall@K。缺少可用答案的样本单列，检查错误引用率。</span></p>
+<p id="evaluation-7"><a class="point-title" href="#evaluation-7">RAG 忠实度与相关性评估</a> <span>忠实度看每句事实有没有证据，相关性看材料和回答是否解决原问题。准确引用一段无关文字仍然属于未解答。</span></p>
+<p id="evaluation-8"><a class="point-title" href="#evaluation-8">多 Agent 协作效率评估</a> <span>固定总预算，比较单 Agent 与多角色方案的耗时、返工和漏项。把调度、交接与最终汇总一起纳入成本。</span></p>
+<p id="evaluation-9"><a class="point-title" href="#evaluation-9">业务流程自动化率评估</a> <span>只把适合自动完成的任务放入分母。分子要求全程无人介入且结果合格，主动退出和转交另行记录。</span></p>
+<p id="evaluation-10"><a class="point-title" href="#evaluation-10">人工干预率分析</a> <span>区分制度要求、用户主动选择、模型无法处理和系统故障四种原因。优先减少可避免的介入，保留必要审批。</span></p>
+<p id="evaluation-11"><a class="point-title" href="#evaluation-11">线上问题采样、归因和复现</a> <span>从失败、低评分和看似成功的任务中分层抽样。还原版本、输入和工具响应，在隔离环境找出最早差异。</span></p>
+<p id="evaluation-12"><a class="point-title" href="#evaluation-12">评估集持续维护和版本对比</a> <span>保留不随日常调试改动的固定集，增加按时间更新的挑战集。升级时按样本 ID 对齐新旧结果，逐项审查退化。</span></p>
+</div>
 
 <h2 id="model">三、模型与 Prompt 优化</h2>
 
@@ -90,6 +118,20 @@ comment_issue: 8
 
 模型故障时优先保留用户已经完成的工作。根据能力差异切换到备用模型、只读查询或人工接手。降级后明确告诉用户哪些步骤尚未完成。
 
+<h4 class="practice-heading">模型变更的实验方法</h4>
+<div class="point-list">
+<p id="model-1"><a class="point-title" href="#model-1">大模型版本升级</a> <span>在真实输入的脱敏副本上并行运行新旧模型，停用测试路径中的外部写入。先检查输出契约和拒答，再看质量收益。</span></p>
+<p id="model-2"><a class="point-title" href="#model-2">多模型效果对比</a> <span>所有候选先共享模板与预算，第二轮才允许单独调参。这样可以同时评估直接替换和深度适配的成本。</span></p>
+<p id="model-3"><a class="point-title" href="#model-3">模型路由策略优化</a> <span>依据输入模态、长度、任务难度和授权范围路由。每条路由留一组固定样本，防止复杂任务被错误分给轻量模型。</span></p>
+<p id="model-4"><a class="point-title" href="#model-4">Prompt 迭代与优化</a> <span>每次改动关联一个明确失败类型。保存修改前后的样本输出，检查修好目标问题时是否引入新的范围外行为。</span></p>
+<p id="model-5"><a class="point-title" href="#model-5">上下文长度优化</a> <span>分别缩减历史、示例和检索片段，比较关键字段遗失、证据覆盖与费用。先移除重复材料，最后才压缩必要事实。</span></p>
+<p id="model-6"><a class="point-title" href="#model-6">模型推理参数调整</a> <span>以基础参数为对照，逐一改变采样温度、候选范围或输出上限。对同一输入重复试验，观察方差和截断比例。</span></p>
+<p id="model-7"><a class="point-title" href="#model-7">输出格式与稳定性优化</a> <span>统计解析失败、字段缺失和枚举越界，分别补足 Schema 与服务端校验。严格模式下仍需检查业务含义。</span></p>
+<p id="model-8"><a class="point-title" href="#model-8">模型幻觉问题分析</a> <span>逐句回查回答是否得到候选材料支持。区分没有召回、模型忽略证据、来源冲突和凭空补充四类根因。</span></p>
+<p id="model-9"><a class="point-title" href="#model-9">模型调用成本优化</a> <span>按成功任务拆出推理、检索、工具与重试费用。对高支出任务先减少无效轮次，再考虑更便宜的模型。</span></p>
+<p id="model-10"><a class="point-title" href="#model-10">小模型与大模型协同</a> <span>轻量模型处理明确分类，复杂输入交给能力更强的模型。抽查未升级的请求，估算错误停留在小模型的比例。</span></p>
+<p id="model-11"><a class="point-title" href="#model-11">模型降级、备用模型和故障切换策略</a> <span>备用模型上线前验证模板、工具格式和数据范围。切换时记录原因，主服务恢复后逐步放量，避免频繁往返。</span></p>
+</div>
 
 <h2 id="knowledge">四、知识库与记忆系统优化</h2>
 
@@ -107,6 +149,21 @@ comment_issue: 8
 
 对长期记忆做定期核查，区分用户明确保存的偏好、系统临时推断和一次性任务条件。每项记忆记录来源、更新时间和过期策略。用户纠正后同步更新相关缓存与摘要，避免下次会话又把错误信息写回来。
 
+<h4 class="practice-heading">沿数据链路定位问题</h4>
+<div class="point-list">
+<p id="knowledge-1"><a class="point-title" href="#knowledge-1">知识库内容更新</a> <span>给内容源指定维护人和更新期限，记录最后核对时间。高频问题对应的资料优先检查，缺失内容进入维护队列。</span></p>
+<p id="knowledge-2"><a class="point-title" href="#knowledge-2">过期知识清理</a> <span>在检索时排除过期版本，历史查询明确指定日期。清理缓存与派生索引后用原问题复查旧答案是否消失。</span></p>
+<p id="knowledge-3"><a class="point-title" href="#knowledge-3">知识库增量更新</a> <span>按变更事件识别新增、修改和撤回。记录处理游标，周期性全量比对源清单，发现丢失事件后补算。</span></p>
+<p id="knowledge-4"><a class="point-title" href="#knowledge-4">文档解析质量优化</a> <span>对失败页分格式留样，比较阅读顺序、表头、脚注与关键数字。更新解析器后重跑这些样本，记录新增错误。</span></p>
+<p id="knowledge-5"><a class="point-title" href="#knowledge-5">文档切片策略优化</a> <span>保持证据标注在原文上的坐标不变，对比固定长度、按标题和父子块策略。同步统计重复片段与上下文开销。</span></p>
+<p id="knowledge-6"><a class="point-title" href="#knowledge-6">Embedding 模型升级</a> <span>用新模型重编码语料并建立独立索引。检查跨语言和冷门术语表现，切换查询端时同时失效旧向量缓存。</span></p>
+<p id="knowledge-7"><a class="point-title" href="#knowledge-7">向量检索策略优化</a> <span>用精确近邻结果作为参照，逐步调整候选范围。把权限过滤后的有效候选数与 P95 延迟放在一起比较。</span></p>
+<p id="knowledge-8"><a class="point-title" href="#knowledge-8">Rerank 重排序优化</a> <span>固定召回列表，只替换重排模型或候选数量。观察正确证据进入前几名的变化，并记录增加的推理时间。</span></p>
+<p id="knowledge-9"><a class="point-title" href="#knowledge-9">用户长期记忆优化</a> <span>抽查记忆是否经过用户允许、是否过期、是否与新指令矛盾。用户修正后，重新生成依赖旧记忆的摘要。</span></p>
+<p id="knowledge-10"><a class="point-title" href="#knowledge-10">知识库权限与数据安全维护</a> <span>组织变更或人员离开后，同步刷新读权限、缓存和附件链接。定期用低权限测试身份回查受限内容。</span></p>
+<p id="knowledge-11"><a class="point-title" href="#knowledge-11">知识冲突和重复内容治理</a> <span>先按实体、有效期与适用范围归组。重复副本共享内容但保留授权来源，相互矛盾的规则交责任人确认。</span></p>
+<p id="knowledge-12"><a class="point-title" href="#knowledge-12">知识更新后的效果回归测试</a> <span>同时测试受影响问题、相邻问题和应保持不变的历史问题。撤回与权限变化要覆盖引用、缓存和父块返回。</span></p>
+</div>
 
 <h2 id="execution">五、Agent 执行能力优化</h2>
 
@@ -122,6 +179,20 @@ comment_issue: 8
 
 优化工作流时，检查哪些步骤能安全并行、哪些审批可以合并展示。多智能体方案要定期和单 Agent 基准比较。一个角色如果只是重复上游的结论，可以先在离线回放中移除，观察质量和延迟，再决定是否调整线上结构。
 
+<h4 class="practice-heading">执行效率从哪里改起</h4>
+<div class="point-list">
+<p id="execution-1"><a class="point-title" href="#execution-1">工具调用策略优化</a> <span>检查最常误选的工具对，补充各自适用条件和反例。对不可改变状态的请求优先提供只读能力。</span></p>
+<p id="execution-2"><a class="point-title" href="#execution-2">任务规划能力优化</a> <span>标注计划中缺依赖、无关步骤与错误顺序。把前置条件和完成证据加入计划，再看重规划次数是否下降。</span></p>
+<p id="execution-3"><a class="point-title" href="#execution-3">复杂任务拆解优化</a> <span>按可独立交付的结果切分任务，明确每一块的输入、输出和失败边界。频繁互相等待的子任务可合并。</span></p>
+<p id="execution-4"><a class="point-title" href="#execution-4">Workflow 流程优化</a> <span>画出关键路径，优先优化决定总耗时的节点。将互不依赖的读取并行，保留有顺序约束的外部写入。</span></p>
+<p id="execution-5"><a class="point-title" href="#execution-5">多 Agent 协作效率优化</a> <span>测量每个角色的独有贡献、重复检索与交接开销。移除一个角色做对照，检查质量是否下降。</span></p>
+<p id="execution-6"><a class="point-title" href="#execution-6">任务失败自动恢复</a> <span>从最后一个已确认状态恢复，先核对外部动作，再重算丢失的中间结果。记录自动恢复与人工修复的比例。</span></p>
+<p id="execution-7"><a class="point-title" href="#execution-7">异常重试机制优化</a> <span>给不同错误设置重试上限和退避间隔。上游与下游共同遵守总时限，避免分层重试放大请求数。</span></p>
+<p id="execution-8"><a class="point-title" href="#execution-8">人机协作流程优化</a> <span>把审核所需的来源和差异直接展示在决策位置。记录用户反复打开哪些材料，以此改进确认界面。</span></p>
+<p id="execution-9"><a class="point-title" href="#execution-9">自动化执行成功率提升</a> <span>按失败频率与可修复程度排序，先处理高频的输入缺失和临时依赖故障。自动化率上升时同步检查错执行率。</span></p>
+<p id="execution-10"><a class="point-title" href="#execution-10">Agent 自我反思与纠错机制优化</a> <span>给复核器提供独立证据或确定性校验错误，再让生成器只改失败部分。没有新增信息时停止循环。</span></p>
+<p id="execution-11"><a class="point-title" href="#execution-11">工具调用次数、执行时长和成本控制</a> <span>给每类任务设置调用次数、时长与费用上限。实时比较剩余额度和下一步预计成本，必要时返回阶段性结果。</span></p>
+</div>
 
 <h2 id="product">六、产品迭代与业务拓展</h2>
 
@@ -152,23 +223,38 @@ assert (b / a - 1) * 100 == 5
 
 扩展到更多租户时，重新验证配额、数据隔离、权限委托和高峰容量。商业化评估还要观察不同客户群的单位服务成本、支持投入和持续使用情况。让产品迭代计划同时写明预期收益、验证周期和停止条件。
 
+<h4 class="practice-heading">怎样评估下一项投入</h4>
+<div class="point-list">
+<p id="product-1"><a class="point-title" href="#product-1">用户需求收集与分析</a> <span>把反馈还原成用户想达到的结果，分清没有入口、缺少能力和已有能力执行失败。结合影响人数与失败代价排序。</span></p>
+<p id="product-2"><a class="point-title" href="#product-2">新业务场景接入</a> <span>新场景先定义支持范围、人工基线与成功凭据，复用已有只读能力试运行，再逐步增加执行权限。</span></p>
+<p id="product-3"><a class="point-title" href="#product-3">新工具与 MCP 服务扩展</a> <span>登记维护人、授权范围、调用价格与故障处理方式。用测试替身和真实只读调用分别验证服务契约。</span></p>
+<p id="product-4"><a class="point-title" href="#product-4">新 Agent 角色扩展</a> <span>明确新角色解决的具体漏项，限制它读取和执行的范围。与现有角色合并方案做同题比较再决定保留。</span></p>
+<p id="product-5"><a class="point-title" href="#product-5">新知识库接入</a> <span>为新来源配置权限、解析方式和更新周期。测试跨库同名实体与文档冲突，确保引用回到正确资料。</span></p>
+<p id="product-6"><a class="point-title" href="#product-6">产品功能迭代</a> <span>每项改动写出目标人群、预期指标和可能退化的体验。分批发布后复查收益，保留撤回条件。</span></p>
+<p id="product-7"><a class="point-title" href="#product-7">系统性能与容量扩展</a> <span>用高峰到达率与实测处理时长估算并发量，分别压测模型、数据库和工具依赖，找出最先饱和的环节。</span></p>
+<p id="product-8"><a class="point-title" href="#product-8">多租户与企业级能力建设</a> <span>按租户分配配额、数据范围、管理权限和审计入口。验证高负载租户不会耗尽其他组织的服务资源。</span></p>
+<p id="product-9"><a class="point-title" href="#product-9">Agent 产品商业化</a> <span>按客群观察每个付费单位的调用、支持和维护成本。比较按席位、按使用量和按结果计价的收益与波动。</span></p>
+<p id="product-10"><a class="point-title" href="#product-10">ROI 投入产出分析</a> <span>用可复核的人工基线估计净收益。把部署、推理、维护和纠错计入同一周期，计算净收益除以总投入并做敏感性分析。</span></p>
+<p id="product-11"><a class="point-title" href="#product-11">业务流程和组织协作方式持续优化</a> <span>把仍需多人反复确认的步骤带回业务访谈。明确资料维护、审批和故障处理的责任人，重新测量整体周转时间。</span></p>
+</div>
 
 <h2 id="stack">七、核心技术栈</h2>
 
 监控、追踪、评估和版本管理应能通过同一组任务与版本标识关联。选工具时可以先试着从一个异常指标回查到原始评估样本，看看中间缺了哪段信息。
 
-| 技术方向 | 可选技术与工具 | 主要用途 |
-| --- | --- | --- |
-| 运行监控 | Prometheus、Grafana | 运行指标监控 |
-| Agent 追踪 | Langfuse、LangSmith | 调用链和成本追踪 |
-| 模型评估 | RAGAS、DeepEval | 质量评估 |
-| 日志分析 | ELK、Loki | 日志检索和分析 |
-| 性能优化 | Redis、异步任务、缓存 | 降低延迟和资源消耗 |
-| 模型优化 | vLLM、模型路由、量化 | 推理效率和成本优化 |
-| 版本管理 | Git、MLflow | 代码、模型和实验管理 |
-| 自动化运维 | CI/CD、Docker、Kubernetes | 发布和运维自动化 |
-| 数据分析 | Python、Pandas、SQL | 运营分析和指标统计 |
-
+<table class="stack-table">
+<thead><tr><th>技术方向</th><th>备选工具与方法</th><th>选型与验证</th></tr></thead>
+<tbody>
+<tr id="stack-1"><th scope="row">运行监控</th><td>Prometheus、Grafana</td><td>用 Prometheus 记录有界标签的计数与耗时分布，在 Grafana 把服务性能、业务结果和发布事件对齐。</td></tr>
+<tr id="stack-2"><th scope="row">Agent 追踪</th><td>Langfuse、LangSmith</td><td>比较 Langfuse 与 LangSmith 能否按任务串起多次调用，尤其检查跨版本比较、成本归属和字段脱敏。</td></tr>
+<tr id="stack-3"><th scope="row">模型评估</th><td>RAGAS、DeepEval</td><td>用人工复核样本校准 RAGAS 或 DeepEval 的自动评分。评价模型或评分说明变化后重测历史基线。</td></tr>
+<tr id="stack-4"><th scope="row">日志分析</th><td>ELK、Loki</td><td>用 ELK 或 Loki 关联错误类别、任务号和服务版本。控制日志保留时间和高频重复内容的开销。</td></tr>
+<tr id="stack-5"><th scope="row">性能优化</th><td>Redis、异步任务、缓存</td><td>先测量缓存命中后的真实节省，再检查异步改造是否只是把等待转移到后台队列。</td></tr>
+<tr id="stack-6"><th scope="row">模型优化</th><td>vLLM、模型路由、量化</td><td>评估推理并发、路由和量化时使用相同质量样本，记录吞吐提升是否伴随难题退化或工具错误。</td></tr>
+<tr id="stack-7"><th scope="row">版本管理</th><td>Git、MLflow</td><td>Git 保存模板和代码变更，实验记录关联模型、评估集与指标版本，使一次决策能回到具体输入。</td></tr>
+<tr id="stack-8"><th scope="row">自动化运维</th><td>CI/CD、Docker、Kubernetes</td><td>把构建、灰度、告警与回退串起来。自动恢复策略先在测试环境演练，保留人工暂停与检查入口。</td></tr>
+<tr id="stack-9"><th scope="row">数据分析</th><td>Python、Pandas、SQL</td><td>用 SQL 固定任务统计口径，用 Python 或 Pandas 分组分析。公开汇总结果前检查去重、时区与异常值处理。</td></tr>
+</tbody></table>
 
 <h2 id="deliverables">八、阶段交付成果</h2>
 
@@ -176,9 +262,29 @@ assert (b / a - 1) * 100 == 5
 
 一条改进记录至少关联原始问题、脱敏样本、负责模块、修复版本和回归结果。修复发布之后，回看受影响的那一类任务是否真的改善，并向反馈人说明处理结果。
 
+<h4 class="practice-heading">交付时要附上什么</h4>
+<div class="point-list">
+<p id="deliverables-1"><a class="point-title" href="#deliverables-1">Agent 运营监控平台</a> <span>能从业务指标下钻到版本、任务类型和脱敏轨迹。每张图标注更新时间、统计窗口和负责人。</span></p>
+<p id="deliverables-2"><a class="point-title" href="#deliverables-2">运行效果评估报告</a> <span>同时呈现总体指标、关键分组、样本量及失败案例，单独列出相对上一版本新增的退化。</span></p>
+<p id="deliverables-3"><a class="point-title" href="#deliverables-3">模型优化方案</a> <span>记录模型、模板和路由的候选变更，标出预期收益、对照试验、风险与回退方案。</span></p>
+<p id="deliverables-4"><a class="point-title" href="#deliverables-4">知识库优化记录</a> <span>按来源记录变动片段、索引版本和受影响问题，附上更新前后的引用与权限核验结果。</span></p>
+<p id="deliverables-5"><a class="point-title" href="#deliverables-5">版本迭代计划</a> <span>每项计划标明问题证据、责任人、预计成本、依赖和完成条件。上轮未兑现的收益需要重新评估。</span></p>
+<p id="deliverables-6"><a class="point-title" href="#deliverables-6">业务价值和 ROI 分析报告</a> <span>保存人工处理基线、真实运行支出、复核时间和计算公式。分别报告不同业务量下的结果范围。</span></p>
+<p id="deliverables-7"><a class="point-title" href="#deliverables-7">线上问题复盘和改进记录</a> <span>建立从反馈到样本、修复提交、灰度结果与用户回访的关联，复发时能找到上次的处理依据。</span></p>
+</div>
 
 <h2 id="acceptance">九、阶段验收要点</h2>
 
 随机选择一条最近的反馈，尝试独立完成一遍排查。找到对应任务和版本，复现失败，确认它已经进入评估集，再比较修复前后的结果。若中间任何一步只能靠开发者回忆，说明运行记录仍需要补充。
+
+<h4 class="practice-heading">如何逐项验证</h4>
+<div class="point-list">
+<p id="acceptance-1"><a class="point-title" href="#acceptance-1">核心运行指标能够持续采集</a> <span>主动中断一次指标采集，再恢复服务，检查缺失区间是否被识别，不能把缺失值当成零错误。</span></p>
+<p id="acceptance-2"><a class="point-title" href="#acceptance-2">线上问题能够定位、复现和追踪</a> <span>随机抽取一条差评，沿脱敏任务记录还原触发条件，在隔离环境重现结果并找到对应修复记录。</span></p>
+<p id="acceptance-3"><a class="point-title" href="#acceptance-3">有稳定的评估集和版本对比机制</a> <span>选择两次历史发布，用同一固定集复算分组结果。版本差异应能定位到具体样本与配置。</span></p>
+<p id="acceptance-4"><a class="point-title" href="#acceptance-4">优化工作由真实数据和用户反馈驱动</a> <span>针对一项上线改动追溯原始问题、用户影响和对照结果。缺少反馈的群体也应纳入抽样。</span></p>
+<p id="acceptance-5"><a class="point-title" href="#acceptance-5">版本升级具备测试、灰度和回滚机制</a> <span>抽查一轮发布，核对离线报告、实际灰度分组和停止条件，并验证旧版本可以重新接管在途任务。</span></p>
+<p id="acceptance-6"><a class="point-title" href="#acceptance-6">能够衡量 Agent 对业务效率、成本和质量的实际影响</a> <span>在可比人群与周期内同时报告净节省时间、单位成功成本和错误率，说明样本限制及仍需持续观察的影响。</span></p>
+</div>
 
 再选择一次版本升级，检查是否有固定基准、分组结果、灰度观察与回滚记录。最终回到[需求分析时定义的业务指标](/agent-engineering/system-design/#needs)，重新计算完成率、实际节省工时、单位成本和质量变化。下一轮开发从这些数据暴露出的具体问题开始。

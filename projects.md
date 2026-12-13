@@ -12,7 +12,7 @@ description: "Wang Xinfeng 的公开项目：AI Agent 工程、科研工作台�
     <p class="lead">报告里的数字从哪儿来？设备执行前，谁来检查方案？手机两个页面都有“设置”，助手怎么找到正确的入口？这三个问题分别对应下面的科研工作台、智能家居和手机操作知识库。</p>
   </div>
 
-  <p class="project-reading-note">点项目名看设计和演示，点“项目拆解”读关键取舍。每个仓库旁都标出了现有资料和运行限制。想换换口味，也可以逛逛用 Three.js 搭的雨夜便利店。</p>
+  <p class="project-reading-note">点项目名看设计和演示。每个仓库旁都标出了现有资料和运行限制。想换换口味，也可以逛逛用 Three.js 搭的雨夜便利店。</p>
 
   <section class="project-directory" aria-label="公开项目总览">
     {% for project in site.data.projects %}
@@ -137,7 +137,6 @@ description: "Wang Xinfeng 的公开项目：AI Agent 工程、科研工作台�
       <div class="repo-actions">
         <a class="button primary" href="https://ame-mart-rain-corner.sunnybrioche.chatgpt.site/" target="_blank" rel="noreferrer">体验在线场景 ↗</a>
         <a class="button" href="https://github.com/xinfengwang/soramart-rainy-night" target="_blank" rel="noreferrer">查看 GitHub 仓库 ↗</a>
-        <a class="button" href="{{ '/2026/11/12/soramart-creative-coding/' | relative_url }}">项目拆解 →</a>
       </div>
       <p>作为 Vibe Coding / 创意编程方向的体验案例，展示三维场景与交互闭环；当前定位为小游戏原型。在线访问范围由托管端控制，也可从仓库下载运行。</p>
     </div>
@@ -154,7 +153,7 @@ description: "Wang Xinfeng 的公开项目：AI Agent 工程、科研工作台�
   </article>
 
   <section class="project-footer-note">
-    <p>研发 Agent Harness 的工程经验整理在 <a class="text-link" href="{{ '/2026/11/01/reliable-development-agent-harness/' | relative_url }}">规范、上下文与验证闭环</a>，内容为通用技术复盘，不包含企业项目源码。</p>
+    <p>关于 Agent 应用的工程实践，可以阅读 <a class="text-link" href="{{ '/agent-engineering/evaluation-deployment/' | relative_url }}">系统集成、测试与部署</a>，内容为通用技术复盘，不包含企业项目源码。</p>
     <p>更多代码与实验项目见 <a class="text-link" href="https://github.com/xinfengwang" target="_blank" rel="noreferrer">github.com/xinfengwang ↗</a></p>
   </section>
 </div>
