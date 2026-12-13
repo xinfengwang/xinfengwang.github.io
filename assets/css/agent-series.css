@@ -1,0 +1,90 @@
+/* Article masthead and series navigation for the six development chapters. */
+.reading-page .page-shell { max-width:1510px }
+.volume-heading { display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap; justify-content:space-between; padding:34px 0 10px; border-bottom:1px solid var(--line) }
+.volume-heading .article-header { padding:0; border:none }
+.volume-heading .article-meta { font-size:13px }
+.volume-heading h1 { font:800 clamp(30px,3.2vw,48px)/1.3 var(--heading-font); letter-spacing:-.025em; margin:0; text-wrap:pretty }
+.volume-heading .article-header .article-subtitle { margin:2px 0 10px; font-size:18px; font-weight:350 }
+.volume-heading .article-header .topic-links-inline { margin-top:8px }
+.volume-heading a:hover,.volume-reader a:hover { text-decoration:underline; text-underline-offset:3px }
+.volume-heading .article-meta a,.volume-neighbours a,.outline-footer a { color:var(--teal) }
+.volume-heading .reader-toolbar { gap:0 16px; margin:0; font-size:13px }
+.volume-heading .reader-toolbar :is(button,summary) { background:transparent; color:var(--muted); border:0; min-height:28px; padding:2px 0 }
+.volume-heading .reader-toolbar :is(button,summary):hover { color:var(--teal) }
+.reader-focus .volume-heading { max-width:var(--reading); margin:auto }
+.reader-focus #reader-focus,.volume-heading .reader-toolbar button[aria-pressed=true] { background:var(--teal); color:var(--paper); padding-inline:8px }
+.reading-page .volume-reader { padding:20px 16px 72px; grid-template-columns:minmax(0,1fr) clamp(258px,22vw,324px); gap:clamp(26px,2.8vw,44px) }
+html[data-reader-width=wide] .reading-page .volume-reader { padding-inline:0; grid-template-columns:minmax(0,1fr) 225px }
+.volume-intro { margin-bottom:22px; background:var(--soft); border:1px solid var(--line); border-left:3px solid var(--teal); border-radius:5px; padding:10px 16px; font-size:14px }
+.volume-intro summary,.volume-neighbours { display:flex; align-items:center; gap:6px 12px; flex-wrap:wrap }
+.volume-intro summary { cursor:pointer; list-style:none }
+.volume-intro summary::-webkit-details-marker { display:none }
+.series-label { font-size:12px; background:var(--teal); color:var(--paper); padding:0 5px; border-radius:3px }
+.expand-series { margin-left:auto; color:var(--muted); font-size:13px }
+.expand-series::after { content:" ▸" }
+.volume-intro details[open] .expand-series::after { content:" ▾" }
+.volume-neighbours { column-gap:24px; border-top:1px dashed var(--line); padding-top:7px; margin-top:7px; color:var(--muted) }
+.volume-reader .volume-end-nav { border-top:1px solid var(--line); margin-top:20px; padding-top:12px }
+.volume-reader .volume-end-nav ol { list-style:decimal-leading-zero; padding-left:2em }
+.volume-reader .volume-end-nav li { padding:3px 0 }
+.volume-intro .volume-end-nav { margin-top:10px }
+.volume-reader .article-body { font-size:16.5px; font-family:var(--heading-font); line-height:1.85; overflow-wrap:anywhere }
+.volume-reader .article-body p { margin:0 0 16px; line-height:1.85 }
+.volume-reader .article-body :is(h2,h3),#comments { scroll-margin-top:92px }
+.volume-reader .article-body h2 { font-size:1.5em; margin:30px 0 14px; padding-bottom:6px }
+.volume-reader .article-body h3 { font-size:1.2em; margin:23px 0 12px }
+.volume-reader .article-body blockquote { background:transparent; margin:20px 0; padding:0 0 0 16px; border-left:4px solid var(--line); color:var(--muted); font-weight:600 }
+.volume-reader .article-body blockquote p { margin:0 }
+.volume-reader .article-body a { color:var(--teal); text-decoration:underline; text-underline-offset:3px }
+.volume-reader .article-body :not(pre)>code { background:var(--soft); color:var(--ink) }
+.volume-reader .article-body pre { padding:20px 62px 20px 18px; font-size:14px; background:#172330; line-height:1.65 }
+.volume-reader .article-body pre code { background:none; color:#edf4fa; font-size:inherit }
+.volume-reader .article-table-scroll table { min-width:540px }
+.volume-reader .article-body .passage-block-controls { font-size:12px; margin-top:0 }
+.volume-reader .toc { max-height:calc(100dvh - 100px); padding-right:5px; font-size:14px; overscroll-behavior:contain }
+.volume-reader .toc-title,.outline-footer,.comment-actions { display:flex; justify-content:space-between; gap:12px; align-items:center }
+.volume-reader .toc-title { margin-bottom:8px; font-weight:650 }
+.volume-reader .toc button,#comments button { border:1px solid var(--line); padding:3px 9px; color:var(--muted); background:transparent; border-radius:4px; cursor:pointer; font:13px/1.5 var(--heading-font) }
+.volume-reader .toc input { padding:7px 10px; font:14px/1.35 var(--heading-font) }
+.volume-reader .toc nav a { padding:5px 8px; border-left:2px solid transparent; font-weight:600 }
+.volume-reader .toc nav a.toc-h3 { padding-left:21px; font-weight:400; font-size:13px }
+.volume-reader .toc nav a.current { border-color:var(--teal); background:var(--soft); color:var(--teal) }
+.volume-reader .toc .volume-end-nav a { font-size:13px }
+.outline-footer { margin-top:10px; padding-top:8px; border-top:1px solid var(--line) }
+#comments { border-top:1px solid var(--line); margin-top:32px; padding-top:12px }
+#comments h2 { font-size:24px; margin:8px 0 }
+#comments small { font-weight:500; font-size:14px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted) }
+#comments p,#toc-empty { color:var(--muted); font-size:14px }
+#comments ol { padding:0; list-style:none }
+#comments li { border-top:1px solid var(--line); padding:18px 0 }
+#comments li p { white-space:pre-wrap; overflow-wrap:anywhere; font-size:16px; color:var(--ink) }
+#comments a { color:var(--teal); font-weight:600; font-size:14px }
+#comments .comment-actions a { background:var(--teal); color:var(--paper); border-radius:4px; padding:7px 13px }
+@media(max-width:920px) {
+  .reading-page .volume-reader,html[data-reader-width=wide] .reading-page .volume-reader { grid-template-columns:minmax(0,1fr); padding:18px 0 56px }
+  .volume-heading { padding-top:21px; gap:6px }
+  .volume-heading .article-header .article-meta { font-size:12px }
+  .volume-heading h1 { font-size:clamp(24px,5vw,32px); line-height:1.4 }
+  .volume-heading .reader-toolbar { column-gap:12px }
+  .volume-intro { margin-bottom:12px; padding:10px 12px; font-size:13px }
+  .volume-intro summary { gap:5px 8px }
+  .volume-reader .mobile-toc { margin:10px 0 18px; font-size:15px; border-radius:4px }
+  .volume-reader .article-body { font-size:16px }
+  .volume-reader .article-body h2 { font-size:1.35em }
+  .volume-reader .article-body pre { font-size:13px }
+}
+
+.volume-reader figure { margin:26px auto; font-size:15px }
+.volume-reader figcaption { color:var(--muted); font-size:13px; margin-top:14px; text-align:center }
+.request-flow { text-align:center; max-width:510px }
+.request-flow b { display:block; color:var(--muted); font:20px/1.5 var(--heading-font) }
+.request-flow>div:not(.flow-reads),.flow-reads>div { background:var(--soft); padding:9px; border:1px solid var(--line); border-radius:4px; font-weight:600 }
+.request-flow span { display:block; font-size:13px; color:var(--muted); font-weight:400 }
+.request-flow>div:not(.flow-reads) { max-width:300px; margin:auto }
+.request-flow>div.flow-review { border-color:var(--teal); color:var(--teal); background:color-mix(in srgb,var(--teal) 8%,var(--paper)) }
+.flow-reads { display:grid; grid-template-columns:1fr 1fr; gap:16px }
+.confirm-loss { max-width:640px; border-block:1px solid var(--line); padding:20px 0 }
+.confirm-loss div { display:grid; grid-template-columns:3em 1fr 4em; gap:10px; align-items:center; margin-top:12px }
+.confirm-loss span { background:var(--soft) }
+.confirm-loss i { display:block; height:16px; background:var(--teal) }
+.confirm-loss div:first-of-type i { background:var(--muted) }

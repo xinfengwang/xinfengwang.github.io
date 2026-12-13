@@ -68,21 +68,42 @@
 
       if (mobileTocList) mobileToc.hidden = false;
 
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            tocList.querySelectorAll('a').forEach(a => a.classList.toggle('current', a.getAttribute('href') === `#${entry.target.id}`));
-          }
+      const links = [...tocList.children];
+      let active = -1;
+      function highlight() {
+        let index = 0;
+        headings.forEach((heading, i) => {
+          if (heading.getBoundingClientRect().top <= 135) index = i;
         });
-      }, { rootMargin: '-15% 0px -70% 0px' });
-      headings.forEach(h => observer.observe(h));
+        if (index === active) return;
+        active = index;
+        links.forEach((link, i) => {
+          link.classList.toggle('current', i === index);
+          if (i === index) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      }
+      highlight();
+      window.addEventListener('scroll', highlight, {passive: true});
+      window.addEventListener('resize', highlight);
     }
+
+    const toggle = document.getElementById('outline-toggle');
+    toggle?.addEventListener('click', () => {
+      const panel = document.getElementById('outline-links');
+      panel.hidden = !panel.hidden;
+      toggle.setAttribute('aria-expanded', String(!panel.hidden));
+      toggle.textContent = panel.hidden ? '展开' : '收起';
+    });
 
     const filter = document.getElementById('toc-filter');
     if (filter && tocList) {
       filter.addEventListener('input', () => {
         const q = filter.value.trim().toLowerCase();
-        tocList.querySelectorAll('a').forEach(a => a.hidden = q && !a.dataset.text.includes(q));
+        const links = [...tocList.querySelectorAll('a')];
+        links.forEach(a => a.hidden = !a.dataset.text.includes(q));
+        const empty = document.getElementById('toc-empty');
+        if (empty) empty.hidden = links.some(a => !a.hidden);
       });
     }
 

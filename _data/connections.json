@@ -854,13 +854,13 @@
         "reason": "共同主题：RAG、Vector-Search"
       },
       {
-        "url": "/2026/09/08/rag-for-agent-planning/",
-        "title": "Agent Planning 的 RAG，为什么和普通问答 RAG 不一样？",
-        "reason": "共同主题：RAG"
+        "url": "/agent-engineering/agent-context/",
+        "title": "Agent 开发（03）｜知识库与数据系统建设",
+        "reason": "共同主题：Embedding、RAG"
       },
       {
-        "url": "/2026/09/13/context-engineering-workspace-codebase/",
-        "title": "Context Engineering：Workspace 与 Codebase 应该怎么分？",
+        "url": "/2026/09/08/rag-for-agent-planning/",
+        "title": "Agent Planning 的 RAG，为什么和普通问答 RAG 不一样？",
         "reason": "共同主题：RAG"
       }
     ],
@@ -2612,132 +2612,6 @@
     "related": [],
     "backlinks": []
   },
-  "/agent-engineering/agent-context/": {
-    "source_sha256": "1221943edc0f7913fc066b2e2b53242e7b7464da0cfb5fd4372485afa15891fc",
-    "related": [
-      {
-        "url": "/agent-engineering/orchestration/",
-        "title": "Agent 开发（05）：任务规划与多智能体协作",
-        "reason": "本文引用的延伸阅读"
-      },
-      {
-        "url": "/agent-engineering/tool-design/",
-        "title": "Agent 开发（03）：工具调用与能力扩展",
-        "reason": "这篇文章引用了本文"
-      },
-      {
-        "url": "/2026/09/08/rag-for-agent-planning/",
-        "title": "Agent Planning 的 RAG，为什么和普通问答 RAG 不一样？",
-        "reason": "共同主题：RAG"
-      }
-    ],
-    "backlinks": [
-      {
-        "url": "/agent-engineering/tool-design/",
-        "title": "Agent 开发（03）：工具调用与能力扩展"
-      }
-    ]
-  },
-  "/agent-engineering/agent-loop/": {
-    "source_sha256": "802ade758240116f263011f9ef0abf2f20279d79098dc49ee5bd3ecd116f2731",
-    "related": [
-      {
-        "url": "/agent-engineering/tool-design/",
-        "title": "Agent 开发（03）：工具调用与能力扩展",
-        "reason": "本文引用的延伸阅读"
-      },
-      {
-        "url": "/agent-engineering/system-design/",
-        "title": "Agent 开发（01）：工作原理与系统架构",
-        "reason": "这篇文章引用了本文"
-      },
-      {
-        "url": "/2026/09/15/agent-planning-patterns/",
-        "title": "Planning：ReAct、Plan-and-Execute 与结构化计划怎么选？",
-        "reason": "共同主题：ReAct"
-      }
-    ],
-    "backlinks": [
-      {
-        "url": "/agent-engineering/system-design/",
-        "title": "Agent 开发（01）：工作原理与系统架构"
-      }
-    ]
-  },
-  "/agent-engineering/evaluation-deployment/": {
-    "source_sha256": "251957d5c4eef8c8e55cd6bcd4e8e89887c243dbfa335302e061816ee0b08b18",
-    "related": [
-      {
-        "url": "/agent-engineering/orchestration/",
-        "title": "Agent 开发（05）：任务规划与多智能体协作",
-        "reason": "这篇文章引用了本文"
-      }
-    ],
-    "backlinks": [
-      {
-        "url": "/agent-engineering/orchestration/",
-        "title": "Agent 开发（05）：任务规划与多智能体协作"
-      }
-    ]
-  },
-  "/agent-engineering/orchestration/": {
-    "source_sha256": "821e64b80d2896d5f901417df98f21f7e77d590292ff8bb408d472d4f58f6875",
-    "related": [
-      {
-        "url": "/agent-engineering/evaluation-deployment/",
-        "title": "Agent 开发（06）：评估体系与生产实践",
-        "reason": "本文引用的延伸阅读"
-      },
-      {
-        "url": "/agent-engineering/agent-context/",
-        "title": "Agent 开发（04）：上下文工程与知识管理",
-        "reason": "这篇文章引用了本文"
-      }
-    ],
-    "backlinks": [
-      {
-        "url": "/agent-engineering/agent-context/",
-        "title": "Agent 开发（04）：上下文工程与知识管理"
-      }
-    ]
-  },
-  "/agent-engineering/system-design/": {
-    "source_sha256": "dcb275ea553a46e32094c1e1795017498a869728101485603cdc57bec98b81b2",
-    "related": [
-      {
-        "url": "/agent-engineering/agent-loop/",
-        "title": "Agent 开发（02）：模型交互与执行循环",
-        "reason": "本文引用的延伸阅读"
-      }
-    ],
-    "backlinks": []
-  },
-  "/agent-engineering/tool-design/": {
-    "source_sha256": "b0b52ce753c1ce2ed88ee0257c821121804b0c3e58dbb2626ab7657d28b6bffe",
-    "related": [
-      {
-        "url": "/agent-engineering/agent-context/",
-        "title": "Agent 开发（04）：上下文工程与知识管理",
-        "reason": "本文引用的延伸阅读"
-      },
-      {
-        "url": "/agent-engineering/agent-loop/",
-        "title": "Agent 开发（02）：模型交互与执行循环",
-        "reason": "这篇文章引用了本文"
-      },
-      {
-        "url": "/2026/09/14/mcp-and-function-calling/",
-        "title": "MCP：为什么有 Function Calling 还需要协议层？",
-        "reason": "共同主题：MCP"
-      }
-    ],
-    "backlinks": [
-      {
-        "url": "/agent-engineering/agent-loop/",
-        "title": "Agent 开发（02）：模型交互与执行循环"
-      }
-    ]
-  },
   "/agent-engineering/document-workflow/": {
     "source_sha256": "70176df6fc7aca8ccae32a98358bf097f01e4e139f6943bbf87e14bce0db5f9b",
     "related": [
@@ -2763,6 +2637,11 @@
     "source_sha256": "0d0e61e237178a8c60c51f6859fe27837a2357a5f726bf426c962610a6c20a52",
     "related": [
       {
+        "url": "/agent-engineering/agent-context/",
+        "title": "Agent 开发（03）｜知识库与数据系统建设",
+        "reason": "共同主题：RAG、知识库"
+      },
+      {
         "url": "/2026/09/08/rag-for-agent-planning/",
         "title": "Agent Planning 的 RAG，为什么和普通问答 RAG 不一样？",
         "reason": "共同主题：RAG"
@@ -2771,13 +2650,166 @@
         "url": "/2026/09/13/context-engineering-workspace-codebase/",
         "title": "Context Engineering：Workspace 与 Codebase 应该怎么分？",
         "reason": "共同主题：RAG"
-      },
-      {
-        "url": "/2026/09/15/agent-memory/",
-        "title": "Agent Memory：短期记忆、长期记忆与可控召回",
-        "reason": "共同主题：RAG"
       }
     ],
     "backlinks": []
+  },
+  "/agent-engineering/agent-context/": {
+    "source_sha256": "83e8b5d51c7d78b0a7c3b79b83c218e6eba14f8b6f47260782579c4c3c8a697e",
+    "related": [
+      {
+        "url": "/agent-engineering/orchestration/",
+        "title": "Agent 开发（04）｜工作流与多智能体协作",
+        "reason": "本文引用的延伸阅读"
+      },
+      {
+        "url": "/2026/09/15/rag-basics/",
+        "title": "RAG 基础：Chunk、Embedding、Vector Search 到底怎么串起来？",
+        "reason": "共同主题：Embedding、RAG"
+      },
+      {
+        "url": "/agent-engineering/agent-loop/",
+        "title": "Agent 开发（02）｜Agent 核心能力开发",
+        "reason": "这篇文章引用了本文"
+      }
+    ],
+    "backlinks": [
+      {
+        "url": "/agent-engineering/agent-loop/",
+        "title": "Agent 开发（02）｜Agent 核心能力开发"
+      }
+    ]
+  },
+  "/agent-engineering/agent-loop/": {
+    "source_sha256": "7a138f8affb6548f08c7e15444e462d303b4d72916a544a2fe28911f592d7417",
+    "related": [
+      {
+        "url": "/agent-engineering/agent-context/",
+        "title": "Agent 开发（03）｜知识库与数据系统建设",
+        "reason": "本文引用的延伸阅读"
+      },
+      {
+        "url": "/agent-engineering/orchestration/",
+        "title": "Agent 开发（04）｜工作流与多智能体协作",
+        "reason": "本文引用的延伸阅读"
+      },
+      {
+        "url": "/agent-engineering/system-design/",
+        "title": "Agent 开发（01）｜需求分析与整体架构设计",
+        "reason": "这篇文章引用了本文"
+      }
+    ],
+    "backlinks": [
+      {
+        "url": "/agent-engineering/system-design/",
+        "title": "Agent 开发（01）｜需求分析与整体架构设计"
+      }
+    ]
+  },
+  "/agent-engineering/evaluation-deployment/": {
+    "source_sha256": "745d58b18fd0c8bdf8f580eed89fe7fdbf14ee6f52058189fbc87ac3665c7d56",
+    "related": [
+      {
+        "url": "/agent-engineering/orchestration/",
+        "title": "Agent 开发（04）｜工作流与多智能体协作",
+        "reason": "本文引用的延伸阅读"
+      },
+      {
+        "url": "/agent-engineering/operations/",
+        "title": "Agent 开发（06）｜运营维护与持续优化",
+        "reason": "本文引用的延伸阅读"
+      }
+    ],
+    "backlinks": [
+      {
+        "url": "/agent-engineering/orchestration/",
+        "title": "Agent 开发（04）｜工作流与多智能体协作"
+      }
+    ]
+  },
+  "/agent-engineering/operations/": {
+    "source_sha256": "9aa040a80d0c6e66c1644af96c9c820cd994f00607d72d0bb6b7c950bf9ab93d",
+    "related": [
+      {
+        "url": "/agent-engineering/system-design/",
+        "title": "Agent 开发（01）｜需求分析与整体架构设计",
+        "reason": "本文引用的延伸阅读"
+      },
+      {
+        "url": "/agent-engineering/evaluation-deployment/",
+        "title": "Agent 开发（05）｜系统集成、测试与部署",
+        "reason": "这篇文章引用了本文"
+      }
+    ],
+    "backlinks": [
+      {
+        "url": "/agent-engineering/evaluation-deployment/",
+        "title": "Agent 开发（05）｜系统集成、测试与部署"
+      }
+    ]
+  },
+  "/agent-engineering/orchestration/": {
+    "source_sha256": "632599f319008b2345908fd83e758a3b4a784fb83aa51722711ab5635c0f4e7e",
+    "related": [
+      {
+        "url": "/agent-engineering/evaluation-deployment/",
+        "title": "Agent 开发（05）｜系统集成、测试与部署",
+        "reason": "本文引用的延伸阅读"
+      },
+      {
+        "url": "/agent-engineering/agent-context/",
+        "title": "Agent 开发（03）｜知识库与数据系统建设",
+        "reason": "这篇文章引用了本文"
+      },
+      {
+        "url": "/agent-engineering/agent-loop/",
+        "title": "Agent 开发（02）｜Agent 核心能力开发",
+        "reason": "这篇文章引用了本文"
+      }
+    ],
+    "backlinks": [
+      {
+        "url": "/agent-engineering/agent-context/",
+        "title": "Agent 开发（03）｜知识库与数据系统建设"
+      },
+      {
+        "url": "/agent-engineering/agent-loop/",
+        "title": "Agent 开发（02）｜Agent 核心能力开发"
+      },
+      {
+        "url": "/agent-engineering/evaluation-deployment/",
+        "title": "Agent 开发（05）｜系统集成、测试与部署"
+      },
+      {
+        "url": "/agent-engineering/system-design/",
+        "title": "Agent 开发（01）｜需求分析与整体架构设计"
+      }
+    ]
+  },
+  "/agent-engineering/system-design/": {
+    "source_sha256": "505b302ccf3fc33a8fb5516bc90cef629ead4954d22beb63af9f44bdd91d7978",
+    "related": [
+      {
+        "url": "/agent-engineering/agent-loop/",
+        "title": "Agent 开发（02）｜Agent 核心能力开发",
+        "reason": "本文引用的延伸阅读"
+      },
+      {
+        "url": "/agent-engineering/orchestration/",
+        "title": "Agent 开发（04）｜工作流与多智能体协作",
+        "reason": "本文引用的延伸阅读"
+      },
+      {
+        "url": "/agent-engineering/operations/",
+        "title": "Agent 开发（06）｜运营维护与持续优化",
+        "reason": "这篇文章引用了本文"
+      }
+    ],
+    "backlinks": [
+      {
+        "url": "/agent-engineering/operations/",
+        "title": "Agent 开发（06）｜运营维护与持续优化"
+      }
+    ]
   }
 }

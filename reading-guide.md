@@ -10,19 +10,23 @@ permalink: /reading-guide/
 
 # 从这里开始阅读
 
-你好，我是王新峰。这组 [Agent 开发](/agent-engineering/) 文章写给用过大语言模型、想自己动手开发应用的读者。六篇按一个应用从设计到上线的顺序展开。每篇可以单独阅读，文末也有完整目录。
+你好，我是王新峰。这组 [AI Agent 全栈开发](/agent-engineering/) 文章用一个虚构的校园报修助手，讲清从第一条需求到上线后持续优化的六个阶段。示例制度、工单和统计数字均用于教学。
 
 ## 从哪里读起
 
-第一次接触 Agent，可以从[原理与系统架构](/agent-engineering/system-design/)开始。挑一个自己熟悉的任务，写下期望结果和允许的操作，再跟着[模型交互与执行循环](/agent-engineering/agent-loop/)观察一条请求怎样经过多轮调用得到答案。
+{% for group in site.data.collections_guide %}
+{% for address in group.articles %}
+{% assign story = site.posts | where: 'url', address | first %}
+**[{{ forloop.index }}. {{ story.stage }}]({{ address }})**　{{ story.description }}
 
-已经有了能运行的原型，想把它连到外部服务，可以从[工具调用与能力扩展](/agent-engineering/tool-design/)开始。模型引用了错误资料，或在长对话里遗忘了条件，可以对照[上下文工程与知识管理](/agent-engineering/agent-context/)检查信息在哪一步丢失。
-
-当任务需要分工、等待用户确认或中断后继续执行时，读[任务规划与多智能体协作](/agent-engineering/orchestration/)。准备开放给真实用户时，用[评估体系与生产实践](/agent-engineering/evaluation-deployment/)文末的检查表回看设计。
+{% endfor %}
+{% endfor %}
 
 ## 怎样使用示例和阅读工具
 
-下载 <a href="/assets/examples/agent-lab.mjs" download>agent-lab.mjs</a>，在文件所在目录用 Node.js 24 运行 `node agent-lab.mjs run` 查看一次执行过程，运行 `node agent-lab.mjs test` 做回归检查。示例采用虚构资料，默认在本地运行。第二篇另有可选的模型 API 接入说明。
+第二、三、五篇的 Python 示例可以在 Python 3.10 及以上环境独立运行。第四篇的 PostgreSQL 片段展示事务边界，依赖文中约定的任务表和发件表。
+
+每篇右侧的 Outline 可以筛选、跳转或收起。手机上点开“本文目录”。点击标题下的“评论”可以阅读公开留言，通过 GitHub 登录后在对应的讨论帖中回复。请勿发布个人信息和内部资料。
 
 想查具体名词，可以用[全文搜索](/search/)。其他技术笔记都收录在[全部文章](/archive/)里。
 

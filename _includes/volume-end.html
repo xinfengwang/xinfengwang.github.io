@@ -1,13 +1,9 @@
-<nav class="volume-end-nav" aria-label="本系列文章">
-  <a href="{{ '/agent-engineering/#' | append: volume.id | relative_url }}">{{ volume.title }} · 系列目录</a>
+<div class="volume-end-nav">
+  <a href="{{ '/agent-engineering/#' | append: volume.id | relative_url }}">本系列 · {{ volume.title }}</a>
   <ol>
     {% for address in volume.articles %}
       {% assign story = site.posts | where: 'url', address | first %}
-      <li>{% if address == page.url %}<strong aria-current="page">{{ story.title | escape }}</strong>{% else %}<a href="{{ address | relative_url }}">{{ story.title | escape }}{% if forloop.index == following %} →{% endif %}</a>{% endif %}</li>
+      <li>{% if address == page.url %}<strong aria-current="page">{{ story.stage | escape }}</strong>{% else %}<a href="{{ address | relative_url }}">{{ story.stage | escape }}{% if forloop.index == following %} →{% endif %}</a>{% endif %}</li>
     {% endfor %}
   </ol>
-  {% if volume_position == volume.articles.size and next_volume %}
-    {% assign next_start = next_volume.articles | first %}
-    <a href="{{ next_start | relative_url }}">下一个系列 · {{ next_volume.title }} →</a>
-  {% endif %}
-</nav>
+</div>

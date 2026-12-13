@@ -6,7 +6,7 @@
     <article class="chapter-preview">
       {% for anchor in story.legacy_sections %}<span id="{{ anchor }}"></span>{% endfor %}
       <a class="chapter-link" href="{{ story.url | relative_url }}" aria-labelledby="chapter-{{ forloop.index }}">
-        <h2 id="chapter-{{ forloop.index }}">{{ story.title | escape }}</h2>
+        <h2 id="chapter-{{ forloop.index }}">{{ story.title | split: '｜' | first | escape }}<span class="title-divider">｜</span><span class="stage-name">{{ story.stage | escape }}</span></h2>
         <p lang="en">{{ story.subtitle | escape }}</p>
         <p class="chapter-description">{{ story.description | escape }}</p>
       </a>
@@ -14,6 +14,7 @@
         <span>Posted by <a href="{{ '/about/' | relative_url }}" rel="author">王新峰</a></span>
         <time lang="en" datetime="{{ story.date | date_to_xmlschema }}">{{ story.date | date: "%B %-d, %Y" }}</time>
         <span>阅读{% include reading-time.html body=story.content compact=true %}</span>
+        <a class="comment-link" href="{{ story.url | relative_url }}#comments" aria-label="评论《{{ story.stage | escape }}》">评论</a>
         <button type="button" data-copy-article="{{ story.url | absolute_url }}" hidden>分享</button>
       </footer>
     </article>

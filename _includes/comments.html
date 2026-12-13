@@ -1,0 +1,11 @@
+<section id="comments" aria-labelledby="comments-heading" data-issue="{{ page.comment_issue }}">
+  <h2 id="comments-heading">评论 <small lang="en">Comments</small></h2>
+  <p>评论公开保存在 GitHub Issues。登录 GitHub 后即可在本文讨论帖中留言或回复。</p>
+  <div class="comment-actions">
+    <a href="https://github.com/xinfengwang/xinfengwang.github.io/issues/{{ page.comment_issue }}" target="_blank" rel="noopener noreferrer">在 GitHub 发表评论 ↗</a>
+    <button type="button" hidden>加载评论</button>
+  </div>
+  <p role="status"></p>
+  <ol></ol>
+</section>
+<script defer src="{{ '/assets/js/comments.js' | relative_url }}"></script>

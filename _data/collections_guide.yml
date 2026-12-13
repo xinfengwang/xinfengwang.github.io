@@ -1,10 +1,10 @@
 - id: development
-  title: Agent 开发
+  title: AI Agent 全栈开发
   anchors: [map, scope, full-path]
   articles:
     - /agent-engineering/system-design/
     - /agent-engineering/agent-loop/
-    - /agent-engineering/tool-design/
     - /agent-engineering/agent-context/
     - /agent-engineering/orchestration/
     - /agent-engineering/evaluation-deployment/
+    - /agent-engineering/operations/

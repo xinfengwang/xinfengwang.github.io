@@ -173,6 +173,14 @@
 .chapter-credit time::after { margin-left:12px }
 .chapter-credit>span:last-of-type,.chapter-credit button { font:16px/1.65 "Microsoft YaHei",sans-serif }
 .chapter-credit button { background:none; color:inherit; border:0; padding:0; cursor:pointer }
+.chapter-credit .comment-link { font:16px/1.65 "Microsoft YaHei",sans-serif; color:var(--teal); text-decoration:none }
+@media(max-width:760px) {
+  .chapter-preview .stage-name,.volume-heading .stage-name { display:block; margin-top:3px }
+  .chapter-preview .title-divider,.volume-heading .title-divider { display:none }
+  .journal-columns .chapter-credit { display:flex; gap:3px 12px; font-size:16px }
+  .journal-columns .chapter-credit .comment-link { font-size:14px }
+  .journal-columns .chapter-credit time { margin-right:auto }
+}
 .chapter-credit button:hover { color:var(--accent); text-decoration:underline }
 .more-writing { display:inline-block; margin-top:26px; color:var(--accent) }
 .volume-reader .article-header .article-subtitle { margin:0 0 12px; font-weight:350; color:var(--muted) }

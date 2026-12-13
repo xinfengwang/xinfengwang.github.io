@@ -1,0 +1,16 @@
+<nav class="volume-intro" aria-label="系列阅读导航">
+  <details>
+    <summary><span class="series-label">系列</span><strong>{{ volume.title }}</strong><span>第 {{ volume_position }} / {{ volume.articles.size }} 篇</span><span class="expand-series">目录</span></summary>
+    {% include volume-end.html %}
+  </details>
+  <div class="volume-neighbours">
+    {% for address in volume.articles %}
+      {% assign idx = forloop.index | plus: 1 %}
+      {% if idx == volume_position or forloop.index == following %}
+        {% assign neighbour = site.posts | where: 'url', address | first %}
+        <span>{% if idx == volume_position %}上一篇{% else %}下一篇{% endif %}　<a href="{{ address | relative_url }}">{{ neighbour.stage }}</a></span>
+      {% endif %}
+    {% endfor %}
+    {% if volume_position == volume.articles.size %}<a href="{{ '/agent-engineering/' | relative_url }}">回到系列总览 →</a>{% endif %}
+  </div>
+</nav>

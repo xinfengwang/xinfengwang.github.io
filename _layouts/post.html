@@ -16,7 +16,8 @@ layout: default
 {% if page.series_key %}
   {% for s in site.data.series %}{% if s.id == page.series_key %}{% assign structured_series = s %}{% endif %}{% endfor %}
 {% endif %}
-{% assign engineering_topic = site.data.agent_engineering | where: 'id', page.engineering_topic | first %}
+{% assign engineering_topic = nil %}
+{% if page.engineering_topic %}{% assign engineering_topic = site.data.agent_engineering | where: 'id', page.engineering_topic | first %}{% endif %}
 {% if page.engineering_publish %}
   {% assign engineering_series = engineering_topic.series | where: 'id', page.engineering_series | first %}
   {% assign engineering_base = '/agent-engineering/' | append: engineering_topic.id | append: '/' %}
@@ -25,12 +26,9 @@ layout: default
 {% endif %}
 {% assign document_lab = site.data.document_agent_labs | where: 'url', page.url | first %}
 <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
-<div class="article-layout{% if volume %} volume-reader{% endif %}">
-  <article class="article" id="article">
+{% capture post_heading %}
     <header class="article-header">
-      {% if volume %}
-        <p class="volume-location"><a href="{{ '/agent-engineering/#' | append: volume.id | relative_url }}">{{ volume.title }}</a> &nbsp;·&nbsp; 第 {{ volume_position }} / {{ volume.articles.size }} 篇</p>
-      {% elsif page.engineering_publish %}
+      {% if page.engineering_publish %}
         {% include engineering-article-path.html %}
         <nav class="course-crumbs" aria-label="教程位置"><a href="{{ '/agent-engineering/' | relative_url }}">系列文章</a> / <a href="{{ engineering_base | relative_url }}">{{ engineering_topic.title }}</a> / <a href="{{ engineering_series_url | relative_url }}">{{ engineering_series.title }}</a></nav>
       {% elsif engineering_topic %}
@@ -43,10 +41,14 @@ layout: default
       {% elsif page.series %}
         <p class="eyebrow">{{ page.series }}{% if page.series_index %} · {{ page.series_index }}{% endif %}</p>
       {% endif %}
-      <h1>{{ page.title }}</h1>
+      <h1>{% if page.stage %}{{ page.title | split: '｜' | first }}<span class="title-divider">｜</span><span class="stage-name">{{ page.stage }}</span>{% else %}{{ page.title }}{% endif %}</h1>
       {% if page.engineering_publish %}<p class="course-lead">{{ page.description | escape }}</p>{% endif %}
       {% if page.subtitle %}<p class="article-subtitle">{{ page.subtitle }}</p>{% endif %}
+      {% if volume %}
+      <div class="article-meta">Posted by <a href="{{ '/about/' | relative_url }}" rel="author">王新峰</a> &nbsp;|&nbsp; <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time> · {% include reading-time.html body=content compact=true %} &nbsp;|&nbsp; <a href="#comments">评论</a> · <a href="https://github.com/xinfengwang/xinfengwang.github.io/commits/main/{{ page.path }}">修改记录</a></div>
+      {% else %}
       <div class="article-meta">{% if chapter_position %}本板块第 {{ chapter_position }} / {{ chapter_count }} 篇 · {% endif %}王新峰 · {{ page.date | date: "%Y-%m-%d" }}{% if page.updated %} · 更新于 {{ page.updated }}{% endif %} · {% include reading-time.html body=content compact=volume %}</div>
+      {% endif %}
       {% include tag-links.html items=page.tags %}
     </header>
 
@@ -61,6 +63,11 @@ layout: default
       <button type="button" id="reader-offline">离线保存</button>
       <a href="{{ '/library/' | relative_url }}">我的书架 →</a>
     </div>
+{% endcapture %}
+{% if volume %}<div class="volume-heading">{{ post_heading }}</div>{% endif %}
+<div class="article-layout{% if volume %} volume-reader{% endif %}">
+  <article class="article" id="article">
+    {% if volume %}{% include volume-start.html %}{% else %}{{ post_heading }}{% endif %}
     <p id="reader-status" class="reader-status" role="status" aria-live="polite"></p>
     <p id="offline-save-status" class="reader-status" role="status"></p>
     <div id="reader-resume" class="reading-return" hidden></div>
@@ -181,6 +188,7 @@ layout: default
     {% endunless %}
     {% include feedback-records.html %}
     {% if volume %}</details>{% endif %}
+    {% if page.comment_issue %}{% include comments.html %}{% endif %}
     {% unless volume or page.engineering_publish %}
     <nav class="post-nav" aria-label="继续阅读">
       {% if engineering_topic %}
@@ -193,8 +201,13 @@ layout: default
     {% endunless %}
   </article>
   <aside class="toc" id="toc" hidden>
-    <div class="toc-title">Outline</div>
-    {% unless volume %}<input id="toc-filter" type="search" placeholder="筛选小节…" aria-label="筛选小节">{% endunless %}
-    <nav id="toc-list"></nav>
+    <div class="toc-title">Outline{% if volume %}<button id="outline-toggle" type="button" aria-controls="outline-links" aria-expanded="true">收起</button>{% endif %}</div>
+    <div id="outline-links">
+    <input id="toc-filter" type="search" placeholder="筛选小节…" aria-label="筛选小节">
+    <nav id="toc-list" aria-label="文章大纲"></nav>
+    <p id="toc-empty" hidden>没有匹配的小节</p>
+    {% if volume %}<div class="outline-footer"><a href="#comments">评论</a><a href="#main-content">回到顶部 ↑</a></div>
+    {% include volume-end.html %}{% endif %}
+    </div>
   </aside>
 </div>

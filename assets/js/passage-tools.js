@@ -131,6 +131,7 @@
     const next = sections[index+1];
     const control = document.createElement('div'); control.className='passage-block-controls';
     const first = blocks.find(block => !block.matches('h2,h3') && heading.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING && (!next || block.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING));
+    if (!first && next?.matches('h3')) return;
     const ctx = makeContext(heading,first ? textOf(first) : textOf(heading));
     for (const [mode,label] of [['feedback','反馈这一节'],['share','分享这一节']]) {
       const button=document.createElement('button'); button.type='button'; button.textContent=label;
