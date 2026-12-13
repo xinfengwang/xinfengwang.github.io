@@ -1,64 +1,140 @@
-- id: reprolab
-  name: ReproLab · 科研 AI 工作台
-  group: Agent 工程
-  status: 源码与运行文档
+- id: hifi-html
+  name: HiFi HTML
+  short: HiFi HTML
+  group: 原型工具
+  status: 源码与交互示例
+  repo: hifi-html
   featured: true
-  repo: reprolab
-  focus: 从报告里的一张图找回代码、数据和运行环境，重跑一次，看看结果能否复现。
-  summary: 面向科研分析，将资料检索、代码执行、成果管理和报告校验串成工作台；通过数据血缘追溯数字与图表的来源。
-  note: 本地优先的研究原型；公开多用户部署仍需补充认证与执行隔离。
-  image: https://raw.githubusercontent.com/xinfengwang/reprolab/main/docs/images/workbench-home.png
-- id: smart-home
-  name: Smart Home · 智能家居多 Agent
-  group: Agent 工程
-  status: 源码与仿真场景
-  featured: true
-  repo: smart-home-multi-agent
-  focus: 传感器读数变化后，原来的方案还能执行吗？跟着一次模拟任务看助手怎样复查和调整。
-  summary: 面向老年照护，用 LangGraph 组织环境感知、短时预测、控制决策与方案校验，连接监控界面、仿真场景和设备接口。
-  note: 设备接入需要自行配置；真实 LLM 集成测试仍列在仓库待办中。
-  image: https://raw.githubusercontent.com/xinfengwang/smart-home-multi-agent/main/docs/showcase/showcase-hero.png
-- id: gui-knowledge
-  name: GUI 操作知识库与指令泛化
-  group: 知识构建
-  status: 设计文档与交互展示
-  featured: true
-  repo: vivo-gui-instruction-agent
-  focus: 不同页面里都有同名按钮。把页面和操作路径一起记下来，才能把一句口语指令带到正确的入口。
-  summary: 将手机界面中的操作入口与路径整理为结构化知识，经节点去重、意图归类和指令增强，支持自然语言检索与分层浏览。
-  note: 公开设计文档与处理后数据快照；完整采集源码、原始数据和执行评测未包含在仓库中。
-  image: https://raw.githubusercontent.com/xinfengwang/vivo-gui-instruction-agent/main/docs/assets/knowledge-base-overview.png
+  summary: HiFi HTML 是我给 Codex 和 Claude Code 写的原型工具。说清楚页面长什么样、点了会发生什么，它就会生成一个双击就能打开的 HTML 文件。
+  story: 比如这份《山野志》校样，前一段写松林，下一段却出现了冷杉。点一下「冷杉」，看看编辑留了什么批注。
+  links:
+    - label: 打开校样
+      url: /hifi-html/examples/proof.html
+    - label: 试订行程
+      url: /hifi-html/examples/roam.html
+    - label: 更多示例
+      url: /hifi-html/start.html
+  image: proof.png
+  width: 1440
+  height: 900
+  alt: 《山野志》的跨页校样，右侧列出了编辑对正文的修改意见
+
 - id: soramart
   name: SoraMart · 雨夜便利店
+  short: 雨夜便利店
   group: 创意编程
-  status: 静态源码与演示视频
-  featured: true
+  status: 源码与演示视频
   repo: soramart-rainy-night
-  focus: 在浏览器里走进雨夜的小店，挑一件商品，看看场景里的点击怎样变成购物篮里的记录。
-  summary: 用 Three.js 搭建可进入的微缩便利店，串起点击行走、查看商品、购物篮和模拟结账。
-  note: 浏览器三维交互原型；在线场景的访问范围由托管端控制。
-  image: https://raw.githubusercontent.com/xinfengwang/soramart-rainy-night/main/media/street-corner.jpg
+  featured: true
+  summary: 我用 Three.js 在街角开了一家便利店。外面一直在下雨，隔着橱窗能看见一排排货架。
+  story: 进店挑一份便当，拿起来转个面，看看包装。到收银台结完账，还能拿到一张购物小票。
+  links:
+    - label: 本地运行说明
+      url: https://github.com/xinfengwang/soramart-rainy-night#快速开始
+  image: soramart.jpg
+  width: 1280
+  height: 720
+  alt: 雨夜的街角，撑伞的行人经过亮着灯的便利店
+  video: soramart.mp4
+  caption: 72 秒逛完便利店，从街角走到收银台
+
+- id: reprolab
+  name: ReproLab · 科研工作台
+  short: ReproLab
+  group: 科研工具
+  status: 源码与运行文档
+  repo: reprolab
+  featured: true
+  summary: 隔了几周再改报告，一张图到底是用哪版数据画的，常常得翻半天文件夹。做 ReproLab 时，我把画图用的数据、代码和运行环境都跟图表关联起来了。
+  story: 现在从报告里选一张图，就能找到当时的运行记录。换了数据，还可以再跑一遍，对比两次结果。
+  links:
+    - label: 看图表如何溯源
+      url: https://github.com/xinfengwang/reprolab/blob/main/docs/05-PROVENANCE.md
+    - label: 本地运行指南
+      url: https://github.com/xinfengwang/reprolab/blob/main/docs/12-RUNBOOK.md
+  detail: 重跑时怎样比较结果
+  note: ReproLab 先检查运行环境，再按类型和标题配对两次生成的图表和表格，比较数值时允许一定的误差。这个版本适合在本地使用，多人部署还需要配置身份验证和代码执行隔离。
+  sources:
+    - label: 数据、代码与环境的哈希
+      path: backend/app/services/lineage/hashing.py
+    - label: 复现与比较
+      path: backend/app/services/lineage/reproduce.py
+  image: reprolab.png
+  width: 1265
+  height: 712
+  alt: ReproLab 科研工作台首页
+
+- id: smart-home
+  name: Smart Home · 智能家居
+  short: 智能家居
+  group: 多智能体
+  status: 源码与仿真场景
+  repo: smart-home-multi-agent
+  featured: true
+  summary: 我搭了一个模拟的家，给几个 Agent 分了工。一个看传感器读数，一个预测接下来的室温，另一个决定要不要调空调。
+  story: 最后一个专门负责检查方案。发现问题就写明原因，退回去重做。只有检查通过，空调才会启动。
+  links:
+    - label: 看仿真演示
+      url: https://raw.githubusercontent.com/xinfengwang/smart-home-multi-agent/main/docs/showcase/showcase-demo.gif
+    - label: 看系统架构
+      url: https://github.com/xinfengwang/smart-home-multi-agent/blob/main/docs/architecture.svg
+  detail: 从仿真到真实设备
+  note: 我用 LangGraph 记录每轮决策和检查结果。重试次数用完后，流程会停下来，只有通过检查的方案才能发给设备。仿真可以用模拟模型，接入真实设备需要另外配置 Home Assistant 并联调。
+  sources:
+    - label: 任务调度
+      path: agent_engine/agents/supervisor.py
+    - label: 设备接口
+      path: agent_engine/tools/ha_bridge.py
+  image: smart-home.png
+  width: 1400
+  height: 880
+  alt: 智能家居控制台中的环境监测和设备状态
+
+- id: gui-knowledge
+  name: 手机操作知识库
+  short: 手机操作知识库
+  group: GUI Agent
+  status: 设计文档与交互快照
+  repo: vivo-gui-instruction-agent
+  featured: true
+  summary: 「帮我加个闹铃」和「新建一个闹钟」说的是同一件事。在手机上，两句话都指向「时钟 → 闹钟 → 添加闹钟」。
+  story: 我把 47 个应用里的操作路径整理成了一个知识库。选一个功能，展开就能看到它对应的各种说法。
+  links:
+    - label: 看知识库是怎么做的
+      url: https://github.com/xinfengwang/vivo-gui-instruction-agent/blob/main/docs/knowledge-pipeline.md
+  detail: 公开了哪些数据
+  note: 展示快照涵盖 47 个应用、5,285 个操作节点和 37,166 条基础指令。仓库里有设计文档和处理后的交互快照，未公开原始截图、完整采集源码或自动执行评测。
+  image: gui.png
+  width: 1440
+  height: 1100
+  alt: 手机操作知识库的应用列表与指令统计
+  video: gui-knowledge.mp4
+  caption: 21 秒演示，查找应用、操作节点和指令
+
 - id: comfort-system
-  name: SmartHome Comfort · 舒适度控制
-  group: 早期探索
+  name: SmartHome Comfort · 室内舒适度
   status: 源码与操作说明
-  featured: false
   repo: SmartHome-Comfort-System
-  summary: 围绕体感温度、用户偏好和房间状态设计控制界面，提供桌面展示、手机控制和消息同步。
-  note: 与多 Agent 仓库分别展示：这里侧重舒适度计算与界面交互。
+  featured: false
+  summary: 在手机上调整偏好的温度，电脑上的面板会同步更新。还能顺着温湿度曲线，看看一天里什么时候最舒服。
+
 - id: elderly-health
   name: 智慧养老健康管理
-  group: 早期探索
   status: 源码与使用说明
-  featured: false
   repo: elderly-health-management
-  summary: 基于 Flask 与 Ollama 的健康管理原型，包含健康记录、提醒、数据可视化与模型问答。
-  note: 面向健康信息管理和交互探索，不将模型回答视为医疗诊断。
-- id: coding-notes
-  name: 算法面试速记
-  group: 学习资料
-  status: 分类索引与题图
   featured: false
+  summary: 可以记录血压和心率，查看最近一周的变化，设置用药提醒。我还用 Ollama 接了一个本地模型，做了问答功能。
+
+- id: coding-notes
+  name: 华为算法面试速记
+  status: 分类索引与题图
   repo: huawei-coding-interview
-  summary: 按哈希、双指针、链表、树与动态规划等题型整理复习索引和解题速记。
-  note: 适合查题与复习；与 Agent 工程项目分开阅读。
+  featured: false
+  summary: 我按解题思路整理了常见的手写代码题。比如复习双指针时，可以把「三数之和」和「接雨水」放在一起看。
+
+- id: blog
+  name: 这个博客
+  status: 网站源码
+  repo: xinfengwang.github.io
+  featured: false
+  summary: 我用 Jekyll 和 GitHub Pages 搭了这个站。文章目录、站内搜索和你正在看的项目页，源码都在这里。
