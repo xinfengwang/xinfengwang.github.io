@@ -20,27 +20,27 @@ permalink: /about/
 
   <p><a class="button" href="{{ '/experience/' | relative_url }}">查看完整实习经历 →</a></p>
 
-  <h2 id="capabilities">我在项目中解决的问题</h2>
+  <h2 id="capabilities">代表项目与工程实践</h2>
   <div class="capability-list">
     <article>
-      <h3>手机助手如何听懂不同的说法？</h3>
-      <p>「添加闹铃」和「新建闹钟」指向同一条操作路径。我把应用页面、控件和操作步骤整理成可检索的记录。遇到匹配错误时，先查知识库里有没有这条路径，再看它排在候选列表的什么位置。</p>
-      <p><a href="{{ '/projects/#gui-knowledge' | relative_url }}">手机操作知识库 →</a> · <a href="{{ '/agent-engineering/agent-context/#ingestion' | relative_url }}">数据预处理 →</a> · <a href="{{ '/agent-engineering/operations/#knowledge' | relative_url }}">检索优化 →</a></p>
+      <h3>GUI Agent · 手机操作知识库</h3>
+      <p>用户的说法常常和界面上的按钮名称不同。我把应用的页面交互树拆成可检索的操作路径，用大模型生成自然语言指令，再按用户意图归类。公开的数据快照包含 5,285 个操作节点和 37,166 条基础指令。</p>
+      <p><a href="{{ '/projects/#gui-knowledge' | relative_url }}">查看检索演示 →</a> · <a href="https://github.com/xinfengwang/vivo-gui-instruction-agent/blob/main/docs/knowledge-pipeline.md" target="_blank" rel="noreferrer">知识库构建流程 ↗</a></p>
     </article>
     <article>
-      <h3>空调控制方案没通过校验，怎么办？</h3>
-      <p>我用 LangGraph 编排智能家居的控制流程。在空调仿真中，系统根据室温预测结果提出调节方案。如果校验失败，系统会根据反馈修改方案。达到重试上限仍未通过时，系统会停止执行，不向空调发送指令。</p>
-      <p><a href="{{ '/projects/#smart-home' | relative_url }}">智能家居演示 →</a> · <a href="{{ '/agent-engineering/orchestration/#workflow' | relative_url }}">工作流设计 →</a> · <a href="{{ '/agent-engineering/orchestration/#automation' | relative_url }}">人工审批 →</a></p>
+      <h3>Smart Home · 多智能体空调控制</h3>
+      <p>我用 LangGraph 编排智能家居的空调控制流程。在仿真中，房间有人时，系统先预测室温变化，再制定调节方案。无人时，系统跳过预测，直接制定节能方案。两种方案都要通过校验才能执行。</p>
+      <p><a href="{{ '/projects/#smart-home' | relative_url }}">查看仿真演示 →</a> · <a href="https://github.com/xinfengwang/smart-home-multi-agent/blob/main/agent_engine/agents/supervisor.py" target="_blank" rel="noreferrer">调度源码 ↗</a></p>
     </article>
     <article>
-      <h3>报告里的图表能复现吗？</h3>
-      <p>在 ReproLab 里，我为分析生成的图表保留了对应的运行记录。从报告中的一张图就能追溯到当时使用的数据、代码和运行环境。数据更新后，还可以重新执行分析，比较两次结果。</p>
-      <p><a href="{{ '/projects/#reprolab' | relative_url }}">ReproLab 科研工作台 →</a> · <a href="{{ '/agent-engineering/agent-context/#advanced' | relative_url }}">知识溯源 →</a> · <a href="{{ '/agent-engineering/evaluation-deployment/#tracing' | relative_url }}">运行日志 →</a></p>
+      <h3>ReproLab · 科研结果复现</h3>
+      <p>我把报告中的图表与生成它们的数据、代码和运行环境关联起来。重新运行分析时，ReproLab 先核对环境，再按类型和标题匹配两次生成的图表和表格，检查数值差异是否在允许的误差范围内。</p>
+      <p><a href="{{ '/projects/#reprolab' | relative_url }}">查看科研工作台 →</a> · <a href="https://github.com/xinfengwang/reprolab/blob/main/backend/app/services/lineage/reproduce.py" target="_blank" rel="noreferrer">复现与比对源码 ↗</a></p>
     </article>
     <article>
-      <h3>研发助手中断后，怎样接着做？</h3>
-      <p>假设助手刚改完代码，测试跑到一半就中断了。为方便恢复任务，我把需求、设计、代码变更和测试结果分开记录。助手再接手时，就能查到哪些检查已经通过，哪些还要继续。</p>
-      <p><a href="{{ '/agent-engineering/evaluation-deployment/#testing' | relative_url }}">测试与评估 →</a> · <a href="{{ '/experience/' | relative_url }}">研发助手实习经历 →</a></p>
+      <h3>华为 · 研发助手的上下文管理</h3>
+      <p>在华为实习期间，我参与设计了研发助手的两层上下文。工作区保存整个项目的业务规则和架构约束，代码库保存各个服务的设计文档和源码。助手修改某个服务时，会在项目通用规则的基础上加载该服务的资料。</p>
+      <p><a href="{{ '/experience/' | relative_url }}">查看实习经历 →</a> · <a href="{{ '/agent-engineering/agent-loop/#memory' | relative_url }}">上下文管理文章 →</a></p>
     </article>
   </div>
 
