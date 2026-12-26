@@ -88,6 +88,8 @@ test('official DeepSeek endpoint only, token never included in prompt or local i
         assert.equal(url, 'https://api.deepseek.com/chat/completions');
         assert.equal(req.headers.Authorization, 'Bearer ' + key);
         assert.equal(payload.model, 'deepseek-flash');
+        assert.equal(payload.thinking.type, 'enabled');
+        assert.equal(payload.reasoning_effort, 'high');
         assert.equal(payload.response_format.type, 'json_object');
         assert.match(payload.messages[0].content, /json/);
       } else {
