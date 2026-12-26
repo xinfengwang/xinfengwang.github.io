@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { candidate,classify,compatible,distinct,draftProjects,extract,monday,nextNumber,rank,render,safe,trending } from './ai-weekly.mjs';
+import { candidate,classify,compatible,distinct,draftProjects,extract,monday,nextNumber,pickNext,rank,render,safe,shortlist,trending } from './ai-weekly.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { today } from './ops.mjs';
 
@@ -17,6 +17,8 @@ test('classify by purpose and allow overlap without equating tool use with multi
   assert.deepEqual(classify({area:'AI 新应用',description:'A new desktop app for semantic search'}),['apps','data']);
   assert.deepEqual(classify({area:'信息检索',description:'An automated news aggregator'}),['data','apps']);
   assert.deepEqual(classify({area:'AI 新应用'}),['other']);
+  assert.deepEqual(classify({description:'A game model with 80% on a puzzle benchmark'}),['other']);
+  assert.deepEqual(classify({description:'Open model evaluation toolkit'}),['evaluation']);
   assert.deepEqual(classify(candidate({...item,topics:['multi-agent']},'智能体',{},new Map())),['multi-agent','agents']);
 });
 test('every published project uses known, non-duplicate categories',()=>{
@@ -64,6 +66,69 @@ test('retrospectives count for all-time deduplication but keep the next issue nu
   assert.deepEqual(rank([{...pool[4],repo:'different/renamed'},{...pool[5],repo:'ORG4/LIB4'}],history),[]);
 });
 
+const areas = ['编程助手','工具集成','多智能体','评测与观测','模型训练','交互应用','知识检索','推理部署','语音应用','智能体'];
+const mixed = Array.from({length:240},(_,id)=>({
+  id,repo:'team'+id+'/project'+id,area:areas[id%areas.length],score:id%10<2?40:12-id/100
+}));
+function choose(choices){
+  const selected=[];
+  while(selected.length<6) {
+    const next=pickNext(choices,selected);
+    if (!next) break;
+    selected.push(next);
+  }
+  return selected;
+}
+test('a clear training purpose outranks a generic repository with a similar score',()=>{
+  const general={...mixed[4],description:'Process documents'};
+  const trainer={...mixed[14],description:'A framework for distributed fine-tuning'};
+  assert.equal(rank([general,trainer],[])[0].id,trainer.id);
+});
+test('12 weeks with dominant tools still rotate focus and keep a diverse shortlist',()=>{
+  const previous=[];
+  const counts={'multi-agent':0,evaluation:0,training:0};
+  let lastHadTool=false;
+  for (let i=0;i<12;i++) {
+    const choices=shortlist(rank(mixed,previous)).slice(0,24);
+    for(const id in counts) assert.ok(choices.filter(p=>p.categories.includes(id)).length>=2);
+    const projects=choose(choices);
+    assert.equal(projects.length,6);
+    assert.equal(new Set(projects.map(p=>p.categories[0])).size,6);
+    const tools=projects.filter(p=>p.categories.includes('tools')).length;
+    assert.ok(tools<=1 && !(lastHadTool && tools));
+    lastHadTool=tools>0;
+    const focus=projects.filter(p=>Object.hasOwn(counts,p.categories[0]));
+    assert.equal(focus.length,2);
+    for(const p of focus) counts[p.categories[0]]++;
+    previous.unshift({projects});
+  }
+  for(const n of Object.values(counts)) assert.ok(n>=7 && n<=9);
+  assert.equal(new Set(previous.flatMap(i=>i.projects.map(p=>p.id))).size,72);
+});
+test('a multi-label project takes one slot, missing topics yield to other areas',()=>{
+  const first={...mixed[2],categories:['multi-agent','evaluation','tools']};
+  assert.equal(pickNext([mixed[1],mixed[5],mixed[3]],[first]).area,'评测与观测');
+  assert.ok(!compatible(mixed[0],[first]));
+  const available=mixed.slice(4,10);
+  assert.equal(choose(available).length,6);
+  assert.equal(choose(mixed.slice(0,2)).length,1);
+});
+test('rejected focus picks are replaced and a late tools label cannot bypass the cap',async()=>{
+  const options = [2,3,0,5,6,7,8,9,12].map(i=>mixed[i]);
+  const words = ['编辑','集成','协作','评估','学习','插件','检索','缓存','音频','规划','','','分工'];
+  const model = async (_,input,schema)=>{
+    const i=Number(input.repo.split('project')[1]);
+    if (schema.verdict) return {verdict:i===2?'unsupported':'ok'};
+    const word=words[i];
+    return {summary:(i===5?'MCP ':'')+('针对'+word+'任务提供'+word+'功能。').repeat(3),
+      reason:('观察'+word+'过程的'+word+'效果。').repeat(2)};
+  };
+  const accepted = await draftProjects(options,[],model);
+  assert.equal(accepted.length,6);
+  assert.ok(accepted.some(p=>p.id===12));
+  assert.ok(!accepted.some(p=>p.id===2 || p.id===5));
+  assert.equal(accepted.filter(p=>p.categories.includes('tools')).length,1);
+});
 test('retain README prose ahead of badges, comments and code',()=>{
   const sentence='A neural audio toolkit for live captioning in multiple languages.';
   assert.equal(extract('<!-- ignore this -->\n![badge](https://shields.io/x)\n'+sentence+'\n'+'\x60\x60\x60sh\nnpm install some-untrusted-package\n\x60\x60\x60'),sentence);

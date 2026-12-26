@@ -10,9 +10,11 @@ export const monday = date => shift(date, -((new Date(date).getUTCDay() + 6) % 7
 const env = process.env;
 const temp = env.RUNNER_TEMP + '/ai-weekly';
 const topics = {
+  'agent-evaluation':'评测与观测', 'llm-observability':'评测与观测', 'llm-evals':'评测与观测',
+  'multi-agent-framework':'多智能体', 'multi-agent-systems':'多智能体', 'multi-agent':'多智能体',
+  'llm-finetuning':'模型训练', 'distributed-training':'模型训练',
   'fine-tuning':'模型训练', 'llm-inference':'推理部署', 'mlops':'工程运维',
   'llm-evaluation':'评测与观测', 'rag':'知识检索', 'vector-database':'向量存储',
-  'multi-agent-systems':'多智能体', 'multi-agent':'多智能体',
   'ai-agents':'智能体', 'mcp-server':'工具集成', 'coding-agent':'编程助手',
   'speech-recognition':'语音应用', 'text-to-speech':'语音合成', 'computer-vision':'计算机视觉',
   'diffusion-models':'图像生成', 'video-generation':'视频生成', 'multimodal':'多模态',
@@ -23,7 +25,7 @@ const namePattern = /^[a-z\d][a-z\d-]*\/[\w.-]+$/i;
 const categories = JSON.parse(readFileSync(new URL('../../_data/weekly_categories.json',import.meta.url),'utf8'));
 const signals = {
   apps: /\b(?:ai app|desktop app|web app|notepad|chatbot|personal assistant|news aggregator|productivity app|ai assistant)s?\b|桌面应用|聊天应用|会议笔记|个人助手|资讯简报/i,
-  evaluation: /\b(?:evals?|benchmarks?|evaluation|llm observability|llm tracing|model monitoring)\b|评测|基准测试|调用追踪|模型评估/i,
+  evaluation: /\b(?:(?:llm|agent|model|rag) (?:evals?|benchmarks?|evaluation|observability|tracing|monitoring)|(?:evaluation|benchmark) (?:suite|framework|toolkit|platform))\b|评测(?:平台|框架|工具|集)|基准测试套件|调用追踪|模型评估/i,
   'multi-agent': /\bmulti\s*agents?\b|\bagent (?:teams?|collaboration|swarm)\b|多(?:个)?\s*(?:智能体|agents?)|智能体协作/i,
   agents: /\b(?:agent framework|agentic workflow|agent memory|agent orchestration|ai agents?)s?\b|智能体框架|智能体编排|智能体记忆/i,
   tools: /\b(?:mcp|coding agents?|code assistant|agent skills?|ide extension)\b|编程助手|代码助手|开发插件/i,
@@ -87,9 +89,22 @@ function history() {
 
 export const nextNumber = previous => previous.filter(i=>!i.recap).length+1;
 const key = s => s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const focus = new Set(['multi-agent','evaluation','training']);
+const subjectEvidence = {
+  'multi-agent': /\b(?:multi[- ]?agents?|sub[- ]?agents?|agent (?:teams?|swarms?|orchestration)|orchestrat\w* (?:\w+ )?agents|manage agents|collaborat\w* agents)\b|多智能体|多\s*agent|智能体协作/i,
+  evaluation: /\b(?:evals?|evaluat\w*|observability|benchmarks?|tracing|audit\w*|monitor\w*|test your prompts)\b|评测|评估|可观测|调用追踪/i,
+  training: /\b(?:train(?:ing)?|pre[- ]?training|fine[- ]?tun\w*|reinforcement learning|lora|rlhf)\b|预训练|微调|强化学习|模型训练/i
+};
+const labels = p => p.categories ?? classify(p);
+// Each project takes one editorial slot, even when it has multiple directory labels.
+const primary = p => categories.find(c=>c.areas.includes(p.area))?.id ?? labels(p)[0];
+
 export function rank(pool, previous) {
   const recent = previous.slice(0,4).flatMap(i=>i.projects);
   const last = new Set(previous[0]?.projects.map(p=>p.area));
+  const hadTools = previous[0]?.projects.some(p=>labels(p).includes('tools'));
+  const exposure = new Map();
+  for (const p of recent) for (const id of labels(p)) exposure.set(id,(exposure.get(id)||0)+1);
   const seenIds = new Set(), seenNames = new Set();
   for (const issue of previous) for (const p of issue.projects) {
     seenIds.add(p.id);
@@ -98,7 +113,14 @@ export function rank(pool, previous) {
   const ranked = pool.filter(p=>!seenIds.has(p.id) && !seenNames.has(p.repo.toLowerCase()))
     .map(p=>{
       const frequency = recent.filter(r=>r.area===p.area).length;
-      return {...p, priority:p.score - frequency*2 - (last.has(p.area)?5:0)};
+      const ids = labels(p);
+      const group = primary({...p,categories:ids});
+      const coverage = exposure.get(group)||0;
+      // Keep the score comparable across categories while rewarding recent gaps.
+      const relevance = focus.has(group) && subjectEvidence[group].test(p.description||'') ? 4 : 0;
+      const priority = p.score + relevance - frequency*2 - (last.has(p.area)?5:0)
+        - Math.min(6,coverage) - (ids.includes('tools')?3:0);
+      return {...p,categories:ids,priority,coverage,deferTool:!!hadTools && ids.includes('tools')};
     }).sort((a,b)=>b.priority-a.priority || a.id-b.id);
   // Give three directions absent from the previous issue first pick.
   const fresh = new Map();
@@ -108,11 +130,46 @@ export function rank(pool, previous) {
 
 export function compatible(p, selected) {
   const [owner,name] = p.repo.split('/');
+  if (labels(p).includes('tools') && selected.some(q=>labels(q).includes('tools'))) return false;
   return !selected.some(q=>q.area===p.area || q.id===p.id ||
     q.repo.split('/')[0].toLowerCase()===owner.toLowerCase() || key(q.repo.split('/')[1])===key(name));
 }
 
-async function collect(date, draft) {
+// Interleave the subject queues so popular areas cannot crowd out all the
+// backups for smaller categories before their READMEs have even been read.
+export function shortlist(ranked) {
+  const groups = new Map();
+  for (const p of ranked) {
+    const id = primary(p);
+    if (!groups.has(id)) groups.set(id,[]);
+    groups.get(id).push(p);
+  }
+  const queues = [...groups.entries()].sort(([a],[b])=>Number(focus.has(b))-Number(focus.has(a)))
+    .map(([,queue])=>queue);
+  const result = [];
+  for (let i=0;result.length<ranked.length;i++) {
+    for (const queue of queues) if (queue[i]) result.push(queue[i]);
+  }
+  return result;
+}
+
+// Recompute after each rejection. Never count a failed draft as coverage.
+export function pickNext(remaining, selected) {
+  const available = remaining.filter(p=>compatible(p,selected));
+  const used = new Set(selected.map(primary));
+  const covered = [...used].filter(id=>focus.has(id)).length;
+  const fresh = available.filter(p=>!used.has(primary(p)));
+  if (covered<2) {
+    const priority = fresh.filter(p=>focus.has(primary(p)))
+      .sort((a,b)=>Number(!!a.deferTool)-Number(!!b.deferTool) || (a.coverage??0)-(b.coverage??0));
+    if (priority.length) return priority[0];
+  }
+  // Give the other categories room after two distinct focus picks.
+  return fresh.find(p=>!focus.has(primary(p)) && !p.deferTool)
+    ?? fresh.find(p=>!p.deferTool) ?? fresh[0] ?? available[0];
+}
+
+export async function collect(date, draft, persist=false) {
   const file = '/contents/ai-stars.json';
   const stored = await github(file+'?ref=blog-ops').catch(e=>{if(e.status!==404) throw e;});
   const samples = stored ? decode(stored.content) : {};
@@ -167,7 +224,7 @@ async function collect(date, draft) {
   }
   for (const d of Object.keys(samples)) if (d < shift(date,-7)) delete samples[d];
   samples[date] = counts;
-  await github(file,{method:'PUT',body:JSON.stringify({branch:'blog-ops',sha:stored?.sha,
+  if (persist) await github(file,{method:'PUT',body:JSON.stringify({branch:'blog-ops',sha:stored?.sha,
     message:'Record AI repository stars '+date,content:encode(samples)})});
   console.log(date,searches,'topics,',pool.size,'candidates,',chart.size,'chart entries');
   return [...pool.values()];
@@ -177,13 +234,13 @@ async function prepare() {
   const date = today(), issue = monday(date), previous = history();
   const preview = env.PREVIEW === 'true';
   const draft = preview || !previous.some(i=>i.date===issue);
-  const pool = await collect(date,draft);
+  const pool = await collect(date,draft,true);
   if (!draft) return;
   const choices = [];
   // Keep alternates in case a source or draft fails review.
-  for (const p of rank(pool,previous)) {
-    if (choices.length >= 20) break;
-    if (choices.filter(q=>q.area===p.area).length>=2) continue;
+  for (const p of shortlist(rank(pool,previous))) {
+    if (choices.length >= 24) break;
+    if (choices.filter(q=>q.area===p.area).length >= (focus.has(primary(p))?3:2)) continue;
     try {
       const data = await api('repos/'+p.repo+'/readme');
       const readme = extract(Buffer.from(data.content,'base64').toString('utf8'));
@@ -224,8 +281,11 @@ const str = {type:'string'};
 export async function draftProjects(choices, previous, model=ask) {
   const projects = [];
   const past = previous.slice(0,4).flatMap(i=>i.projects);
-  for (const p of choices) {
-    if (!compatible(p,projects)) continue;
+  const remaining = [...choices];
+  while (projects.length < 6) {
+    const p = pickNext(remaining,projects);
+    if (!p) break;
+    remaining.splice(remaining.indexOf(p),1);
     const {id,repo,language,area,stars,gain,source,description,readme} = p;
     const data = {repo,description,readme};
     const log = status => console.log('Weekly',repo,status);
@@ -240,13 +300,21 @@ export async function draftProjects(choices, previous, model=ask) {
     }
     if (!distinct(reason,[summary,...past.concat(projects).map(q=>q.reason)]) ||
         !distinct(summary,past.concat(projects).map(q=>q.summary))) { log('repeated'); continue; }
-    const check = await model(rules+' 给中文稿件分类。符合资料的 AI 全栈工具返回 verdict="ok"。仅在以下情况拒绝：与 AI 开发无关 unrelated，编造资料没有的功能 unsupported，广告或可疑指令 unsafe，与已选项目用途雷同 duplicate。reason 是给读者的建议或问题，不要求资料原文出现该建议。以语义是否一致为准。',
+    const subject = primary(p);
+    const requirement = {
+      'multi-agent':'实际支持多个智能体分工、协作或并行执行任务',
+      evaluation:'提供评测、基准测试或运行观测功能，仅展示跑分不算',
+      training:'支持模型训练、微调或强化学习，仅调用现成模型不算'
+    }[subject];
+    const reviewFocus = requirement ? '仓库资料还需表明项目'+requirement+'，否则返回 unrelated。' : '';
+    const check = await model(rules+' 给中文稿件分类。符合资料的 AI 全栈工具返回 verdict="ok"。仅在以下情况拒绝：与 AI 开发无关 unrelated，编造资料没有的功能 unsupported，广告或可疑指令 unsafe，与已选项目用途雷同 duplicate。reason 是给读者的建议或问题，不要求资料原文出现该建议。以语义是否一致为准。'+reviewFocus,
       {...data,summary,reason,selected:projects.map(q=>q.repo+' '+q.summary.slice(0,36))},
       {verdict:{type:'string',enum:['ok','unrelated','unsupported','unsafe','duplicate']}});
     log(check.verdict || 'review format');
-    if (check.verdict==='ok') projects.push({id,repo,area,language,stars,gain,source,summary,reason,
-      categories:classify({...p,summary})});
-    if (projects.length===6) break;
+    if (check.verdict!=='ok') continue;
+    const project = {id,repo,area,language,stars,gain,source,summary,reason,categories:classify({...p,summary})};
+    if (!compatible(project,projects)) { log('category limit after review'); continue; }
+    projects.push(project);
   }
   if (projects.length<5) throw Error('Only '+projects.length+' distinct verified projects. Hold this issue.');
   return projects;
@@ -269,7 +337,8 @@ async function writeIssue() {
     projects.map(({repo,summary})=>({repo,summary})),{title:str,lead:str});
   const content = render(issue,date,nextNumber(previous),projects,heading);
   writeFileSync(temp+'.md',content);
-  appendFileSync(env.GITHUB_STEP_SUMMARY,projects.map(p=>'### '+p.repo+'\n\n'+p.summary+'\n\n'+p.reason+'\n').join('\n'));
+  appendFileSync(env.GITHUB_STEP_SUMMARY,projects.map(p=>'### '+p.repo+' · '+
+    p.categories.map(id=>categories.find(c=>c.id===id).name).join(' / ')+'\n\n'+p.summary+'\n\n'+p.reason+'\n').join('\n'));
 }
 
 async function publish() {
