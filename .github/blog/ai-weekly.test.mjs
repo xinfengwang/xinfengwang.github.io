@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { candidate,compatible,distinct,draftProjects,monday,rank,render,safe,trending } from './ai-weekly.mjs';
+import { candidate,compatible,distinct,draftProjects,extract,monday,rank,render,safe,trending } from './ai-weekly.mjs';
 import { today } from './ops.mjs';
 
 test('Monday at midnight Beijing, even across years',()=>{
@@ -38,6 +38,10 @@ test('eight weeks of selections avoid repeats and rotate directions',()=>{
   assert.deepEqual(rank([{...pool[0],repo:'org/renamed'}],[{projects:[pool[0]]}]),[]);
 });
 
+test('retain README prose ahead of badges, comments and code',()=>{
+  const sentence='A neural audio toolkit for live captioning in multiple languages.';
+  assert.equal(extract('<!-- ignore this -->\n![badge](https://shields.io/x)\n'+sentence+'\n'+'\x60\x60\x60sh\nnpm install some-untrusted-package\n\x60\x60\x60'),sentence);
+});
 test('reject links, injected markup and repeated text',()=>{
   for(const v of ['中文内容 https://bad.test','中文内容\n---','中文内容 {{ test }}','中文内容 <svg>','中文内容 www.example.com'])
     assert.ok(!safe(v,3,60));
@@ -48,11 +52,11 @@ test('drafting must pass review, respects the minimum and emits readable front m
   const examples = ['推理','模型','数据','音频','图像','网络','芯片','学习'];
   const model = async (_,input,schema)=>{
     const i = Number(input.repo.slice(-1));
-    if (schema.allow) return {allow:i!==0};
+    if (schema.verdict) return {verdict:i!==0?'ok':'unsupported'};
     const word=examples[i];
     return {summary:('了解'+word+'工具的'+word+'管理。').repeat(3),reason:('研究'+word+'方案的'+word+'成本。').repeat(2)};
   };
-  await assert.rejects(draftProjects(pool.slice(0,5),[],model),/Fewer/);
+  await assert.rejects(draftProjects(pool.slice(0,5),[],model),/Only 4/);
   const projects = await draftProjects(pool.slice(0,8),[],model);
   assert.equal(projects.length,6);
   assert.equal(projects[0].id,1);
