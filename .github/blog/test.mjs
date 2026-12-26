@@ -6,7 +6,8 @@ const posts = articles();
 const reader = { id: 8000000001, user: { login: 'reader', type: 'User' },
   created_at: new Date().toISOString(), body: '通知发出后超时了，应该直接重试吗？' };
 const draft = { n: 6, id: reader.id, hash: revision(reader),
-  evidence: '请求发出后结果未知时，先按键查询',
+  evidence: posts.get(6).lines.find(x => x.includes('请求发出后结果未知时，先按键查询')),
+  source: '/agent-engineering/orchestration/#automation',
   text: '消息可能已送达。先按原来的请求标识查询投递结果，无法确认时保留未知。' };
 
 test('require a real passage and distinguish lost receipts from failed delivery', () => {

@@ -1,0 +1,41 @@
+---
+layout: default
+title: 阅读统计
+permalink: /stats/
+description: 按周查看博客浏览量、文章点击和讨论入口使用情况。
+---
+<section class="narrow-page" id="traffic">
+  <p class="eyebrow">READERSHIP</p>
+  <div class="traffic-title"><h1>阅读统计</h1>
+    <select aria-label="统计周期"><option value="0">本周</option><option value="1">上周</option><option value="2">两周前</option><option value="3">三周前</option></select>
+  </div>
+  <p class="muted" role="status">正在读取公开计数…</p>
+  <dl>
+    <div><dt>全站浏览</dt><dd data-count="views">—</dd></div>
+    <div><dt>站内文章点击</dt><dd data-count="clicks">—</dd></div>
+    <div><dt>讨论入口点击</dt><dd data-count="talk">—</dd></div>
+    <div><dt>其他外链点击</dt><dd data-count="out">—</dd></div>
+  </dl>
+  <h2>各篇文章</h2>
+  <table><thead><tr><th>文章</th><th>浏览</th><th>站内点击</th></tr></thead>
+  <tbody>{% assign ordered = site.posts | sort: 'comment_issue' %}{% for post in ordered %}{% if post.comment_issue %}
+    <tr><th scope="row"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><i aria-hidden="true" data-bar="v{{ post.comment_issue }}"></i></th><td data-count="v{{ post.comment_issue }}">—</td><td data-count="a{{ post.comment_issue }}">—</td></tr>
+  {% endif %}{% endfor %}</tbody></table>
+  <h2>如何理解这些数字</h2>
+  <p>2026 年 12 月 26 日开始计数，首周只覆盖上线后的时间。页面首次可见记一次浏览，刷新会再次计数。站内点击指从其他页面点击进入文章，直接访问也有浏览量。浏览次数不等于独立访客数。</p>
+  <p>统计页本身不计数。浏览器向 <a class="text-link" href="https://countapi.mileshilliard.com/" rel="noreferrer">Count API</a> 发送周次与事件代号，不附带访问网址、搜索词或用户标识。服务方可见网络请求的 IP。开启 Do Not Track 或全球隐私控制可停用上报。</p>
+  <p>公开计数可能受拦截、网络故障或人为干扰，仅供观察趋势。没有计数记录时显示 0。</p>
+</section>
+<style>
+#traffic .traffic-title,#traffic dl{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+#traffic h1,#traffic dd{margin:0}
+#traffic select{padding:.45rem .8rem;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:6px;font:inherit}
+#traffic dl{padding:1.4rem 0;border-block:1px solid var(--line);flex-wrap:wrap}
+#traffic dt,#traffic thead{color:var(--muted);font-size:.88rem}
+#traffic dd{font:600 2.4rem Georgia,serif}
+#traffic table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+#traffic th,#traffic td{padding:1rem 0;border-bottom:1px solid var(--line);font-weight:500}
+#traffic th:first-child{text-align:left;width:68%;padding-right:1rem}
+#traffic i{display:block;height:3px;background:var(--accent);margin-top:.6rem;width:0}
+@media(max-width:620px){#traffic dl div{width:46%}#traffic th:first-child{width:56%}#traffic table{font-size:.85rem}}
+</style>

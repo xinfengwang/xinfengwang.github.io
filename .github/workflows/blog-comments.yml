@@ -2,7 +2,7 @@ name: Blog comment replies
 
 on:
   issue_comment:
-    types: [created]
+    types: [created, edited]
   schedule:
     - cron: '23 */6 * * *'
   workflow_dispatch:
@@ -15,7 +15,7 @@ on:
 
 permissions: {}
 concurrency:
-  group: blog-comments-${{ github.event_name == 'issue_comment' && github.event.comment.id || github.event_name }}
+  group: blog-comments
   cancel-in-progress: false
 
 jobs:
@@ -33,20 +33,23 @@ jobs:
       issues: read
     outputs:
       replies: ${{ steps.deepseek.outputs.replies || steps.generate.outputs.replies }}
+      patch: ${{ steps.deepseek.outputs.patch || steps.scan.outputs.initial }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
-      - run: node --test .github/blog/test.mjs
+      - run: node --test .github/blog/test.mjs .github/blog/ops.test.mjs
       - id: scan
         env:
           GH_TOKEN: ${{ github.token }}
+          BLOG_DAILY_CNY: ${{ vars.BLOG_DAILY_CNY || '2' }}
         run: node .github/blog/reply.mjs scan
       - id: deepseek
         if: steps.scan.outputs.pending == 'yes'
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           PAID_ELIGIBLE: ${{ steps.scan.outputs.eligible }}
+          SCANNED: ${{ steps.scan.outputs.scanned }}
         run: node .github/blog/reply.mjs deepseek
       - id: generate
         if: steps.deepseek.outputs.local == 'yes'
@@ -54,6 +57,8 @@ jobs:
 
   publish:
     needs: draft
+    outputs:
+      sent: ${{ steps.send.outputs.sent }}
     if: needs.draft.outputs.replies != '' && inputs.mode != 'test'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -67,7 +72,25 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
-      - env:
+      - id: send
+        env:
           GH_TOKEN: ${{ github.token }}
           REPLIES: ${{ needs.draft.outputs.replies }}
         run: node .github/blog/reply.mjs publish
+
+  record:
+    needs: [draft, publish]
+    if: always() && needs.draft.outputs.patch != '' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PATCH_DATA: ${{ needs.draft.outputs.patch }}
+          SENT_IDS: ${{ needs.publish.outputs.sent }}
+        run: node .github/blog/ops.mjs

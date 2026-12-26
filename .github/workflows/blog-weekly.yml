@@ -1,0 +1,23 @@
+name: Blog weekly report
+on:
+  schedule:
+    - cron: '17 1 * * 1'
+  workflow_dispatch:
+permissions: {}
+concurrency: weekly-blog-report
+jobs:
+  report:
+    if: github.repository == 'xinfengwang/xinfengwang.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      issues: read
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/blog/weekly.mjs
