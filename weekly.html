@@ -1,0 +1,52 @@
+---
+layout: default
+title: AI 开源周刊
+description: 每周精选 GitHub 上值得关注的 AI 全栈项目，按期浏览项目用途、推荐理由和 Star 变化。
+permalink: /weekly/
+---
+{% assign issues = site.pages | where: 'layout', 'weekly' | sort: 'issue' | reverse %}
+{% assign latest = issues | first %}
+<div class="weekly">
+  <header class="weekly-heading">
+    <p class="weekly-label">AI WEEKLY &nbsp; / &nbsp; GITHUB</p>
+    <h1>AI 开源周刊</h1>
+    <p>每周一精选 AI 全栈项目。　<a href="#issues">按周浏览 ↓</a></p>
+  </header>
+  {% if latest %}
+  <div class="weekly-grid">
+    <div>
+      <p class="weekly-label">最新一期　#{{ latest.number }}　·　{{ latest.published_on | date: "%Y.%m.%d" }}</p>
+      <h2><a href="{{ latest.url | relative_url }}">{{ latest.title | escape }} →</a></h2>
+      {% include weekly-projects.html edition=latest %}
+    </div>
+    <aside id="issues">
+      <h2>按周浏览</h2>
+      <input type="search" hidden aria-label="搜索历期项目、方向或语言" placeholder="搜索项目、方向或语言">
+      <p hidden role="status">没有匹配的项目</p>
+      {% for edition in issues %}
+        <section>
+          <a href="{{ edition.url | relative_url }}">第 {{ edition.number }} 期 · {{ edition.published_on | date: "%Y.%m.%d" }}</a>
+          {% for project in edition.projects %}
+          <a href="{{ edition.url | relative_url }}#p{{ forloop.index }}" data-keys="{{ project.repo | escape }} {{ project.language | escape }} {{ project.area | escape }}">{{ project.repo | split: '/' | last | escape }}<small>{{ project.area | escape }}</small></a>
+          {% endfor %}
+        </section>
+      {% endfor %}
+    </aside>
+  </div>
+  {% endif %}
+</div>
+<script>
+  const directory = document.querySelector('#issues');
+  if (directory) {
+    const search = directory.querySelector('input');
+    search.hidden = false;
+    search.addEventListener('input', () => {
+      const term = search.value.trim().toLowerCase();
+      for (const group of directory.querySelectorAll('section')) {
+        for (const a of group.querySelectorAll('[data-keys]')) a.hidden = !a.dataset.keys.toLowerCase().includes(term);
+        group.hidden = !group.querySelector('[data-keys]:not([hidden])');
+      }
+      directory.querySelector('[role=status]').hidden = !!directory.querySelector('section:not([hidden])');
+    });
+  }
+</script>

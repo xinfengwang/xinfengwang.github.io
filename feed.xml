@@ -10,6 +10,16 @@ permalink: /feed.xml
     <description>{{ site.description | xml_escape }}</description>
     <language>{{ site.lang | default: 'zh-CN' }}</language>
     <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+    {% assign issues = site.pages | where: 'layout', 'weekly' | sort: 'issue' | reverse %}
+    {% for issue in issues limit:10 %}
+    <item>
+      <title>AI 开源周刊 #{{ issue.number }} · {{ issue.title | xml_escape }}</title>
+      <link>{{ issue.url | absolute_url }}</link>
+      <guid isPermaLink="true">{{ issue.url | absolute_url }}</guid>
+      <pubDate>{{ issue.published_on | date_to_rfc822 }}</pubDate>
+      <description>{{ issue.description | xml_escape }}</description>
+    </item>
+    {% endfor %}
     {% for post in site.posts limit:30 %}
     <item>
       <title>{{ post.title | xml_escape }}</title>

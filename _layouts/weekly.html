@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<article class="weekly weekly-issue">
+  <header class="weekly-heading">
+    <p class="weekly-label"><a href="{{ '/weekly/' | relative_url }}">← AI 开源周刊</a>　/　#{{ page.number }}　·　{{ page.published_on | date: "%Y.%m.%d" }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  {% include weekly-projects.html edition=page %}
+  <a href="{{ '/weekly/' | relative_url }}#issues">浏览全部周刊 →</a>
+</article>

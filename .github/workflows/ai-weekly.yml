@@ -1,0 +1,40 @@
+name: AI Weekly
+on:
+  schedule:
+    - cron: '0 0 * * *' # 08:00 Asia/Shanghai
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: '试刊只更新星标快照并预览，补发仅创建本周缺失的周刊。'
+        type: choice
+        options: [preview, publish]
+        default: preview
+
+permissions: {}
+concurrency:
+  group: ai-weekly
+  cancel-in-progress: false
+jobs:
+  weekly:
+    if: github.repository == 'xinfengwang/xinfengwang.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - run: node --test .github/blog/ai-weekly.test.mjs
+      - id: prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW: ${{ inputs.mode == 'preview' }}
+        run: node .github/blog/ai-weekly.mjs prepare
+      - if: steps.prepare.outputs.draft == 'yes'
+        run: bash .github/blog/infer.sh weekly
+      - if: steps.prepare.outputs.draft == 'yes' && inputs.mode != 'preview'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/blog/ai-weekly.mjs publish

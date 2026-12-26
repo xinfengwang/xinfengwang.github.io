@@ -1,0 +1,45 @@
+.weekly-latest {
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 18px;
+  border-block:1px solid var(--line); padding:13px 0; margin-bottom:10px; font-size:15px
+}
+.weekly-latest a:first-child,.weekly-label,.weekly-meta span:first-child,.weekly-meta span:nth-child(4) {
+  color:var(--teal); font-weight:700
+}
+.weekly { max-width:1060px; margin:48px auto 90px; overflow-wrap:anywhere; line-height:1.85 }
+.weekly-issue { max-width:760px }
+.weekly-heading { padding-bottom:24px; margin-bottom:30px; border-bottom:2px solid var(--ink) }
+.weekly-heading a { white-space:nowrap }
+.weekly h1,.weekly h2,.weekly h3 { line-height:1.4; margin:8px 0; text-wrap:pretty }
+.weekly h1 { font-size:clamp(28px,4vw,44px); letter-spacing:-.025em }
+.weekly-issue h1 { font-size:clamp(25px,3.2vw,36px) }
+.weekly h2 { font-size:clamp(22px,2.2vw,28px) }
+.weekly h3 { font-size:clamp(19px,2vw,24px); margin-block:8px 13px }
+.weekly p { margin:6px 0; color:var(--muted) }
+.weekly .weekly-label { font:700 13px/1.7 "Segoe UI",sans-serif; color:var(--teal); letter-spacing:.08em }
+.weekly a { color:var(--teal); font-weight:650 }
+.weekly :is(h2,h3) a { color:var(--ink) }
+.weekly a:hover { color:var(--teal); text-decoration:underline; text-underline-offset:4px }
+.weekly-grid { display:grid; grid-template-columns:minmax(0,1fr) 255px; gap:7%; align-items:start }
+.weekly .weekly-lead { margin-bottom:25px }
+.weekly-entry { padding:25px 0; border-top:1px solid var(--line); scroll-margin-top:80px }
+.weekly-entry p,.weekly strong { color:var(--ink) }
+.weekly-entry p+p { color:var(--muted) }
+.weekly-meta,.weekly-links { display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 18px; font-size:14px }
+.weekly-meta { color:var(--muted); font-variant-numeric:tabular-nums }
+.weekly-meta span:nth-child(3) { margin-left:auto }
+.weekly-links { margin-top:12px }
+.weekly .weekly-note { border-top:1px solid var(--line); padding-top:18px; font-size:14px; margin-bottom:24px }
+.weekly aside { scroll-margin-top:80px }
+.weekly aside h2 { font-size:19px; margin:0 0 14px }
+.weekly input { width:100%; border:1px solid var(--line); padding:9px 12px; background:var(--soft); color:var(--ink); border-radius:4px; font-size:16px }
+.weekly aside section { padding:16px 0; border-bottom:1px solid var(--line) }
+.weekly aside a:not([hidden]) { display:flex; justify-content:space-between; align-items:baseline; font-size:15px; padding:5px 0; gap:12px }
+.weekly aside a[data-keys] { color:var(--ink) }
+.weekly aside small { color:var(--muted); font-weight:400; flex-shrink:0 }
+@media (max-width:850px) {
+  .weekly { margin-block:26px 50px }
+  .weekly-grid { grid-template-columns:100%; gap:24px }
+  .weekly-meta { gap:3px 12px; font-size:13px }
+  .weekly-meta span:nth-child(3) { margin-left:0 }
+  .weekly aside { border-top:2px solid var(--ink); padding-top:20px }
+}

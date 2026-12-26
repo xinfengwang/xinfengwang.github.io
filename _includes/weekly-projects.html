@@ -1,0 +1,22 @@
+{% assign edition = include.edition %}
+<p class="weekly-lead">{{ edition.description | escape }}</p>
+{% for project in edition.projects %}
+  {% assign repo_url = 'https://github.com/' | append: project.repo %}
+  <section class="weekly-entry" id="p{{ forloop.index }}">
+    <div class="weekly-meta">
+      <span>0{{ forloop.index }}　{{ project.area | escape }}</span>
+      <span>{{ project.language | escape }}</span>
+      <span>★ {{ project.stars }}</span>
+      {% if project.gain %}<span>{{ project.source }} +{{ project.gain }}</span>{% endif %}
+    </div>
+    <h3><a href="{{ repo_url | escape }}" rel="noreferrer" target="_blank">{{ project.repo | escape }} ↗</a></h3>
+    <p>{{ project.summary | escape }}</p>
+    <p><strong>推荐理由</strong>　{{ project.reason | escape }}</p>
+    <div class="weekly-links">
+      <a href="{{ repo_url | escape }}" rel="noreferrer" target="_blank">GitHub ↗</a>
+      <a href="{{ repo_url | escape }}#readme" rel="noreferrer" target="_blank">项目说明 ↗</a>
+      {% if project.docs %}<a href="{{ project.docs | escape }}" rel="noreferrer" target="_blank">项目主页 ↗</a>{% endif %}
+    </div>
+  </section>
+{% endfor %}
+<p class="weekly-note">Star 统计截至 {{ edition.published_on | date: "%Y.%m.%d" }}。周榜增量来自 <a href="https://github.com/trending?since=weekly">GitHub Trending</a>，七日净增按两次快照计算。没有完整数据时只列总数。简介依据仓库公开资料整理，未逐项实测。</p>

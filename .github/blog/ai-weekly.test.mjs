@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { candidate,compatible,distinct,draftProjects,monday,rank,render,safe,trending } from './ai-weekly.mjs';
+import { today } from './ops.mjs';
+
+test('Monday at midnight Beijing, even across years',()=>{
+  assert.equal(monday(today(Date.parse('2027-01-03T15:59Z'))),'2026-12-28');
+  assert.equal(monday(today(Date.parse('2027-01-03T16:00Z'))),'2027-01-04');
+});
+
+const item = {id:17,full_name:'Example/Tool',description:'AI tool',language:'Go',stargazers_count:1500,license:{spdx_id:'MIT'}};
+test('use a measured difference or a chart reading, no made-up increase',()=>{
+  const chart = trending('<article class="Box-row"><h2 class="a"><a href="/example/tool">Tool</a></h2>1,009 stars this week</article>');
+  const pick = (old,repo=item)=>candidate(repo,'数据',old,new Map());
+  assert.equal(candidate(item,'数据',{17:1000},chart).gain,1009);
+  assert.equal(pick({17:1000}).gain,500);
+  assert.equal(pick({}).gain,null);
+  assert.equal(pick({17:1600}),undefined);
+  assert.equal(pick({}, {...item,archived:true}),undefined);
+  assert.equal(pick({}, {...item,license:null}),undefined);
+});
+
+const pool = Array.from({length:100},(_,id)=>({id,repo:'org'+id+'/lib'+id,score:110-id,area:'方向'+(id%12),language:'Go',stars:1100}));
+test('eight weeks of selections avoid repeats and rotate directions',()=>{
+  const history = [];
+  for (let week=0;week<8;week++) {
+    const selected = [];
+    for (const p of rank(pool,history)) {
+      if (compatible(p,selected)) selected.push(p);
+      if (selected.length===6) break;
+    }
+    assert.equal(new Set(selected.map(p=>p.area)).size,6);
+    assert.ok(!selected.some(p=>history.slice(0,4).some(h=>h.projects.some(r=>r.id===p.id))));
+    assert.ok(selected.filter(p=>!history[0]?.projects.some(q=>q.area===p.area)).length>=3);
+    history.unshift({projects:selected});
+  }
+  assert.ok(!compatible({...pool[1],repo:'org0/different'},[pool[0]]));
+  assert.deepEqual(rank([{...pool[0],repo:'org/renamed'}],[{projects:[pool[0]]}]),[]);
+});
+
+test('reject links, injected markup and repeated text',()=>{
+  for(const v of ['中文内容 https://bad.test','中文内容\n---','中文内容 {{ test }}','中文内容 <svg>','中文内容 www.example.com'])
+    assert.ok(!safe(v,3,60));
+  assert.ok(!distinct('值得分析这个项目如何处理模型部署的细节。',['值得分析这个项目如何处理模型部署的细节！']));
+});
+
+test('drafting must pass review, respects the minimum and emits readable front matter',async()=>{
+  const examples = ['推理','模型','数据','音频','图像','网络','芯片','学习'];
+  const model = async (_,input,schema)=>{
+    const i = Number(input.repo.slice(-1));
+    if (schema.allow) return {allow:i!==0};
+    const word=examples[i];
+    return {summary:('了解'+word+'工具的'+word+'管理。').repeat(3),reason:('研究'+word+'方案的'+word+'成本。').repeat(2)};
+  };
+  await assert.rejects(draftProjects(pool.slice(0,5),[],model),/Fewer/);
+  const projects = await draftProjects(pool.slice(0,8),[],model);
+  assert.equal(projects.length,6);
+  assert.equal(projects[0].id,1);
+  const raw=render('2026-12-28','2026-12-28',2,projects);
+  assert.match(raw,/number: "002"/);
+  assert.equal(JSON.parse(raw.match(/^projects: (.+)$/m)[1]).length,6);
+});

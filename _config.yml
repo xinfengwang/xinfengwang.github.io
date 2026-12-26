@@ -22,6 +22,9 @@ nav:
   - title: Agent 开发
     short: Series
     url: /agent-engineering/
+  - title: AI 开源周刊
+    short: Weekly
+    url: /weekly/
   - title: 全部文章
     short: Archive
     url: /archive/

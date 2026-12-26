@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run only after scan finds a pending comment. Neither checkout nor GH_TOKEN persists here.
+# Local drafting for comments or the weekly. No repository token in this step.
 set -euo pipefail
 work=$(mktemp -d)
 trap 'if [[ -n "${pid:-}" ]]; then kill "$pid" 2>/dev/null || true; fi' EXIT
@@ -19,7 +19,11 @@ LD_LIBRARY_PATH="$(dirname "$server")" "$server" -m "$work/model.gguf" -c 8192 -
 pid=$!
 for i in {1..90}; do
   if curl -fs http://127.0.0.1:18081/health >/dev/null; then
-    node .github/blog/reply.mjs generate
+    if [[ "${1:-}" == "weekly" ]]; then
+      node .github/blog/ai-weekly.mjs writeIssue
+    else
+      node .github/blog/reply.mjs generate
+    fi
     exit 0
   fi
   kill -0 "$pid" 2>/dev/null || break
