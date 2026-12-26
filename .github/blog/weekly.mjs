@@ -1,7 +1,7 @@
 import { appendFileSync } from 'node:fs';
 import metrics from '../../assets/js/metrics.js';
 import { ledger, github, units, addUsage, price, today, save } from './ops.mjs';
-import { articles, thread, marker } from './reply.mjs';
+import { articles, thread, answerFor } from './reply.mjs';
 
 const base = 'https://github.com/xinfengwang/xinfengwang.github.io';
 const day = 86400000;
@@ -17,16 +17,14 @@ const traffic = await metrics.totals(start,[...posts.keys()]);
 const usage = units();
 for (const [date,u] of Object.entries(data.days)) if (date >= start && date <= today(until-1)) addUsage(usage,u);
 const stats = [], waiting = [], topics = new Map(), delays = [], scores = [];
-let total = 0, questions = 0, replied = 0, skipped = 0, bot = 0;
+let total = 0, questions = 0, replied = 0, skipped = 0, bot = 0, local = 0;
 for (const [n,post] of posts) {
   const rows = await thread(n);
   let count = 0;
   for (const [i,c] of rows.entries()) {
     if (c.user?.type !== 'User' || c.user.login === 'xinfengwang' || Date.parse(c.created_at) >= until) continue;
     const item = data.items[c.id];
-    const match = rows.slice(i+1).find(x =>
-      (x.user?.login === 'github-actions[bot]' && x.body.includes(marker(c.id))) ||
-      (x.user?.login === 'xinfengwang' && x.body.toLowerCase().includes('@' + c.user.login.toLowerCase())));
+    const match = answerFor(c,rows.slice(i+1));
     const thisWeek = inside(c.created_at);
     if (thisWeek) { total++; count++; }
     if (item?.state === 'skip') { if (thisWeek) skipped++; continue; }
@@ -38,6 +36,7 @@ for (const [n,post] of posts) {
     if (match && inside(match.created_at)) {
       replied++;
       if (match.user.type === 'Bot') bot++;
+      else if (match.body.endsWith('（博客 AI 助手 Codex · 原留言 ' + c.id + '）')) local++;
       delays.push((Date.parse(match.created_at)-Date.parse(c.created_at))/60000);
     }
     if (item?.scores) scores.push(item.scores);
@@ -64,7 +63,8 @@ const rows = [
   '2026-12-26 开始采集。公开计数可能受干扰，浏览次数包含刷新。暂无记录显示 0，接口异常单独标明。',
   '## 答疑与复核',
   '新增读者留言 ' + total + ' 条，其中模型识别提问 ' + questions + ' 条，跳过 ' + skipped +
-    ' 条。期内已回复 ' + replied + ' 条（机器人 ' + bot + ' 条），平均首次响应 ' + mean(delays) + ' 分钟。回复不代表问题已解决。',
+    ' 条。期内已回复 ' + replied + ' 条（Codex ' + local + ' 条，DeepSeek Flash ' + bot +
+    ' 条，其他博主回复 ' + (replied-local-bot) + ' 条），平均首次响应 ' + mean(delays) + ' 分钟。回复不代表问题已解决。',
   '已审核 ' + scores.length + ' 条。准确性、相关性、完整性、依据充分性均分依次为 ' +
     [0,1,2,3].map(i => mean(scores.map(s => s[i]))).join(' / ') + '（满分 5）。',
   '### 待复核与跨周未答 · ' + waiting.length,

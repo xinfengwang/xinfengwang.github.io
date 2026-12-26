@@ -35,7 +35,8 @@ export function addUsage(total, u) {
 export async function github(path, init = {}) {
   const r = await fetch(root + path, { ...init, redirect: 'error', signal: AbortSignal.timeout(30000),
     headers: { Authorization: 'Bearer ' + env.GH_TOKEN, 'Content-Type': 'application/json' } });
-  if (!r.ok) throw Error('GitHub ' + r.status + ' ' + path);
+  if (!r.ok) throw Object.assign(Error('GitHub ' + r.status + ' ' + path), { status:r.status });
+  if (r.status === 204) return null;
   return r.json();
 }
 export async function ledger() {

@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { articles, ask, context, conversation, deliveryAnswer, grounded, pending, publish, retrieve, revision, valid, withinBudget } from './reply.mjs';
 
 const posts = articles();
+const mockLocks = {8000000001:'mock-reservation'};
+const verified = async () => true;
 const reader = { id: 8000000001, user: { login: 'reader', type: 'User' },
   created_at: new Date().toISOString(), body: '通知发出后超时了，应该直接重试吗？' };
 const draft = { n: 6, id: reader.id, hash: revision(reader),
@@ -39,9 +41,9 @@ test('reject risky replies and injected mentions', () => {
 });
 test('skip changed, deleted and off-topic targets before sending', async () => {
   const fail = async () => assert.fail('Unexpected write');
-  await publish([draft], posts, async () => [{ ...reader, body: 'edited' }], fail);
-  await publish([draft], posts, async () => [], fail);
-  await publish([{ ...draft, n: 1 }], posts, fail, fail);
+  await publish([draft], posts, async () => [{ ...reader, body: 'edited' }], fail, mockLocks, verified);
+  await publish([draft], posts, async () => [], fail, mockLocks, verified);
+  await publish([{ ...draft, n: 1 }], posts, fail, fail, mockLocks, verified);
 });
 test('lost acknowledgement and duplicate run produce one write', async () => {
   const rows = [reader];
@@ -51,12 +53,12 @@ test('lost acknowledgement and duplicate run produce one write', async () => {
     rows.push({ id: 12, user: { login: 'github-actions[bot]' }, body });
     throw Error('timeout');
   };
-  await publish([draft, draft], posts, async () => rows, send);
+  await publish([draft, draft], posts, async () => rows, send, mockLocks, verified);
   assert.equal(rows.length, 2);
 });
 test('unconfirmed writes fail without a second POST', async () => {
   let count = 0;
-  await assert.rejects(publish([draft], posts, async () => [reader], async () => { count++; }));
+  await assert.rejects(publish([draft], posts, async () => [reader], async () => { count++; }, mockLocks, verified));
   assert.equal(count, 1);
 });
 
@@ -111,4 +113,88 @@ test('reject empty, truncated and malformed output or API failures', async () =>
     assert.deepEqual(res, {});
   }
   await assert.rejects(ask('', {}, schema, 'test', async () => new Response(null, { status: 429 })), /HTTP 429/);
+});
+
+import { online, lifetime, needsCodex, reserve, owns } from './handoff.mjs';
+import { pulse, reply, collect } from './local.mjs';
+import { decode } from './ops.mjs';
+
+function fakeBranch() {
+  let file;
+  return async (path, options = {}) => {
+    assert.match(path, /^\/contents\/delivery\/8000000001\.json/);
+    if (!options.method) {
+      if (!file) throw Object.assign(Error('absent'),{status:404});
+      return {...file};
+    }
+    const put = JSON.parse(options.body);
+    assert.equal(put.branch,'blog-ops');
+    if (put.sha !== file?.sha) throw Object.assign(Error('stale'),{status:409});
+    file = {content:put.content, sha:decode(put.content).nonce};
+  };
+}
+
+test('expired, missing or unreasonable heartbeat falls back, successful poll enables local priority', async () => {
+  const now = Date.now();
+  let variable;
+  const api = async (url, opts) => {
+    if (opts?.method === 'PATCH') throw Object.assign(Error('new'), {status:404});
+    if (opts?.method === 'POST') variable = JSON.parse(opts.body);
+    return variable;
+  };
+  await pulse(api,now);
+  assert.ok(online(variable.value,now + 15 * 60000));
+  for (const stamp of [undefined, '', 'NaN', now, now + 2*lifetime]) assert.ok(!online(stamp,now));
+  assert.ok(!online(variable.value,now + lifetime));
+  await assert.rejects(pulse(async () => {throw Object.assign(Error('denied'), {status:403})},now),/denied/);
+});
+test('defer project and editorial work, keep ordinary questions eligible', () => {
+  for (const body of ['请帮忙优化项目', '可以修改文章吗', '这个项目有问题','请部署一个网站','Please fix this project']) {
+    assert.ok(needsCodex(body),body);
+  }
+  assert.ok(!needsCodex(reader.body));
+});
+test('a simultaneous Codex and Flash reservation has a single winner, then expires', async () => {
+  const api = fakeBranch(), now = Date.now();
+  const keys = await Promise.all(['codex','flash'].map(who => reserve(reader.id,draft.hash,who,api,now)));
+  assert.equal(keys.filter(Boolean).length,1);
+  const actor = keys[0] ? 'codex' : 'flash';
+  const nonce = keys.find(Boolean);
+  assert.ok(await owns(reader.id,draft.hash,actor,nonce,api,now));
+  assert.ok(!await owns(reader.id,draft.hash,actor,nonce,api,now+300000));
+  assert.ok(await reserve(reader.id,draft.hash,'flash',api,now+301000));
+  assert.ok(!await owns(reader.id,draft.hash,actor,nonce,api,now));
+});
+test('cloud cannot publish without a valid matching reservation or after a local answer', async () => {
+  const fail = async () => assert.fail('must not write');
+  await publish([draft],posts,fail,fail);
+  await publish([draft],posts,fail,fail,mockLocks,async () => false);
+  const answer = {user:{login:'xinfengwang'}, body:'@reader 已解答\n\n（博客 AI 助手 Codex · 原留言 8000000001）'};
+  await publish([draft],posts,async () => [reader,answer],fail,mockLocks,verified);
+  assert.ok(pending([reader,{...reader,id:22},answer],22));
+});
+test('local post rechecks the thread and reconciles a lost receipt',async () => {
+  const branch = fakeBranch();
+  let checks = 0, sends = 0, saved;
+  const api = async (path,options) => {
+    if (!path.startsWith('/issues/')) return branch(path,options);
+    assert.equal(path,'/issues/6/comments');
+    sends++;
+    saved = {user:{login:'xinfengwang'},body:JSON.parse(options.body).body,html_url:'confirmed'};
+    throw Error('timeout');
+  };
+  const result = await reply(6,reader.id,draft.hash,'先核对回执',async () => {checks++;return reader},api,async () => [reader,saved]);
+  assert.deepEqual([checks,sends,result],[2,1,'confirmed']);
+  assert.ok(!pending([reader,saved],reader.id));
+});
+
+test('idle, already handled and complex comments do not trigger the local model', async () => {
+  const candidate = {...reader,issue_url:'https://api.github.com/repos/x/y/issues/6'};
+  const run = (rows,items={}) => collect(posts,items,async () => rows,async () => rows);
+  assert.deepEqual(await run([]),{tasks:[],held:[]});
+  assert.equal((await run([candidate])).tasks.length,1);
+  assert.equal((await run([candidate],{[candidate.id]:{hash:revision(candidate),state:'answered'}})).tasks.length,0);
+  const complex = await run([{...candidate,body:'请帮忙重构项目并部署'}]);
+  assert.equal(complex.tasks.length,0);
+  assert.equal(complex.held[0].state,'review');
 });

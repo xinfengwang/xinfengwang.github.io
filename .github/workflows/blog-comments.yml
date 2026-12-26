@@ -4,7 +4,7 @@ on:
   issue_comment:
     types: [created, edited]
   schedule:
-    - cron: '23 */6 * * *'
+    - cron: '23 * * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -43,6 +43,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BLOG_DAILY_CNY: ${{ vars.BLOG_DAILY_CNY || '2' }}
+          CODEX_UNTIL: ${{ vars.BLOG_CODEX_UNTIL }}
         run: node .github/blog/reply.mjs scan
       - id: deepseek
         if: steps.scan.outputs.pending == 'yes'
@@ -55,11 +56,30 @@ jobs:
         if: steps.deepseek.outputs.local == 'yes'
         run: bash .github/blog/infer.sh
 
-  publish:
+  reserve:
     needs: draft
     outputs:
-      sent: ${{ steps.send.outputs.sent }}
+      locks: ${{ steps.claim.outputs.locks }}
     if: needs.draft.outputs.replies != '' && inputs.mode != 'test'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - id: claim
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPLIES: ${{ needs.draft.outputs.replies }}
+        run: node .github/blog/handoff.mjs
+
+  publish:
+    needs: [draft, reserve]
+    outputs:
+      sent: ${{ steps.send.outputs.sent }}
+    if: needs.reserve.outputs.locks != '' && inputs.mode != 'test'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     concurrency:
@@ -76,6 +96,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPLIES: ${{ needs.draft.outputs.replies }}
+          LOCKS: ${{ needs.reserve.outputs.locks }}
         run: node .github/blog/reply.mjs publish
 
   record:
