@@ -1,0 +1,12 @@
+[
+  {"id":"apps","name":"应用项目","hint":"可以直接使用的产品，如会议笔记、资讯简报和聊天应用。","topic":"ai-apps","areas":["交互应用","创意工具"],"aliases":"应用 成品 apps"},
+  {"id":"evaluation","name":"评测与观测","hint":"比较模型效果、运行基准测试、追踪调用和排查质量问题。","topic":"llm-evaluation","areas":["评测与观测"],"aliases":"测评 评估 benchmark eval tracing"},
+  {"id":"multi-agent","name":"多智能体","hint":"多个 Agent 分工、协作、交接任务或相互审查。","topic":"multi-agent-systems","areas":["多智能体"],"aliases":"多Agent 多智能体 multi-agent multiagent"},
+  {"id":"agents","name":"Agent 与工作流","hint":"搭建智能体，管理记忆、工具调用和任务编排。","topic":"ai-agents","areas":["智能体"],"aliases":"智能体 agent workflow"},
+  {"id":"tools","name":"开发工具","hint":"辅助编程、开发插件、接入 MCP 服务或扩展技能。","topic":"coding-agent","areas":["工具集成","编程助手"],"aliases":"devtools"},
+  {"id":"data","name":"数据与检索","hint":"采集和标注数据，构建知识库、向量索引与 RAG 检索。","topic":"rag","areas":["知识检索","信息检索","数据标注","向量存储"],"aliases":"data retrieval"},
+  {"id":"media","name":"语音与视觉","hint":"处理语音、图像、视频、三维内容和多模态输入。","topic":"multimodal","areas":["语音应用","语音合成","三维视觉","计算机视觉","图像生成","视频生成","多模态"],"aliases":"media"},
+  {"id":"training","name":"模型与训练","hint":"研究模型结构、训练、微调、强化学习和机器人学习。","topic":"fine-tuning","areas":["模型训练","强化学习","机器人"],"aliases":"training"},
+  {"id":"infra","name":"推理与基础设施","hint":"部署模型服务，优化推理、端侧运行、存储和运维。","topic":"llm-inference","areas":["推理部署","工程运维","端侧智能","训练基础设施"],"aliases":"infrastructure"},
+  {"id":"other","name":"其他","hint":"暂时无法归入上述方向的 AI 实验和新用途。","topic":"artificial-intelligence","areas":[],"aliases":""}
+]

@@ -36,6 +36,38 @@
 .weekly aside a:not([hidden]) { display:flex; justify-content:space-between; align-items:baseline; font-size:15px; padding:5px 0; gap:12px }
 .weekly aside a[data-keys] { color:var(--ink) }
 .weekly aside small { color:var(--muted); font-weight:400; flex-shrink:0 }
+.weekly-latest .weekly-browse { margin-left:auto; color:var(--teal) }
+.weekly-nav,.weekly-labels,.weekly-filters,.weekly-status { display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px }
+.weekly-nav { margin-top:10px; gap:8px 24px; font-size:15px }
+.weekly-labels { gap:5px 12px; margin-bottom:10px; font-size:13px }
+.weekly-labels a { text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--line) }
+.weekly-labels a:hover { text-decoration-color:currentColor }
+.weekly-library { max-width:920px }
+.weekly-library .weekly-heading { margin-bottom:20px }
+.weekly-library h2 { font-size:clamp(19px,2vw,24px) }
+.weekly-library [hidden] { display:none }
+.weekly-controls { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px }
+.weekly-controls select,.weekly-filters button {
+  font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line);
+  border-radius:5px; padding:5px 12px; cursor:pointer
+}
+.weekly-filters { margin:16px 0 10px; gap:9px; font-size:14px }
+.weekly-filters span { font-size:13px; margin-left:4px; font-variant-numeric:tabular-nums; color:var(--muted) }
+.weekly-filters button:hover { border-color:var(--teal) }
+.weekly-filters button[aria-pressed=true] { color:var(--bg); background:var(--teal); border-color:var(--teal); font-weight:650 }
+.weekly-filters [aria-pressed=true] span { color:inherit }
+.weekly-status { justify-content:space-between; font-size:14px; margin-bottom:12px }
+.weekly-status button { padding:5px 0; font:inherit; color:var(--teal); background:none; border:none; cursor:pointer }
+.weekly-empty { padding:22px 0; border-top:1px solid var(--line) }
+@media (max-width:600px) {
+  .weekly-latest .weekly-browse { margin-left:0 }
+  .weekly-controls { grid-template-columns:1fr; gap:8px }
+  .weekly-controls select { justify-self:start; font-size:14px }
+  .weekly-filters { gap:7px }
+  .weekly-filters button { padding:5px 9px }
+  .weekly-filters span { margin-left:1px }
+  .weekly-status { gap:0 8px }
+}
 @media (max-width:850px) {
   .weekly { margin-block:26px 50px }
   .weekly-grid { grid-template-columns:100%; gap:24px }

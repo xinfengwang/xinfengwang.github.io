@@ -10,7 +10,11 @@ permalink: /weekly/
   <header class="weekly-heading">
     <p class="weekly-label">AI WEEKLY &nbsp; / &nbsp; GITHUB</p>
     <h1>AI 开源周刊</h1>
-    <p>每周一精选 AI 全栈项目。　<a href="#issues">按周浏览 ↓</a></p>
+    <p>每周一精选 AI 全栈项目。</p>
+    <nav class="weekly-nav" aria-label="周刊浏览方式">
+      <a href="{{ '/weekly/projects/' | relative_url }}">按类找项目 →</a>
+      <a href="#issues">按周浏览 ↓</a>
+    </nav>
   </header>
   {% if latest %}
   <div class="weekly-grid">

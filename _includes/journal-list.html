@@ -10,6 +10,7 @@
         <div class="weekly-latest">
           <a href="{{ '/weekly/' | relative_url }}">AI 开源周刊</a>
           <a href="{{ latest.url | relative_url }}">第 {{ latest.number }} 期 · {{ latest.title | escape }} →</a>
+          <a class="weekly-browse" href="{{ '/weekly/projects/' | relative_url }}">按类找项目 →</a>
         </div>
         {% endif %}
       {% endif %}

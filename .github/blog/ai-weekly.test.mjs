@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { candidate,compatible,distinct,draftProjects,extract,monday,rank,render,safe,trending } from './ai-weekly.mjs';
+import { candidate,classify,compatible,distinct,draftProjects,extract,monday,rank,render,safe,trending } from './ai-weekly.mjs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { today } from './ops.mjs';
 
 test('Monday at midnight Beijing, even across years',()=>{
@@ -9,6 +10,24 @@ test('Monday at midnight Beijing, even across years',()=>{
 });
 
 const item = {id:17,full_name:'Example/Tool',description:'AI tool',language:'Go',stargazers_count:1500,license:{spdx_id:'MIT'}};
+test('classify by purpose and allow overlap without equating tool use with multi-agent',()=>{
+  assert.deepEqual(classify({area:'评测与观测',tags:['multi-agent-systems','llm-evaluation']}),['multi-agent','evaluation']);
+  assert.deepEqual(classify({summary:'使用多个 Agent 协作并相互审查。'}),['multi-agent']);
+  assert.deepEqual(classify({area:'工具集成',summary:'让一个智能体调用多个工具。'}),['tools']);
+  assert.deepEqual(classify({area:'AI 新应用',description:'A new desktop app for semantic search'}),['apps','data']);
+  assert.deepEqual(classify({area:'信息检索',description:'An automated news aggregator'}),['data','apps']);
+  assert.deepEqual(classify({area:'AI 新应用'}),['other']);
+  assert.deepEqual(classify(candidate({...item,topics:['multi-agent']},'智能体',{},new Map())),['multi-agent','agents']);
+});
+test('every published project uses known, non-duplicate categories',()=>{
+  const known = JSON.parse(readFileSync('_data/weekly_categories.json','utf8')).map(c=>c.id);
+  const projects = readdirSync('weekly').filter(f=>f.endsWith('.md')).flatMap(f=>
+    JSON.parse(readFileSync('weekly/'+f,'utf8').match(/^projects: (.+)$/m)[1]));
+  for (const p of projects) {
+    assert.ok(p.categories.length>0 && p.categories.every(id=>known.includes(id)));
+    assert.equal(new Set(p.categories).size,p.categories.length);
+  }
+});
 test('use a measured difference or a chart reading, no made-up increase',()=>{
   const chart = trending('<article class="Box-row"><h2 class="a"><a href="/example/tool">Tool</a></h2>1,009 stars this week</article>');
   const pick = (old,repo=item)=>candidate(repo,'数据',old,new Map());
@@ -60,6 +79,7 @@ test('drafting must pass review, respects the minimum and emits readable front m
   const projects = await draftProjects(pool.slice(0,8),[],model);
   assert.equal(projects.length,6);
   assert.equal(projects[0].id,1);
+  assert.deepEqual(projects[0].categories,['other']);
   const raw=render('2026-12-28','2026-12-28',2,projects);
   assert.match(raw,/number: "002"/);
   assert.equal(JSON.parse(raw.match(/^projects: (.+)$/m)[1]).length,6);

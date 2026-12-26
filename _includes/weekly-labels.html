@@ -1,0 +1,7 @@
+<div class="weekly-labels">
+  {% for category in site.data.weekly_categories %}
+    {% if include.project.categories contains category.id %}
+    <a href="{{ '/weekly/projects/' | relative_url }}?category={{ category.id }}">{{ category.name }}</a>
+    {% endif %}
+  {% endfor %}
+</div>

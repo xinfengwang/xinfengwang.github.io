@@ -6,7 +6,9 @@ Jekyll / GitHub Pages 技术博客。
 
 入口为 `/weekly/`。每期保存在 `weekly/周一日期.md`，按北京时间周一归档，`published_on` 是实际采集日。周刊不进入六讲的 `_posts`。项目字段用单行 JSON 数组，模板统一生成 GitHub 和 README 链接。可手工添加已核实的 HTTPS 项目主页 `docs`。
 
-GitHub Actions 的 AI Weekly 每日北京时间 08:00 计划运行。搜索近 35 天更新的 20 个主题和近 30 天新仓库，在 `blog-ops` 分支保留八天的 `ai-stars.json`。每周首次运行补充 GitHub Trending，优先使用榜单周增量，其余仓库有七天前的快照才显示净增。按增量、相对增速和总量排序，近四期同仓库跳过，同一期每个组织和方向最多一项，优先轮换上期没写过的方向。
+跨期项目库位于 `/weekly/projects/`，同一 GitHub 仓库 ID 只展示最近一次收录。分类名称、别名和方向映射见 `_data/weekly_categories.json`。生成时根据选题方向、仓库主题、描述和简介匹配最多三类，必要时可编辑当期项目的 `categories` 数组。分类独立于每期选题方向 `area`，多智能体评测可以同时出现在两类。
+
+GitHub Actions 的 AI Weekly 每日北京时间 08:00 计划运行。搜索近 35 天更新的 22 个主题和近 30 天新仓库，在 `blog-ops` 分支保留八天的 `ai-stars.json`。每周首次运行补充 GitHub Trending，优先使用榜单周增量，其余仓库有七天前的快照才显示净增。按增量、相对增速和总量排序，近四期同仓库跳过，同一期每个组织和方向最多一项，优先轮换上期没写过的方向。
 
 仅本周缺刊时用运行器上的 Qwen 生成及复核 5 至 6 项。资料不足或生成失败时保留旧刊，次日重新尝试。创建新文件后主动请求 Pages 构建。手动运行 `preview` 会更新当日快照并将试稿输出到任务摘要，`publish` 只补缺刊。若文件已创建但 Pages 构建失败，可在 Pages 的构建记录里重跑。运行 `node --test .github/blog/ai-weekly.test.mjs` 检查日期、增长、去重和生成约束。
 

@@ -7,5 +7,8 @@ layout: default
     <h1>{{ page.title | escape }}</h1>
   </header>
   {% include weekly-projects.html edition=page %}
-  <a href="{{ '/weekly/' | relative_url }}#issues">浏览全部周刊 →</a>
+  <nav class="weekly-nav" aria-label="更多项目">
+    <a href="{{ '/weekly/projects/' | relative_url }}">按类找项目 →</a>
+    <a href="{{ '/weekly/' | relative_url }}#issues">浏览全部周刊 →</a>
+  </nav>
 </article>

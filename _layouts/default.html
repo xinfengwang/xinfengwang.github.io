@@ -44,7 +44,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/journal.css' | relative_url }}?v=development-2">
   <link rel="stylesheet" href="{{ '/assets/css/tag-index.css' | relative_url }}?v=3">
   {% if page.url contains '/weekly/' or page.layout == 'home' %}
-  <link rel="stylesheet" href="{{ '/assets/css/weekly.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/weekly.css' | relative_url }}?v=categories">
   {% endif %}
   {% if page.url == "/projects/" %}<link rel="stylesheet" href="{{ '/assets/css/projects.css' | relative_url }}">{% endif %}
   {% if page.stage %}<link rel="stylesheet" href="{{ '/assets/css/agent-series.css' | relative_url }}?v=points-1">{% endif %}

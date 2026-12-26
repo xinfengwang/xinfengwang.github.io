@@ -10,6 +10,7 @@
       {% if project.gain %}<span>{{ project.source }} +{{ project.gain }}</span>{% endif %}
     </div>
     <h3><a href="{{ repo_url | escape }}" rel="noreferrer" target="_blank">{{ project.repo | escape }} ↗</a></h3>
+    {% include weekly-labels.html project=project %}
     <p>{{ project.summary | escape }}</p>
     <p><strong>推荐理由</strong>　{{ project.reason | escape }}</p>
     <div class="weekly-links">

@@ -1,0 +1,62 @@
+---
+layout: default
+title: 周刊项目库
+description: 按类别、用途、语言检索 AI 开源周刊历期项目，查看收录时的 Star 数和原文推荐理由。
+permalink: /weekly/projects/
+---
+{% assign editions = site.pages | where: 'layout', 'weekly' | sort: 'issue' | reverse %}
+<div class="weekly weekly-library">
+  <header class="weekly-heading">
+    <p class="weekly-label"><a href="{{ '/weekly/' | relative_url }}">← AI 开源周刊</a>　/　PROJECTS</p>
+    <h1>周刊项目库</h1>
+    <p>按用途查找历期推荐。同一仓库只展示最近一次收录，Star 数以当期为准。</p>
+  </header>
+  <div data-filters hidden>
+    <div class="weekly-controls">
+      <input type="search" aria-label="搜索项目、用途或语言" placeholder="搜索项目、用途或语言">
+      <select aria-label="排序方式">
+        <option value="recent">最近收录</option>
+        <option value="stars">Star 从高到低</option>
+        <option value="gain">周增量从高到低</option>
+      </select>
+    </div>
+    <div class="weekly-filters" role="group" aria-label="项目分类">
+      <button type="button" data-category="all" aria-pressed="true">全部 <span></span></button>
+      {% for category in site.data.weekly_categories %}
+      <button type="button" data-category="{{ category.id }}" data-hint="{{ category.hint | escape }}" data-topic="{{ category.topic }}" data-alias="{{ category.aliases | escape }}" aria-pressed="false">{{ category.name }} <span></span></button>
+      {% endfor %}
+    </div>
+    <div class="weekly-status">
+      <p role="status"></p>
+      <button type="button" hidden>清除筛选</button>
+    </div>
+    <p class="weekly-empty" hidden>周刊暂未收录这一类项目。<a rel="noreferrer" target="_blank">在 GitHub 查看同类项目 ↗</a></p>
+  </div>
+  <div data-results>
+    {% assign seen = '|' %}
+    {% for edition in editions %}
+      {% for project in edition.projects %}
+        {% capture identity %}|{{ project.id }}|{% endcapture %}
+        {% unless seen contains identity %}
+          {% assign seen = seen | append: identity %}
+          <article class="weekly-entry" data-categories="{{ project.categories | join: ' ' | escape }}" data-stars="{{ project.stars }}" data-gain="{{ project.gain }}">
+            <div class="weekly-meta">
+              <span>{{ project.area | escape }}</span>
+              <span>{{ project.language | escape }}</span>
+              <span>★ {{ project.stars }}</span>
+              {% if project.gain %}<span>{{ project.source }} +{{ project.gain }}</span>{% endif %}
+            </div>
+            <h2><a href="https://github.com/{{ project.repo | escape }}" rel="noreferrer" target="_blank">{{ project.repo | escape }} ↗</a></h2>
+            {% include weekly-labels.html project=project %}
+            <p>{{ project.summary | escape }}</p>
+            <div class="weekly-links">
+              <a href="{{ edition.url | relative_url }}#p{{ forloop.index }}">第 {{ edition.number }} 期 · 推荐理由 →</a>
+              <a href="https://github.com/{{ project.repo | escape }}" rel="noreferrer" target="_blank">GitHub ↗</a>
+            </div>
+          </article>
+        {% endunless %}
+      {% endfor %}
+    {% endfor %}
+  </div>
+</div>
+<script defer src="{{ '/assets/js/weekly-projects.js' | relative_url }}"></script>

@@ -12,6 +12,7 @@ const temp = env.RUNNER_TEMP + '/ai-weekly';
 const topics = {
   'fine-tuning':'模型训练', 'llm-inference':'推理部署', 'mlops':'工程运维',
   'llm-evaluation':'评测与观测', 'rag':'知识检索', 'vector-database':'向量存储',
+  'multi-agent-systems':'多智能体', 'multi-agent':'多智能体',
   'ai-agents':'智能体', 'mcp-server':'工具集成', 'coding-agent':'编程助手',
   'speech-recognition':'语音应用', 'text-to-speech':'语音合成', 'computer-vision':'计算机视觉',
   'diffusion-models':'图像生成', 'video-generation':'视频生成', 'multimodal':'多模态',
@@ -19,6 +20,27 @@ const topics = {
   'robot-learning':'机器人', 'reinforcement-learning':'强化学习'
 };
 const namePattern = /^[a-z\d][a-z\d-]*\/[\w.-]+$/i;
+const categories = JSON.parse(readFileSync(new URL('../../_data/weekly_categories.json',import.meta.url),'utf8'));
+const signals = {
+  apps: /\b(?:ai app|desktop app|web app|notepad|chatbot|personal assistant|news aggregator|productivity app|ai assistant)s?\b|桌面应用|聊天应用|会议笔记|个人助手|资讯简报/i,
+  evaluation: /\b(?:evals?|benchmarks?|evaluation|llm observability|llm tracing|model monitoring)\b|评测|基准测试|调用追踪|模型评估/i,
+  'multi-agent': /\bmulti\s*agents?\b|\bagent (?:teams?|collaboration|swarm)\b|多(?:个)?\s*(?:智能体|agents?)|智能体协作/i,
+  agents: /\b(?:agent framework|agentic workflow|agent memory|agent orchestration|ai agents?)s?\b|智能体框架|智能体编排|智能体记忆/i,
+  tools: /\b(?:mcp|coding agents?|code assistant|agent skills?|ide extension)\b|编程助手|代码助手|开发插件/i,
+  data: /\b(?:rag|vector database|retrieval augmented generation|data labeling|web scraping|knowledge base|semantic search)\b|知识库|向量数据库|数据标注|语义检索|网页抓取/i,
+  media: /\b(?:multimodal|text to speech|speech recognition|speech to text|computer vision|video generation|image generation|3d reconstruction)\b|语音合成|语音识别|视频生成|图像生成|三维重建|多模态/i,
+  training: /\b(?:fine tuning|reinforcement learning|pretraining|model training|robot learning)\b|微调|强化学习|预训练/i,
+  infra: /\b(?:model serving|inference engine|inference server|mlops|llm inference|model deployment|distributed storage)\b|推理引擎|模型部署|分布式存储/i
+};
+
+export function classify({area,description,summary,tags=[]}) {
+  const text = [description,summary,...tags].join(' | ').replace(/[-_]+/g,' ');
+  const ids = new Set(categories.filter(c=>c.areas.includes(area)).map(c=>c.id));
+  for (const [id,pattern] of Object.entries(signals)) if (pattern.test(text)) ids.add(id);
+  // A multi-agent evaluation belongs to both, even when discovered via another topic.
+  const ordered = ['multi-agent','evaluation',...ids].filter(id=>ids.has(id));
+  return ids.size ? [...new Set(ordered)].slice(0,3) : ['other'];
+}
 
 async function api(path) {
   const response = await fetch('https://api.github.com/' + path, {
@@ -53,7 +75,7 @@ export function candidate(item, area, old, chart) {
   const score = Math.log1p(stars)*0.38 + Math.log1p(gain)*1.6 +
     Math.min(3, (gain || 0) / stars * 12) + (weekly ? 2 : 0);
   return {id,repo,area,language,stars,gain,source:weekly ? '周榜' : '七日净增',
-    description:description.slice(0,350),score};
+    description:description.slice(0,350),tags:item.topics || [],score};
 }
 
 function history() {
@@ -217,7 +239,8 @@ export async function draftProjects(choices, previous, model=ask) {
       {...data,summary,reason,selected:projects.map(q=>q.repo+' '+q.summary.slice(0,36))},
       {verdict:{type:'string',enum:['ok','unrelated','unsupported','unsafe','duplicate']}});
     log(check.verdict || 'review format');
-    if (check.verdict==='ok') projects.push({id,repo,area,language,stars,gain,source,summary,reason});
+    if (check.verdict==='ok') projects.push({id,repo,area,language,stars,gain,source,summary,reason,
+      categories:classify({...p,summary})});
     if (projects.length===6) break;
   }
   if (projects.length<5) throw Error('Only '+projects.length+' distinct verified projects. Hold this issue.');
