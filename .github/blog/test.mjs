@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { articles, context, deliveryAnswer, grounded, pending, publish, revision, valid } from './reply.mjs';
+import { articles, ask, context, conversation, deliveryAnswer, grounded, pending, publish, retrieve, revision, valid, withinBudget } from './reply.mjs';
 
 const posts = articles();
 const reader = { id: 8000000001, user: { login: 'reader', type: 'User' },
@@ -57,4 +57,55 @@ test('unconfirmed writes fail without a second POST', async () => {
   let count = 0;
   await assert.rejects(publish([draft], posts, async () => [reader], async () => { count++; }));
   assert.equal(count, 1);
+});
+
+test('follow-up uses relevant reader history without links, handles or unrelated replies', () => {
+  const author = { login: 'xinfengwang' };
+  const rows = [reader, { user: author, body: '@else 运维问题' },
+    { user: author, body: '@reader 回执丢失时按投递编号查询 https://example.org' },
+    { ...reader, body: '那查不到呢？' }];
+  const history = conversation(rows, 3);
+  assert.equal(history.length, 2);
+  assert.doesNotMatch(JSON.stringify(history), /@|运维问题|example/);
+  assert.match(retrieve(posts.get(6), rows[3].body, history), /投递编号/);
+});
+
+test('cap immediate paid processing by UTC date and only count mapped readers', () => {
+  const start = '2026-12-26T00:00:00Z';
+  const rows = Array.from({ length: 13 }, (_, id) => ({ ...reader, id, issue_url: '/issues/6', created_at: start }));
+  rows.unshift({ ...rows[0], issue_url: '/issues/2' }, { ...rows[0], created_at: '2026-12-25T18:00:00Z' });
+  assert.ok(withinBudget(rows, 11, start, posts));
+  assert.ok(!withinBudget(rows, 12, start, posts));
+});
+
+test('official DeepSeek endpoint only, token never included in prompt or local inference', async () => {
+  for (const key of ['fake-test-token', undefined]) {
+    const result = await ask('review', { comment: 'test' }, { allow: { type: 'boolean' } }, key, async (url, req) => {
+      assert.equal(req.redirect, 'error');
+      assert.ok(!req.body.includes('fake-test-token'));
+      const payload = JSON.parse(req.body);
+      if (key) {
+        assert.equal(url, 'https://api.deepseek.com/chat/completions');
+        assert.equal(req.headers.Authorization, 'Bearer ' + key);
+        assert.equal(payload.model, 'deepseek-flash');
+        assert.equal(payload.response_format.type, 'json_object');
+        assert.match(payload.messages[0].content, /json/);
+      } else {
+        assert.ok(url.startsWith('http://127.0.0.1:'));
+        assert.equal(req.headers.Authorization, undefined);
+      }
+      return Response.json({ choices: [{ finish_reason: 'stop', message: { content: '{"allow":true}' } }] });
+    });
+    assert.equal(result.allow, true);
+  }
+});
+
+test('reject empty, truncated and malformed output or API failures', async () => {
+  const schema = { allow: { type: 'boolean' } };
+  for (const [finish_reason, content] of [['stop', ''], ['length', '{"allow":true}'], ['stop', '{"allow":"yes"}']]) {
+    const res = await ask('', {}, schema, 'test', async () =>
+      Response.json({ choices: [{ finish_reason, message: { content } }] }));
+    assert.deepEqual(res, {});
+  }
+  await assert.rejects(ask('', {}, schema, 'test', async () => new Response(null, { status: 429 })), /HTTP 429/);
 });

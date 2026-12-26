@@ -32,7 +32,7 @@ jobs:
       contents: read
       issues: read
     outputs:
-      replies: ${{ steps.generate.outputs.replies }}
+      replies: ${{ steps.deepseek.outputs.replies || steps.generate.outputs.replies }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -42,8 +42,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node .github/blog/reply.mjs scan
-      - id: generate
+      - id: deepseek
         if: steps.scan.outputs.pending == 'yes'
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          PAID_ELIGIBLE: ${{ steps.scan.outputs.eligible }}
+        run: node .github/blog/reply.mjs deepseek
+      - id: generate
+        if: steps.deepseek.outputs.local == 'yes'
         run: bash .github/blog/infer.sh
 
   publish:
