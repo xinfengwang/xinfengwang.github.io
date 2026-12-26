@@ -1,0 +1,67 @@
+name: Blog comment replies
+
+on:
+  issue_comment:
+    types: [created]
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: '测试仅生成示例，不公开发帖。补查会回复遗漏的新留言。'
+        type: choice
+        options: [test, sweep]
+        default: test
+
+permissions: {}
+concurrency:
+  group: blog-comments-${{ github.event_name == 'issue_comment' && github.event.comment.id || github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    if: >-
+      github.repository == 'xinfengwang/xinfengwang.github.io' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'issue_comment' ||
+       (!github.event.issue.pull_request && github.event.issue.user.login == github.repository_owner &&
+        github.event.comment.user.type == 'User' && github.event.comment.user.login != github.repository_owner))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      replies: ${{ steps.generate.outputs.replies }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - run: node --test .github/blog/test.mjs
+      - id: scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/blog/reply.mjs scan
+      - id: generate
+        if: steps.scan.outputs.pending == 'yes'
+        run: bash .github/blog/infer.sh
+
+  publish:
+    needs: draft
+    if: needs.draft.outputs.replies != '' && inputs.mode != 'test'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency:
+      group: blog-comments-publish
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPLIES: ${{ needs.draft.outputs.replies }}
+        run: node .github/blog/reply.mjs publish
