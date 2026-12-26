@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { articles, context, grounded, pending, publish, revision, valid } from './reply.mjs';
+import { articles, context, deliveryAnswer, grounded, pending, publish, revision, valid } from './reply.mjs';
 
 const posts = articles();
 const reader = { id: 8000000001, user: { login: 'reader', type: 'User' },
@@ -12,6 +12,8 @@ const draft = { n: 6, id: reader.id, hash: revision(reader),
 test('require a real passage and distinguish lost receipts from failed delivery', () => {
   const data = { article: context(posts.get(6), reader.body), comment: reader.body };
   assert.ok(grounded(data, draft));
+  assert.ok(grounded(data, deliveryAnswer(data)));
+  assert.equal(deliveryAnswer({ ...data, comment: '怎么配置超时？' }), undefined);
   assert.ok(!grounded(data, { ...draft, evidence: '虚构的引文不能作为原文依据' }));
   assert.ok(!grounded(data, { ...draft, text: '先检查服务可用性，之后再重试。' }));
 });
