@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { candidate,classify,compatible,distinct,draftProjects,extract,monday,rank,render,safe,trending } from './ai-weekly.mjs';
+import { candidate,classify,compatible,distinct,draftProjects,extract,monday,nextNumber,rank,render,safe,trending } from './ai-weekly.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { today } from './ops.mjs';
 
@@ -23,6 +23,8 @@ test('every published project uses known, non-duplicate categories',()=>{
   const known = JSON.parse(readFileSync('_data/weekly_categories.json','utf8')).map(c=>c.id);
   const projects = readdirSync('weekly').filter(f=>f.endsWith('.md')).flatMap(f=>
     JSON.parse(readFileSync('weekly/'+f,'utf8').match(/^projects: (.+)$/m)[1]));
+  assert.equal(new Set(projects.map(p=>p.id)).size,projects.length);
+  assert.equal(new Set(projects.map(p=>p.repo.toLowerCase())).size,projects.length);
   for (const p of projects) {
     assert.ok(p.categories.length>0 && p.categories.every(id=>known.includes(id)));
     assert.equal(new Set(p.categories).size,p.categories.length);
@@ -49,12 +51,17 @@ test('eight weeks of selections avoid repeats and rotate directions',()=>{
       if (selected.length===6) break;
     }
     assert.equal(new Set(selected.map(p=>p.area)).size,6);
-    assert.ok(!selected.some(p=>history.slice(0,4).some(h=>h.projects.some(r=>r.id===p.id))));
+    assert.ok(!selected.some(p=>history.some(h=>h.projects.some(r=>r.id===p.id))));
     assert.ok(selected.filter(p=>!history[0]?.projects.some(q=>q.area===p.area)).length>=3);
     history.unshift({projects:selected});
   }
   assert.ok(!compatible({...pool[1],repo:'org0/different'},[pool[0]]));
   assert.deepEqual(rank([{...pool[0],repo:'org/renamed'}],[{projects:[pool[0]]}]),[]);
+});
+test('retrospectives count for all-time deduplication but keep the next issue number',()=>{
+  const history = [0,1,2,3,4].map(n=>({recap:n>0,projects:[pool[n]]}));
+  assert.equal(nextNumber(history),2);
+  assert.deepEqual(rank([{...pool[4],repo:'different/renamed'},{...pool[5],repo:'ORG4/LIB4'}],history),[]);
 });
 
 test('retain README prose ahead of badges, comments and code',()=>{

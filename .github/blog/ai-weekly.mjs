@@ -81,19 +81,24 @@ export function candidate(item, area, old, chart) {
 function history() {
   return readdirSync('weekly').filter(f => /^\d{4}-\d\d-\d\d\.md$/.test(f)).sort().reverse().map(f => {
     const raw = readFileSync('weekly/'+f,'utf8');
-    return {date:f.slice(0,10), projects:JSON.parse(raw.match(/^projects: (.+)$/m)[1])};
+    return {date:f.slice(0,10), recap:/^recap: true$/m.test(raw), projects:JSON.parse(raw.match(/^projects: (.+)$/m)[1])};
   });
 }
 
+export const nextNumber = previous => previous.filter(i=>!i.recap).length+1;
 const key = s => s.toLowerCase().replace(/[^a-z0-9]/g,'');
 export function rank(pool, previous) {
   const recent = previous.slice(0,4).flatMap(i=>i.projects);
   const last = new Set(previous[0]?.projects.map(p=>p.area));
-  const ranked = pool.filter(p=>!recent.some(r=>r.id===p.id || r.repo.toLowerCase()===p.repo.toLowerCase()))
+  const seenIds = new Set(), seenNames = new Set();
+  for (const issue of previous) for (const p of issue.projects) {
+    seenIds.add(p.id);
+    seenNames.add(p.repo.toLowerCase());
+  }
+  const ranked = pool.filter(p=>!seenIds.has(p.id) && !seenNames.has(p.repo.toLowerCase()))
     .map(p=>{
       const frequency = recent.filter(r=>r.area===p.area).length;
-      const seen = previous.some(i=>i.projects.some(r=>r.id===p.id));
-      return {...p, priority:p.score - frequency*2 - (last.has(p.area)?5:0) - (seen?6:0)};
+      return {...p, priority:p.score - frequency*2 - (last.has(p.area)?5:0)};
     }).sort((a,b)=>b.priority-a.priority || a.id-b.id);
   // Give three directions absent from the previous issue first pick.
   const fresh = new Map();
@@ -262,7 +267,7 @@ async function writeIssue() {
   const projects = await draftProjects(choices,previous);
   const heading = await ask(rules+' 为本期写一个有具体技术细节的中文短标题 title 和一句导读 lead，用一个实际问题串起其中两项，不要暗示项目之间存在集成，不写期号或日期。',
     projects.map(({repo,summary})=>({repo,summary})),{title:str,lead:str});
-  const content = render(issue,date,previous.length+1,projects,heading);
+  const content = render(issue,date,nextNumber(previous),projects,heading);
   writeFileSync(temp+'.md',content);
   appendFileSync(env.GITHUB_STEP_SUMMARY,projects.map(p=>'### '+p.repo+'\n\n'+p.summary+'\n\n'+p.reason+'\n').join('\n'));
 }

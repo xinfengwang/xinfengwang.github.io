@@ -1,0 +1,5 @@
+{%- if include.edition.recap -%}
+回顾 · {{ include.edition.issue | date: "%Y.%m.%d" }}–{{ include.edition.week_end | date: "%m.%d" }}
+{%- else -%}
+第 {{ include.edition.number }} 期
+{%- endif -%}

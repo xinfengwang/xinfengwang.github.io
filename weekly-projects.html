@@ -50,7 +50,7 @@ permalink: /weekly/projects/
             {% include weekly-labels.html project=project %}
             <p>{{ project.summary | escape }}</p>
             <div class="weekly-links">
-              <a href="{{ edition.url | relative_url }}#p{{ forloop.index }}">第 {{ edition.number }} 期 · 推荐理由 →</a>
+              <a href="{{ edition.url | relative_url }}#p{{ forloop.index }}">{% include weekly-number.html edition=edition %} · 推荐理由 →</a>
               <a href="https://github.com/{{ project.repo | escape }}" rel="noreferrer" target="_blank">GitHub ↗</a>
             </div>
           </article>

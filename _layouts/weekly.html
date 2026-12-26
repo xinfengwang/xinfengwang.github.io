@@ -3,7 +3,7 @@ layout: default
 ---
 <article class="weekly weekly-issue">
   <header class="weekly-heading">
-    <p class="weekly-label"><a href="{{ '/weekly/' | relative_url }}">← AI 开源周刊</a>　/　#{{ page.number }}　·　{{ page.published_on | date: "%Y.%m.%d" }}</p>
+    <p class="weekly-label"><a href="{{ '/weekly/' | relative_url }}">← AI 开源周刊</a>　/　{% include weekly-number.html edition=page %}{% unless page.recap %}　·　{{ page.published_on | date: "%Y.%m.%d" }}{% endunless %}</p>
     <h1>{{ page.title | escape }}</h1>
   </header>
   {% include weekly-projects.html edition=page %}

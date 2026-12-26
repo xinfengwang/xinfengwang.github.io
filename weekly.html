@@ -29,7 +29,7 @@ permalink: /weekly/
       <p hidden role="status">没有匹配的项目</p>
       {% for edition in issues %}
         <section>
-          <a href="{{ edition.url | relative_url }}">第 {{ edition.number }} 期 · {{ edition.published_on | date: "%Y.%m.%d" }}</a>
+          <a href="{{ edition.url | relative_url }}">{% include weekly-number.html edition=edition %}{% unless edition.recap %} · {{ edition.published_on | date: "%Y.%m.%d" }}{% endunless %}</a>
           {% for project in edition.projects %}
           <a href="{{ edition.url | relative_url }}#p{{ forloop.index }}" data-keys="{{ project.repo | escape }} {{ project.language | escape }} {{ project.area | escape }}">{{ project.repo | split: '/' | last | escape }}<small>{{ project.area | escape }}</small></a>
           {% endfor %}
