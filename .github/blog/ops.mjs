@@ -21,8 +21,8 @@ export function measure(u, usage) {
   u.out += usage.completion_tokens;
 }
 export function allowance(u, limit = 2) {
-  // Reserve 15 fen for one draft + audit before starting a candidate.
-  return Math.max(0, Math.floor((limit - price(u) - u.unknown * 0.075) / 0.15));
+  // Reserve 30 fen for up to two drafts and two independent checks.
+  return Math.max(0, Math.floor((limit - price(u) - u.unknown * 0.075) / 0.30));
 }
 export function addUsage(total, u) {
   for (const k of Object.keys(units())) {
