@@ -5,6 +5,7 @@ stage: "Agent 核心能力开发"
 subtitle: "Building the Agent Core"
 description: "一次大模型请求怎样变成可控的任务执行？从统一模型接口、流式响应和结构化输出开始，依次实现提示词版本管理、任务规划、工具调用与记忆管理，最后用一个可运行的执行循环检验停止条件。"
 permalink: /agent-engineering/agent-loop/
+updated: "2026-12-28"
 date: 2026-12-13 09:05:00 +0800
 legacy_sections: [execution, tools]
 category: Tech
@@ -43,7 +44,7 @@ Temperature 和 Top-P 都会影响采样。比较参数时固定模型版本与�
 
 把限流、超时、上下文超长、格式不合约和服务不可用拆成不同错误。限流可以在总截止时间内退避，输入过长要重新组装上下文，错误格式可以带上校验结果再请求一次。把所有错误都交给同一个重试循环，会让确定性错误消耗完整预算。
 
-<h4 class="practice-heading">模型适配器的实现细节</h4>
+<h3 id="llm-practice" class="practice-heading">模型适配器的实现细节</h3>
 <div class="point-list">
 <p id="llm-1"><a class="point-title" href="#llm-1">大模型 API 接入与调用</a> <span>从最小请求开始，明确服务地址、模型版本和鉴权来源。先验证一次普通回复、一次工具请求和一次异常响应能否被正确区分。</span></p>
 <p id="llm-2"><a class="point-title" href="#llm-2">模型参数配置</a> <span>Temperature 影响采样分布，Top-P 限定候选的累计概率范围，Max Tokens 约束生成长度。固定两个参数，只改变一个，观察输出差异。</span></p>
@@ -81,7 +82,7 @@ Temperature 和 Top-P 都会影响采样。比较参数时固定模型版本与�
 
 复杂任务可以要求模型给出可检查的子目标、证据编号和最终判断。测试关注这些对外可验证的输出。把同一批输入在两个提示词版本上重放，逐条看哪些原本正确的任务发生了退化。
 
-<h4 class="practice-heading">提示策略如何落到模板和测试上</h4>
+<h3 id="prompt-practice" class="practice-heading">提示策略如何落到模板和测试上</h3>
 <div class="point-list">
 <p id="prompt-1"><a class="point-title" href="#prompt-1">System Prompt 系统提示词设计</a> <span>写清角色职责、可引用的材料、需要补问的条件和不得擅自执行的动作。把容易变化的配置从长期规则中分离。</span></p>
 <p id="prompt-2"><a class="point-title" href="#prompt-2">User Prompt 用户指令设计</a> <span>保留用户原话，同时提取目标、对象、范围和期望格式。缺少关键对象时先补问，避免默认值改变原意。</span></p>
@@ -141,7 +142,7 @@ assert run(decide, {"lookup": {}.get})[0] == "waiting"
 
 生产运行时还要限制总时长、累计 Token 和费用。每一步持久化任务版本、动作、观察摘要与剩余预算。恢复时先核对上次未完成的外部调用，再选择下一步。重复动作没有带来新观察时，提前退出或向用户补问。
 
-<h4 class="practice-heading">逐步检查执行器</h4>
+<h3 id="planning-practice" class="practice-heading">逐步检查执行器</h3>
 <div class="point-list">
 <p id="planning-1"><a class="point-title" href="#planning-1">Agent 执行循环（Agent Loop）</a> <span>每轮读取状态、请求动作、校验、执行并追加观察。只有持久化成功，下一轮才能把动作当作已经发生。</span></p>
 <p id="planning-2"><a class="point-title" href="#planning-2">意图识别与任务理解</a> <span>区分“解释怎么做”“替我准备”和“现在执行”。三句可能提到同一工具，但只有最后一句涉及改变外部状态。</span></p>
@@ -186,7 +187,21 @@ Function Calling 把工具名称、说明和参数约束提供给模型。运行
 
 同一组工具要服务多个应用时，可以通过 MCP Client 连接 MCP Server。发现远端工具后，仍需经过本地白名单、调用时限和审计策略。[第四篇](/agent-engineering/orchestration/#mcp)会讨论怎样把这些能力接到工作流中。
 
-<h4 class="practice-heading">从函数声明到受控执行</h4>
+<h3 id="report-case">模型填对了参数，还能发错报告吗？</h3>
+
+用户确认发送 R17 的第 3 版，确认页面还没关，编辑器就保存了第 4 版。如果工具只接收文件名 `report.pdf`，即使模型一字不差地填好参数，执行器也可能读到第 4 版。
+
+让模型提出“发送 R17”的意图。服务端读取当前登录用户的确认记录 C8，取出批准的版本、收件组和有效期。对照这份记录，下面三次调用会走向不同结果。
+
+| 执行时观察到的情况 | 处理方式 |
+| --- | --- |
+| R17 第 3 版仍可读，收件组成员未变，确认有效 | 锁定这份不可变附件，按批准的收件范围入队 |
+| 第 3 版已撤回，只能读到第 4 版 | 停止，展示版本变化，请用户重新确认 |
+| 版本相同，但收件组新增了外部成员 | 暂停，重新核对访问权限和收件范围 |
+
+这里还有一个容易漏测的时刻。入队和真正发送可能相隔几分钟。让测试在两者之间撤销权限，验证后台任务会在发送前重新检查，并留下停止原因。再看[如何只给模型提供它有权读取的材料](/agent-engineering/agent-context/#report-case)。
+
+<h3 id="tools-practice" class="practice-heading">从函数声明到受控执行</h3>
 <div class="point-list">
 <p id="tools-1"><a class="point-title" href="#tools-1">Function Calling 函数调用</a> <span>函数描述说明什么时候调用、什么时候不调用，配一组有效参数。模型只生成调用建议，宿主程序解析后执行。</span></p>
 <p id="tools-2"><a class="point-title" href="#tools-2">Tool Calling 工具调用机制</a> <span>使用 call_id 把工具结果绑定到原请求。同轮有多个请求时，按 ID 配对能避免并发返回顺序改变含义。</span></p>
@@ -220,7 +235,7 @@ Function Calling 把工具名称、说明和参数约束提供给模型。运行
 
 当当前指令和历史偏好冲突时，优先处理当前明确请求，是否更新长期偏好单独判断。用两个账号轮流访问、用户纠正一项偏好、过期记录重新检索这三组测试，检查隔离、纠错和遗忘是否真的生效。
 
-<h4 class="practice-heading">记忆的读写与清理</h4>
+<h3 id="memory-practice" class="practice-heading">记忆的读写与清理</h3>
 <div class="point-list">
 <p id="memory-1"><a class="point-title" href="#memory-1">对话历史管理</a> <span>消息保留角色、时间、顺序和对应工具调用。裁剪历史时成对保留工具请求和结果，避免上下文里只剩半段对话。</span></p>
 <p id="memory-2"><a class="point-title" href="#memory-2">短期记忆（Short-term Memory）</a> <span>保存当前目标、未答问题和近期观察。用户切换任务时隔离这部分状态，结束后按会话策略清理。</span></p>
@@ -257,7 +272,7 @@ Function Calling 把工具名称、说明和参数约束提供给模型。运行
 
 调试时保留一份执行记录。每轮列出任务编号、模型与模板版本、工具名、校验结果、耗时、用量和停止原因。敏感参数做脱敏或摘要处理，避免直接记录完整会话。
 
-<h4 class="practice-heading">交付时要附上什么</h4>
+<h3 id="deliverables-practice" class="practice-heading">交付时要附上什么</h3>
 <div class="point-list">
 <p id="deliverables-1"><a class="point-title" href="#deliverables-1">可运行的基础 Agent</a> <span>提供一条离线可运行的任务，演示正常完成、补问和主动退出。附上运行命令、输入和预期输出。</span></p>
 <p id="deliverables-2"><a class="point-title" href="#deliverables-2">统一模型接入层</a> <span>交付接口、能力矩阵及错误映射。更换适配器后，上层流程应无需修改供应商字段。</span></p>
@@ -272,7 +287,7 @@ Function Calling 把工具名称、说明和参数约束提供给模型。运行
 
 让同一份测试集覆盖不同的停止路径。正常样本检查最终答案与证据，缺参样本检查补问，越权样本要求外部调用次数为零。再注入无效 JSON、工具超时和重复动作，观察是否出现有上限的纠错与降级。
 
-<h4 class="practice-heading">如何逐项验证</h4>
+<h3 id="acceptance-practice" class="practice-heading">如何逐项验证</h3>
 <div class="point-list">
 <p id="acceptance-1"><a class="point-title" href="#acceptance-1">Agent 能正确理解约定范围内的用户任务</a> <span>把同一目标换三种表达，再换成一句相近但范围外的请求，核对意图、提取字段和拒绝路径。</span></p>
 <p id="acceptance-2"><a class="point-title" href="#acceptance-2">能根据任务选择合适的工具</a> <span>同时注册两个名称相近的工具，验证只读任务没有触发写入；无需工具时调用次数应为零。</span></p>

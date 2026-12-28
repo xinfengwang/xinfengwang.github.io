@@ -18,7 +18,19 @@ def label(text):
 
 def verify(source):
     stages = re.split(r"^## \d+\. 第.阶段：", source, flags=re.M)[1:]
-    posts = sorted(p.read_text(encoding="utf8") for p in (ROOT / "_posts").glob("*.md"))
+    # Use the same navigation order as the site. Front matter keys can be reordered.
+    guide = (ROOT / "_data" / "collections_guide.yml").read_text(encoding="utf8")
+    urls = re.findall(r"^\s+- (/agent-engineering/[^/]+/)[ \t]*$", guide, re.M)
+    by_url = {}
+    for path in (ROOT / "_posts").glob("*.md"):
+        post = path.read_text(encoding="utf8")
+        match = re.search(r"^permalink: (\S+)", post, re.M)
+        if match and match[1] in urls:
+            if match[1] in by_url:
+                raise ValueError(f"Duplicate chapter URL: {match[1]}")
+            by_url[match[1]] = post
+    compare("chapter URLs", sorted(by_url), sorted(urls))
+    posts = [by_url[url] for url in urls]
     compare("number of stages and posts", (len(stages), len(posts)), (6, 6))
     for chapter, post in zip(stages, posts):
         chapter = chapter.split("\n## ")[0]

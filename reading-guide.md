@@ -1,67 +1,92 @@
 ---
 layout: default
-title: 从这里开始阅读
-description: 了解博客的内容范围、阅读顺序、书架功能，以及怎样反馈文章问题。
+title: 阅读指南与动手实验
+description: 按学习目标选择 Agent 教程，跟着周报案例自测，用本地 Python 实验核对检索、执行与失败恢复。
 permalink: /reading-guide/
 ---
-<div class="narrow-page knowledge-page" markdown="1">
+<article class="narrow-page knowledge-page" markdown="1">
 
-<p class="eyebrow">A NOTE TO READERS</p>
+# 阅读指南与动手实验
 
-# 从这里开始阅读
+<p class="guide-intro">如果你第一次搭 Agent，可以按顺序读六讲。手里已经有一个跑不稳的系统，就从它最先出错的那一步读起。</p>
 
-你好，我是王新峰。这组 [AI Agent 全栈开发](/agent-engineering/) 系列沿着技术实施路线分为六篇。每篇聚焦一个阶段，依次讲解技术原理、设计取舍、工程实现和验收方法。
+## 带着问题读
 
-## 从哪里读起
+- **想从零做一个能调用工具的助手。** 先[写清任务的验收条件](/agent-engineering/system-design/#needs)，再[跑通最小执行循环](/agent-engineering/agent-loop/#planning)。让工具返回空结果，观察它会补问、停止，还是继续重复调用。
+- **知识库明明有资料，答案却漏了一半。** 从[切片对照实验](/agent-engineering/agent-context/#retrieval-lab)开始，再看[引用核对](/agent-engineering/agent-context/#rag)。用同一问题对照原文、候选片段和模型最后看到的材料。
+- **操作超时，拿不准能不能重试。** 从[补发与回执](/agent-engineering/orchestration/#automation)读到[页面重连](/agent-engineering/evaluation-deployment/#report-case)，再检查[重复投递怎样影响成功率](/agent-engineering/operations/#report-case)。
+- **准备技术面试。** 先试[可靠性与指标计算](/interviews/#agent-reliability)，再去[面试笔记](/interviews/)按题目、答案或题号搜索。可以在筛选结果里随机抽题，没把握的题点“加入复习”。
+- **想看项目。** [手机操作知识库](/projects/#gui-knowledge)展示路径检索，[智能家居](/projects/#smart-home)展示多角色协作，[ReproLab](/projects/#reprolab)关注图表溯源。找外部项目可以用[周刊项目库](/weekly/projects/)。
 
-{% for group in site.data.collections_guide %}
-{% for address in group.articles %}
-{% assign story = site.posts | where: 'url', address | first %}
-**[{{ forloop.index }}. {{ story.stage }}]({{ address }})**　{{ story.description }}
+## 跟一份周报走完六讲
+
+每讲都有一个独立案例。下面的数字按开发顺序排列。也可以先[做六道情境题](/practice/)，遇到拿不准的选择再回正文看依据。
+
+{% for step in site.data.report_case %}
+**0{{ forloop.index }}　[{{ step.label }}]({{ step.article }})**　{{ step.title }}
 
 {% endfor %}
-{% endfor %}
 
-## 怎样使用示例和阅读工具
+<h2 id="labs">三个可以复跑的实验</h2>
 
-第二至第六篇的 Python 示例只用标准库，可以在 Python 3.10 及以上环境独立运行。正文中的统计数字用于说明计算方法。每篇最后三个小节分别整理可选技术、交付成果和验收要点。
+下面的脚本使用 Python 3.11 或更高版本和标准库，不需要模型密钥。把同一实验的文件下载到同一个目录，在该目录里运行命令。六讲正文里的短代码可以单独复制执行，断言通过时通常没有输出。
 
-每篇右侧的 Outline 可以筛选、跳转或收起。手机上点开“本文目录”。点击标题下的“评论”可以阅读公开留言，通过 GitHub 登录后在对应的讨论帖中回复。请勿发布个人信息和内部资料。
+### 工具什么时候应该停止？
 
-想查具体名词，可以用[全文搜索](/search/)。这六篇也收录在[全部文章](/archive/)里。
+下载 <a href="/assets/examples/agent-engineering/agent_loop.py" download>agent_loop.py</a> 和 <a href="/assets/examples/agent-engineering/support_acceptance.py" download>support_acceptance.py</a>。
 
-文章会记住阅读位置，下次打开时可以点“继续上次阅读”。首页和系列文章页也会提供继续阅读入口。读完后可以展开文末的“收藏、分享与勘误”，点“标记已读”。
+```bash
+python agent_loop.py
+python support_acceptance.py
+```
 
-文章顶部可以调整字号、字体和宽度，或开启专注阅读。专注模式保留退出按钮，按 Esc 也可以退出。暗色主题跟随系统，也能用导航栏按钮切换。
+第一个脚本用固定输入检查权限、证据、重试和终止条件。第二个脚本刻意让候选版本少走一步。看到 `release gate: blocked` 表示回归测试拦住了缺少证据的改动。回到[第六讲的版本比较](/agent-engineering/operations/#evaluation)，想想仅比较两版总分会漏掉什么。
 
-点“收藏文章”后，到[我的书架](/library/)集中查看。阅读记录仅保存在当前浏览器，不会同步或上传；清除浏览器数据前，可导出 Markdown 清单留存。浏览器禁止本地存储时，正文仍可正常阅读，但这些记录无法保存。
+### 多取两条候选，答案就会更完整吗？
 
-选中文字后点“收藏摘录”，到[我的书架](/library/)的“摘录与笔记”中写下理解、疑问或使用场景。摘录会保留原文定位链接；导出阅读清单时，也会包含摘录和笔记。它们仅存在当前浏览器，不会同步到其他设备。
+可以先在[第三讲的交互实验](/agent-engineering/agent-context/#retrieval-demo)里试一遍。选“按章节切片”，把候选数从 1 调到 3，看看退货问题的哪一半是在第三条里才找到的。再对照“扫描延迟”的公开和内部版本，看权限怎样影响检索结果。
 
-正文中带虚线的术语可以点击查看简短解释，电脑也可悬停查看；每个术语只在正文首次适合的位置标注，代码与原有链接保持可直接操作。解释卡可继续进入相关教程。
+下载 <a href="/assets/examples/rag/rag_lab.py" download>rag_lab.py</a>、<a href="/assets/examples/rag/corpus.json" download>corpus.json</a> 和 <a href="/assets/examples/rag/eval.json" download>eval.json</a>。
 
-图片和渲染后的流程图旁有“放大查看”，支持缩放和拖动。表格可复制为表格数据或 Markdown；浏览器不允许自动复制时，会显示可手动复制的文本。
+```bash
+python rag_lab.py verify
+python rag_lab.py chunk --top-k 1
+python rag_lab.py chunk --top-k 3
+```
 
-文章顶部的“离线保存”会保存正文、图片和必要的阅读素材，已渲染的流程图以 SVG 保存。联网时优先取最新页面，断网时使用保存的副本，顶部会标出保存时间；未渲染的流程图在离线版保留为源码。视频、GitHub 和未保存的外部链接仍需要联网。
+在两次输出里找到 `section/tfidf`，对比 `complete_queries` 和 `mrr`。一个看证据是否齐全，另一个看第一处相关证据出现得有多早。用[第三讲的结果表](/agent-engineering/agent-context/#retrieval-lab)核对数字。
 
-到[离线文章](/offline/)管理副本。浏览器清理站点数据或回收存储后，副本可能丢失；部分图片未能保存时，会在保存完成后说明。离线副本不等于永久备份。
+### 写入成功后进程退出，重启会写第二次吗？
 
-在非输入状态下，按 **Ctrl+K / ⌘K** 或 **/** 打开全文搜索。文章目录可以筛选小节和具体知识点；代码可以复制，宽表格与代码块可以横向滚动。文末“修改记录”链接可以查看原文变更。
+下载 <a href="/assets/examples/agent-engineering/durable_receipts.py" download>durable_receipts.py</a>。
 
-## 有疑问，欢迎带着上下文反馈
+```bash
+python durable_receipts.py
+```
 
-选中正文里的文字，会出现“反馈 / Issue”“分享这段”“复制原文”工具栏。每个小节末尾也有“反馈这一节”和“分享这一节”，手机上无需精确选中文字也能使用。文末的“勘误与讨论”用于反馈整篇文章。
+脚本使用临时目录中的两个 SQLite 数据库。它让子进程在目标库提交后退出，再恢复原任务。对照前两行的版本号和回执数，最后两行是预期的冲突检查。回到[第四讲的补发案例](/agent-engineering/orchestration/#report-case)，看看目标系统不能查单时还缺什么条件。
 
-反馈面板会带上文章标题、所在小节、引用原文和定位链接。你可以补充依据或复现步骤，再进入 GitHub 确认提交 Issue；代码问题最好附环境版本和报错。面板也能查看这篇文章已有的反馈。
+<h2 id="tools">阅读、保存与反馈</h2>
 
-想直接修正文中的内容，可以点“编辑原文 / 提 PR”，进入对应的 Markdown 文件，修改后选择新分支并提出 Pull Request。没有写入权限时，GitHub 会引导你 Fork 后提交。Issue 和 PR 均需要 GitHub 账号，由你在 GitHub 完成提交。
+<details>
+  <summary>怎样找小节、调整字号或继续上次阅读？</summary>
+  <p>按 Ctrl+K、⌘K 或 / 打开<a href="/search/">站内搜索</a>，用空格分隔多个关键词。在文章页，电脑右侧和手机正文上方的“本文目录”可以查找标题、具体知识点和技术选型。点击带虚线的术语可查看解释。</p>
+  <p>标题下方的“阅读设置”可以调整字体、字号与宽度。“专注阅读”可用 Esc 或退出按钮关闭。明暗主题默认跟随系统，手动选择后以你的设置为准。</p>
+  <p>首页和系列页会显示最近没读完的文章。在文章页点“继续上次阅读”回到上次的小节。读完后，可以展开文末的“收藏、分享与勘误”标记已读。</p>
+</details>
 
-“分享这段”可复制定位链接、调用系统分享，或生成带标题、摘录与原文二维码的 PNG 图片。打开链接会跳到对应段落；引用文字仍匹配时会高亮。文章大幅改写后，旧段落链接可能失效，分享链接仍保留摘录和文章地址。
+<details>
+  <summary>收藏、摘录和离线保存有什么区别？</summary>
+  <p>收藏会把链接放进<a href="/library/">我的书架</a>。选中文字并点“收藏摘录”，可以在书架补充笔记。导出的 Markdown 清单包含文章链接、进度和摘录，供自己留存。</p>
+  <p>文章顶部的“离线保存”会下载正文和阅读素材。联网时优先打开最新页面，断网时使用手动保存的版本。在<a href="/offline/">离线文章</a>里可以删除副本。视频、外部链接和 GitHub 评论需要联网。</p>
+  <p>这些记录和面试题的复习标记只保存在当前浏览器。清除站点数据或浏览器回收存储后可能丢失，禁止存储时也无法跨访问保留。重要笔记请另行备份。</p>
+</details>
 
-也可以通过[联系页面](/about/#contact)交流。
+<details>
+  <summary>怎样引用段落、报告问题或订阅更新？</summary>
+  <p>选中文字可以复制、生成分享链接或带二维码的图片。小节末尾也有分享和反馈入口。文章改写后，旧链接可能无法精确定位。表格支持复制为表格数据或 Markdown，过宽的内容可以横向滚动。</p>
+  <p>反馈面板会带上小节、引用和链接。请附上复现步骤和运行版本，核对后再到 GitHub 提交。文末可查看反馈记录、修改历史或通过“编辑原文 / 提 PR”修订文章。关闭的 Issue 只有带明确修复标签才会显示为已修订。</p>
+  <p>评论和 Issue 都是公开的，请勿提交密钥、个人资料或内部数据。也可以<a href="/about/#contact">联系作者</a>，或通过 <a href="/feed.xml">RSS 订阅文章和周刊</a>。</p>
+</details>
 
-文章文末可主动加载“反馈与修订记录”，查看关联的公开 Issue。“已关闭”不会自动等同于“已修订”；明确带有 fixed、已修复或已修订标签的已关闭 Issue 才显示为已修订。断网或 GitHub 暂时限流时，可以稍后重试。
-
-如果希望持续关注更新，可以订阅 [RSS](/feed.xml)。
-
-</div>
+</article>

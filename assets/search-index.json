@@ -1,0 +1,58 @@
+---
+layout: null
+permalink: /assets/search-index.json
+---
+[
+{% for post in site.posts %}
+  {% comment %}Use the IDs already published by Kramdown and the six articles, including individual explanations and stack rows.{% endcomment %}
+  {% assign sections = post.content | replace: '<h3 id="', '<h2 id="' | replace: '</h3>', '</h2>' | replace: '<p id="', '<h2 id="' | replace: '</a> <span>', '</a></h2> <span>' | replace: '<tr id="', '<h2 id="' | replace: '</th><td>', '</th></h2> <td>' | replace: '</td><td>', '</td> <td>' | split: '<h2 id="' %}
+  {% for section in sections %}
+    {% if forloop.first %}
+      {% assign title = post.title %}
+      {% assign address = post.url %}
+      {% assign body = post.description | append: ' ' | append: section %}
+    {% else %}
+      {% assign anchor = section | split: '"' | first %}
+      {% assign address = post.url | append: '#' | append: anchor %}
+      {% assign heading = section | split: '</h2>' | first %}
+      {% assign title = heading | split: '">' | last | strip_html | strip %}
+      {% assign body = section | remove_first: heading %}
+    {% endif %}
+    ["article",{{ title | jsonify }},{{ address | relative_url | jsonify }},{{ post.stage | jsonify }},{{ body | strip_html | normalize_whitespace | replace: '&gt;', '>' | replace: '&lt;', '<' | replace: '&amp;', '&' | replace: '&quot;', '"' | jsonify }},{% if forloop.first %}{{ post.tags | join: ' ' | jsonify }}{% else %}""{% endif %}],
+  {% endfor %}
+{% endfor %}
+["article","交互实验 · 哪条证据漏掉了？",{{ '/agent-engineering/agent-context/#retrieval-demo' | relative_url | jsonify }},"知识库与数据系统建设","在 RAG 召回实验里切换固定长度、重叠窗口和按章节切片，调整候选数，逐题查看原文和命中排名。","RAG MRR 检索 实验 召回 切片 TF-IDF 退货"],
+{% for step in site.data.report_case %}
+  ["article",{{ step.title | jsonify }},{{ '/practice/#step-' | append: forloop.index | relative_url | jsonify }},"案例练习 · {{ step.label }}",{{ step.prompt | jsonify }},"周报助手"],
+{% endfor %}
+{% assign groups = site.data.interviews.coding | concat: site.data.interviews.agent | concat: site.data.interviews.ai %}
+{% for group in groups %}
+  {% for question in group.questions %}
+    {% capture answer %}{{ question.prompt }} {% for part in question.answer %}{{ part.text }} {% endfor %}{{ question.complexity }}{% endcapture %}
+    ["question",{{ question.title | jsonify }},{{ '/interviews/#' | append: question.id | relative_url | jsonify }},{{ group.title | jsonify }},{{ answer | normalize_whitespace | jsonify }},{{ question.keywords | default: '' | jsonify }}],
+  {% endfor %}
+{% endfor %}
+{% for project in site.data.projects %}
+  ["project",{{ project.name | jsonify }},{{ '/projects/#' | append: project.id | relative_url | jsonify }},{{ project.group | jsonify }},{{ project.summary | append: ' ' | append: project.story | append: ' ' | append: project.note | jsonify }},{{ project.repo | jsonify }}],
+{% endfor %}
+{% assign editions = site.pages | where: 'layout', 'weekly' | sort: 'issue' | reverse %}
+{% for edition in editions %}
+  {% assign exercise = site.data.weekly_exercises | where: 'issue', edition.issue | first %}
+  {% if exercise %}
+    ["weekly",{{ exercise.title | jsonify }},{{ edition.url | append: '#exercise' | relative_url | jsonify }},{{ edition.issue | jsonify }},{{ exercise.task | append: ' ' | append: exercise.check | jsonify }},"周刊练习"],
+  {% endif %}
+  ["weekly",{{ edition.title | jsonify }},{{ edition.url | relative_url | jsonify }},{{ edition.issue | jsonify }},{{ edition.description | jsonify }},"AI 开源周刊"],
+  {% for project in edition.projects %}
+    {% capture aliases %}{% for category in site.data.weekly_categories %}{% if project.categories contains category.id %}{{ category.name }} {{ category.aliases }} {% endif %}{% endfor %}{% endcapture %}
+    ["weekly",{{ project.repo | jsonify }},{{ edition.url | append: '#p' | append: forloop.index | relative_url | jsonify }},{{ project.area | append: ' · ' | append: project.language | jsonify }},{{ project.summary | append: ' ' | append: project.reason | jsonify }},{{ aliases | jsonify }}],
+  {% endfor %}
+{% endfor %}
+{% for item in site.pages %}
+  {% if item.url == '/experience/' or item.url == '/about/' %}
+    ["page",{{ item.title | jsonify }},{{ item.url | relative_url | jsonify }},"王新峰",{{ item.content | strip_html | normalize_whitespace | jsonify }},""],
+  {% endif %}
+{% endfor %}
+["page","阅读指南",{{ '/reading-guide/' | relative_url | jsonify }},"阅读工具","运行 Python 实验、收藏摘录、离线保存、阅读进度、反馈勘误与分享。","书架 RSS"],
+["page","我的书架",{{ '/library/' | relative_url | jsonify }},"阅读工具","查看收藏的文章、摘录和阅读记录。","笔记"],
+["page","周刊项目库",{{ '/weekly/projects/' | relative_url | jsonify }},"开源周刊","按类别、用途和编程语言查找历期推荐的 GitHub 项目。",""]
+]

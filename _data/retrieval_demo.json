@@ -1,0 +1,1042 @@
+{
+  "questions": [
+    {
+      "id": "return_and_refund",
+      "label": "在哪里领退货标签？退款退到哪里？",
+      "query": "Where do I get a return label and where does the refund go?",
+      "gold": [
+        "Create a return label in the Orders page after your return request has been approved.",
+        "A refund is sent to the original payment method"
+      ]
+    },
+    {
+      "id": "return_exception",
+      "label": "退货期限是几天？定制品能退吗？",
+      "query": "What is the time limit for standard returns, and do personalized items qualify?",
+      "gold": [
+        "within 30 calendar days of confirmed delivery.",
+        "Personalized items are excluded from this window."
+      ]
+    },
+    {
+      "id": "damaged",
+      "label": "报损期限和照片要求是什么？",
+      "query": "What deadline and photos are required for a damaged item?",
+      "gold": [
+        "within 48 hours of confirmed delivery.",
+        "Attach photos of the outer packaging and item."
+      ]
+    },
+    {
+      "id": "intercept_limit",
+      "label": "申请拦截后能保证成功吗？",
+      "query": "For a shipment intercept after handoff, can support guarantee success?",
+      "gold": [
+        "Ask support to request a shipment intercept.",
+        "The carrier can decline it."
+      ]
+    },
+    {
+      "id": "intercept",
+      "label": "交给承运商后还能拦截吗？",
+      "query": "Can the carrier still stop the parcel after handoff?",
+      "gold": [
+        "After carrier handoff, an order cannot be canceled online. Ask support to request a shipment intercept."
+      ]
+    },
+    {
+      "id": "cancel_warehouse",
+      "label": "仓库尚未放行，能取消订单吗？",
+      "query": "Can I cancel an order queued in the warehouse before release?",
+      "gold": [
+        "cancellation is available before warehouse release."
+      ]
+    },
+    {
+      "id": "eu_return",
+      "label": "欧盟买家交运后如何退货？",
+      "query": "After carrier handoff, where should an EU buyer make a return?",
+      "gold": [
+        "use the EU return portal once tracking shows delivery."
+      ]
+    },
+    {
+      "id": "refund_201",
+      "label": "遇到 REF-201 怎么处理？",
+      "query": "What action should I take for refund code REF-201?",
+      "gold": [
+        "Code: REF-201 | Meaning: Pending payment | Action: Wait for payment settlement."
+      ]
+    },
+    {
+      "id": "refund_210",
+      "label": "遇到 REF-210 重复请求怎么办？",
+      "query": "How do I handle REF-210 duplicate request?",
+      "gold": [
+        "Code: REF-210 | Meaning: Duplicate request | Action: Look up the original refund receipt."
+      ]
+    },
+    {
+      "id": "refund_days",
+      "label": "银行卡退款多久可见？",
+      "query": "How soon is a card refund visible after the receipt is issued?",
+      "gold": [
+        "within 5 business days after the refund receipt is issued."
+      ]
+    },
+    {
+      "id": "ops_queue",
+      "label": "扫描延迟交给谁处理？（内部）",
+      "query": "What internal queue handles a delayed carrier scan?",
+      "gold": [
+        "warehouse operators should open the carrier reconciliation queue."
+      ]
+    },
+    {
+      "id": "no_access",
+      "label": "扫描延迟交给谁处理？（公开）",
+      "query": "What internal queue handles a delayed carrier scan?",
+      "gold": []
+    },
+    {
+      "id": "no_version",
+      "label": "交运后两小时内还能自动取消吗？",
+      "query": "Can I still cancel automatically for two hours after carrier handoff?",
+      "gold": [
+        "After carrier handoff, an order cannot be canceled online."
+      ]
+    },
+    {
+      "id": "no_evidence",
+      "label": "在国外丢了礼品卡，多久内能补办？",
+      "query": "What is the deadline for replacing a gift card lost abroad?",
+      "gold": []
+    }
+  ],
+  "methods": [
+    {
+      "id": "section",
+      "label": "按章节切片",
+      "summary": [
+        {
+          "k": 1,
+          "recall": "12/16",
+          "complete": "8/12",
+          "mrr": 1.0
+        },
+        {
+          "k": 2,
+          "recall": "14/16",
+          "complete": "10/12",
+          "mrr": 1.0
+        },
+        {
+          "k": 3,
+          "recall": "16/16",
+          "complete": "12/12",
+          "mrr": 1.0
+        }
+      ],
+      "rankings": {
+        "cancel_warehouse": [
+          {
+            "ref": "cancel-us[22:144]",
+            "score": 0.6372,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "cancel-us[100:203]",
+            "score": 0.4987,
+            "hits": []
+          },
+          {
+            "ref": "returns-guide[136:207]",
+            "score": 0.1883,
+            "hits": []
+          }
+        ],
+        "intercept": [
+          {
+            "ref": "cancel-us[204:324]",
+            "score": 0.4498,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "shipping[87:132]",
+            "score": 0.3555,
+            "hits": []
+          },
+          {
+            "ref": "returns-guide[136:207]",
+            "score": 0.3501,
+            "hits": []
+          }
+        ],
+        "intercept_limit": [
+          {
+            "ref": "cancel-us[204:324]",
+            "score": 0.5251,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "cancel-us[283:383]",
+            "score": 0.5083,
+            "hits": [
+              1
+            ]
+          },
+          {
+            "ref": "shipping[87:132]",
+            "score": 0.2273,
+            "hits": []
+          }
+        ],
+        "eu_return": [
+          {
+            "ref": "cancel-eu[22:115]",
+            "score": 0.6718,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "cancel-eu[0:21]",
+            "score": 0.2166,
+            "hits": []
+          },
+          {
+            "ref": "cancel-eu[116:198]",
+            "score": 0.0997,
+            "hits": []
+          }
+        ],
+        "refund_201": [
+          {
+            "ref": "codes[160:239]",
+            "score": 0.5822,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "codes[240:329]",
+            "score": 0.3273,
+            "hits": []
+          },
+          {
+            "ref": "codes[19:128]",
+            "score": 0.3026,
+            "hits": []
+          }
+        ],
+        "refund_210": [
+          {
+            "ref": "codes[240:329]",
+            "score": 0.479,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "cancel-us[283:383]",
+            "score": 0.1621,
+            "hits": []
+          },
+          {
+            "ref": "billing[136:242]",
+            "score": 0.1416,
+            "hits": []
+          }
+        ],
+        "return_exception": [
+          {
+            "ref": "return-window[22:147]",
+            "score": 0.3454,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "billing[136:242]",
+            "score": 0.2626,
+            "hits": []
+          },
+          {
+            "ref": "return-window[95:164]",
+            "score": 0.2504,
+            "hits": [
+              1
+            ]
+          }
+        ],
+        "damaged": [
+          {
+            "ref": "return-window[165:272]",
+            "score": 0.452,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "return-window[231:297]",
+            "score": 0.3843,
+            "hits": [
+              1
+            ]
+          },
+          {
+            "ref": "codes[92:159]",
+            "score": 0.2117,
+            "hits": []
+          }
+        ],
+        "refund_days": [
+          {
+            "ref": "billing[31:135]",
+            "score": 0.5395,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "returns-guide[67:173]",
+            "score": 0.3152,
+            "hits": []
+          },
+          {
+            "ref": "shipping[13:124]",
+            "score": 0.2602,
+            "hits": []
+          }
+        ],
+        "return_and_refund": [
+          {
+            "ref": "returns-guide[0:102]",
+            "score": 0.4473,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "billing[136:242]",
+            "score": 0.2884,
+            "hits": []
+          },
+          {
+            "ref": "returns-guide[67:173]",
+            "score": 0.2771,
+            "hits": [
+              1
+            ]
+          }
+        ],
+        "ops_queue": [
+          {
+            "ref": "warehouse-ops[27:141]",
+            "score": 0.701,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "shipping[87:132]",
+            "score": 0.1714,
+            "hits": []
+          },
+          {
+            "ref": "cancel-us[204:324]",
+            "score": 0.1564,
+            "hits": []
+          }
+        ],
+        "no_access": [
+          {
+            "ref": "shipping[87:132]",
+            "score": 0.428,
+            "hits": []
+          },
+          {
+            "ref": "cancel-us[204:324]",
+            "score": 0.3942,
+            "hits": []
+          },
+          {
+            "ref": "shipping[13:124]",
+            "score": 0.3684,
+            "hits": []
+          }
+        ],
+        "no_version": [
+          {
+            "ref": "cancel-us[204:324]",
+            "score": 0.3692,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "shipping[87:132]",
+            "score": 0.2917,
+            "hits": []
+          },
+          {
+            "ref": "cancel-us[283:383]",
+            "score": 0.1499,
+            "hits": []
+          }
+        ],
+        "no_evidence": [
+          {
+            "ref": "cancel-eu[116:198]",
+            "score": 0.4135,
+            "hits": []
+          },
+          {
+            "ref": "workspace[94:215]",
+            "score": 0.1751,
+            "hits": []
+          },
+          {
+            "ref": "workspace[173:223]",
+            "score": 0.1237,
+            "hits": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "fixed",
+      "label": "固定长度",
+      "summary": [
+        {
+          "k": 1,
+          "recall": "5/16",
+          "complete": "2/12",
+          "mrr": 0.417
+        },
+        {
+          "k": 2,
+          "recall": "7/16",
+          "complete": "3/12",
+          "mrr": 0.458
+        },
+        {
+          "k": 3,
+          "recall": "7/16",
+          "complete": "3/12",
+          "mrr": 0.458
+        }
+      ],
+      "rankings": {
+        "cancel_warehouse": [
+          {
+            "ref": "cancel-us[0:120]",
+            "score": 0.5528,
+            "hits": []
+          },
+          {
+            "ref": "cancel-us[120:243]",
+            "score": 0.3728,
+            "hits": []
+          },
+          {
+            "ref": "cancel-us[243:350]",
+            "score": 0.227,
+            "hits": []
+          }
+        ],
+        "intercept": [
+          {
+            "ref": "cancel-us[120:243]",
+            "score": 0.5445,
+            "hits": []
+          },
+          {
+            "ref": "cancel-us[350:383]",
+            "score": 0.4324,
+            "hits": []
+          },
+          {
+            "ref": "shipping[114:218]",
+            "score": 0.3047,
+            "hits": []
+          }
+        ],
+        "intercept_limit": [
+          {
+            "ref": "cancel-us[243:350]",
+            "score": 0.4093,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "codes[370:422]",
+            "score": 0.2444,
+            "hits": []
+          },
+          {
+            "ref": "cancel-us[120:243]",
+            "score": 0.2145,
+            "hits": []
+          }
+        ],
+        "eu_return": [
+          {
+            "ref": "cancel-eu[0:123]",
+            "score": 0.687,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "cancel-eu[123:198]",
+            "score": 0.121,
+            "hits": []
+          },
+          {
+            "ref": "workspace[129:223]",
+            "score": 0.0678,
+            "hits": []
+          }
+        ],
+        "refund_201": [
+          {
+            "ref": "codes[103:228]",
+            "score": 0.411,
+            "hits": []
+          },
+          {
+            "ref": "codes[0:103]",
+            "score": 0.3636,
+            "hits": []
+          },
+          {
+            "ref": "codes[228:370]",
+            "score": 0.3295,
+            "hits": []
+          }
+        ],
+        "refund_210": [
+          {
+            "ref": "codes[228:370]",
+            "score": 0.3457,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "cancel-us[243:350]",
+            "score": 0.151,
+            "hits": []
+          },
+          {
+            "ref": "billing[125:232]",
+            "score": 0.1306,
+            "hits": []
+          }
+        ],
+        "return_exception": [
+          {
+            "ref": "return-window[0:128]",
+            "score": 0.2962,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "billing[125:232]",
+            "score": 0.2732,
+            "hits": []
+          },
+          {
+            "ref": "return-window[128:231]",
+            "score": 0.1567,
+            "hits": []
+          }
+        ],
+        "damaged": [
+          {
+            "ref": "return-window[128:231]",
+            "score": 0.4215,
+            "hits": []
+          },
+          {
+            "ref": "return-window[231:297]",
+            "score": 0.3751,
+            "hits": [
+              1
+            ]
+          },
+          {
+            "ref": "codes[370:422]",
+            "score": 0.1282,
+            "hits": []
+          }
+        ],
+        "refund_days": [
+          {
+            "ref": "billing[125:232]",
+            "score": 0.3973,
+            "hits": []
+          },
+          {
+            "ref": "returns-guide[102:207]",
+            "score": 0.3479,
+            "hits": []
+          },
+          {
+            "ref": "billing[0:125]",
+            "score": 0.2543,
+            "hits": []
+          }
+        ],
+        "return_and_refund": [
+          {
+            "ref": "returns-guide[0:102]",
+            "score": 0.4443,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "returns-guide[102:207]",
+            "score": 0.2963,
+            "hits": [
+              1
+            ]
+          },
+          {
+            "ref": "billing[125:232]",
+            "score": 0.2381,
+            "hits": []
+          }
+        ],
+        "ops_queue": [
+          {
+            "ref": "warehouse-ops[0:135]",
+            "score": 0.5365,
+            "hits": []
+          },
+          {
+            "ref": "warehouse-ops[135:220]",
+            "score": 0.28,
+            "hits": []
+          },
+          {
+            "ref": "cancel-us[120:243]",
+            "score": 0.1254,
+            "hits": []
+          }
+        ],
+        "no_access": [
+          {
+            "ref": "cancel-us[120:243]",
+            "score": 0.3335,
+            "hits": []
+          },
+          {
+            "ref": "cancel-us[350:383]",
+            "score": 0.3242,
+            "hits": []
+          },
+          {
+            "ref": "shipping[114:218]",
+            "score": 0.2492,
+            "hits": []
+          }
+        ],
+        "no_version": [
+          {
+            "ref": "cancel-us[120:243]",
+            "score": 0.467,
+            "hits": []
+          },
+          {
+            "ref": "cancel-us[350:383]",
+            "score": 0.2684,
+            "hits": []
+          },
+          {
+            "ref": "shipping[114:218]",
+            "score": 0.2477,
+            "hits": []
+          }
+        ],
+        "no_evidence": [
+          {
+            "ref": "cancel-eu[123:198]",
+            "score": 0.5206,
+            "hits": []
+          },
+          {
+            "ref": "workspace[129:223]",
+            "score": 0.2038,
+            "hits": []
+          },
+          {
+            "ref": "cancel-eu[0:123]",
+            "score": 0.0561,
+            "hits": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "overlap",
+      "label": "重叠窗口",
+      "summary": [
+        {
+          "k": 1,
+          "recall": "6/16",
+          "complete": "3/12",
+          "mrr": 0.5
+        },
+        {
+          "k": 2,
+          "recall": "11/16",
+          "complete": "7/12",
+          "mrr": 0.625
+        },
+        {
+          "k": 3,
+          "recall": "13/16",
+          "complete": "9/12",
+          "mrr": 0.625
+        }
+      ],
+      "rankings": {
+        "cancel_warehouse": [
+          {
+            "ref": "cancel-us[0:120]",
+            "score": 0.5781,
+            "hits": []
+          },
+          {
+            "ref": "cancel-us[72:197]",
+            "score": 0.4902,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "cancel-us[161:279]",
+            "score": 0.3141,
+            "hits": []
+          }
+        ],
+        "intercept": [
+          {
+            "ref": "cancel-us[161:279]",
+            "score": 0.4862,
+            "hits": []
+          },
+          {
+            "ref": "shipping[75:198]",
+            "score": 0.3199,
+            "hits": []
+          },
+          {
+            "ref": "cancel-us[313:383]",
+            "score": 0.3026,
+            "hits": []
+          }
+        ],
+        "intercept_limit": [
+          {
+            "ref": "cancel-us[243:350]",
+            "score": 0.4182,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "cancel-us[313:383]",
+            "score": 0.3594,
+            "hits": [
+              1
+            ]
+          },
+          {
+            "ref": "cancel-us[161:279]",
+            "score": 0.2122,
+            "hits": []
+          }
+        ],
+        "eu_return": [
+          {
+            "ref": "cancel-eu[0:123]",
+            "score": 0.7216,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "cancel-eu[79:190]",
+            "score": 0.1069,
+            "hits": []
+          },
+          {
+            "ref": "workspace[84:209]",
+            "score": 0.076,
+            "hits": []
+          }
+        ],
+        "refund_201": [
+          {
+            "ref": "codes[74:185]",
+            "score": 0.5087,
+            "hits": []
+          },
+          {
+            "ref": "codes[141:285]",
+            "score": 0.4485,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "codes[0:103]",
+            "score": 0.3367,
+            "hits": []
+          }
+        ],
+        "refund_210": [
+          {
+            "ref": "codes[228:370]",
+            "score": 0.3268,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "codes[141:285]",
+            "score": 0.3078,
+            "hits": []
+          },
+          {
+            "ref": "billing[86:192]",
+            "score": 0.1715,
+            "hits": []
+          }
+        ],
+        "return_exception": [
+          {
+            "ref": "return-window[0:128]",
+            "score": 0.2945,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "return-window[78:201]",
+            "score": 0.2415,
+            "hits": [
+              1
+            ]
+          },
+          {
+            "ref": "billing[86:192]",
+            "score": 0.2221,
+            "hits": []
+          }
+        ],
+        "damaged": [
+          {
+            "ref": "return-window[78:201]",
+            "score": 0.4149,
+            "hits": []
+          },
+          {
+            "ref": "return-window[165:272]",
+            "score": 0.4134,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "return-window[231:297]",
+            "score": 0.366,
+            "hits": [
+              1
+            ]
+          }
+        ],
+        "refund_days": [
+          {
+            "ref": "billing[86:192]",
+            "score": 0.5176,
+            "hits": []
+          },
+          {
+            "ref": "returns-guide[67:173]",
+            "score": 0.2852,
+            "hits": []
+          },
+          {
+            "ref": "billing[159:265]",
+            "score": 0.2488,
+            "hits": []
+          }
+        ],
+        "return_and_refund": [
+          {
+            "ref": "returns-guide[0:102]",
+            "score": 0.4451,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "billing[86:192]",
+            "score": 0.3624,
+            "hits": []
+          },
+          {
+            "ref": "returns-guide[67:173]",
+            "score": 0.2572,
+            "hits": [
+              1
+            ]
+          }
+        ],
+        "ops_queue": [
+          {
+            "ref": "warehouse-ops[0:135]",
+            "score": 0.5451,
+            "hits": []
+          },
+          {
+            "ref": "warehouse-ops[86:220]",
+            "score": 0.2894,
+            "hits": []
+          },
+          {
+            "ref": "cancel-us[161:279]",
+            "score": 0.1139,
+            "hits": []
+          }
+        ],
+        "no_access": [
+          {
+            "ref": "cancel-us[161:279]",
+            "score": 0.3421,
+            "hits": []
+          },
+          {
+            "ref": "cancel-us[313:383]",
+            "score": 0.301,
+            "hits": []
+          },
+          {
+            "ref": "shipping[75:198]",
+            "score": 0.2461,
+            "hits": []
+          }
+        ],
+        "no_version": [
+          {
+            "ref": "cancel-us[161:279]",
+            "score": 0.4479,
+            "hits": [
+              0
+            ]
+          },
+          {
+            "ref": "shipping[75:198]",
+            "score": 0.2602,
+            "hits": []
+          },
+          {
+            "ref": "cancel-us[313:383]",
+            "score": 0.1986,
+            "hits": []
+          }
+        ],
+        "no_evidence": [
+          {
+            "ref": "cancel-eu[79:190]",
+            "score": 0.4275,
+            "hits": []
+          },
+          {
+            "ref": "cancel-eu[153:198]",
+            "score": 0.1739,
+            "hits": []
+          },
+          {
+            "ref": "workspace[169:223]",
+            "score": 0.1644,
+            "hits": []
+          }
+        ]
+      }
+    }
+  ],
+  "fragments": {
+    "cancel-us[22:144]": "Before warehouse release For a US order queued in the warehouse, cancellation is available before warehouse release. Open",
+    "cancel-us[100:203]": "is available before warehouse release. Open the Orders page, select the order, and choose Cancel order.",
+    "returns-guide[136:207]": "to the original payment method after the warehouse verifies the return.",
+    "cancel-us[204:324]": "Carrier handoff After carrier handoff, an order cannot be canceled online. Ask support to request a shipment intercept.",
+    "shipping[87:132]": "Tracking may update before a carrier handoff.",
+    "cancel-us[283:383]": "support to request a shipment intercept. An intercept is a request only. The carrier can decline it.",
+    "cancel-eu[22:115]": "Carrier handoff After carrier handoff, use the EU return portal once tracking shows delivery.",
+    "cancel-eu[0:21]": "EU order cancellation",
+    "cancel-eu[116:198]": "Pickup For a pickup order waiting at the store, cancel through the pickup receipt.",
+    "codes[160:239]": "Code: REF-201 | Meaning: Pending payment | Action: Wait for payment settlement.",
+    "codes[240:329]": "Code: REF-210 | Meaning: Duplicate request | Action: Look up the original refund receipt.",
+    "codes[19:128]": "Gateway responses Use the complete error code from the refund receipt. A code for a captured payment differs",
+    "billing[136:242]": "Pending payment Do not issue a refund while the payment is pending. Wait for payment settlement using the",
+    "return-window[22:147]": "Delivery clock Standard items can be returned within 30 calendar days of confirmed delivery. Personalized items are excluded",
+    "return-window[95:164]": "confirmed delivery. Personalized items are excluded from this window.",
+    "return-window[165:272]": "Damaged items Report a damaged item to support within 48 hours of confirmed delivery. Attach photos of the",
+    "return-window[231:297]": "confirmed delivery. Attach photos of the outer packaging and item.",
+    "codes[92:159]": "code for a captured payment differs from one for a pending payment.",
+    "billing[31:135]": "Settled payment Card refunds typically appear within 5 business days after the refund receipt is issued.",
+    "returns-guide[67:173]": "has been approved. Print the label before drop-off. A refund is sent to the original payment method after",
+    "shipping[13:124]": "Tracking updates A shipping confirmation is sent when a label is created. Tracking may update before a carrier",
+    "returns-guide[0:102]": "Create a return label in the Orders page after your return request has been approved. Print the label",
+    "warehouse-ops[27:141]": "Delayed carrier scan For an internal scan delay, warehouse operators should open the carrier reconciliation queue.",
+    "workspace[94:215]": "Workshops Workshop seats cannot be refunded after the event starts. Review the workshop cancellation policy in the event",
+    "workspace[173:223]": "workshop cancellation policy in the event receipt.",
+    "cancel-us[0:120]": "US order cancellation Before warehouse release For a US order queued in the warehouse, cancellation is available before",
+    "cancel-us[120:243]": "warehouse release. Open the Orders page, select the order, and choose Cancel order. Carrier handoff After carrier handoff,",
+    "cancel-us[243:350]": "an order cannot be canceled online. Ask support to request a shipment intercept. An intercept is a request",
+    "cancel-us[350:383]": "only. The carrier can decline it.",
+    "shipping[114:218]": "a carrier handoff. Notifications Buyers can opt out of shipping email notifications in account settings.",
+    "codes[370:422]": "Action: Contact billing support for a manual review.",
+    "cancel-eu[0:123]": "EU order cancellation Carrier handoff After carrier handoff, use the EU return portal once tracking shows delivery. Pickup",
+    "cancel-eu[123:198]": "For a pickup order waiting at the store, cancel through the pickup receipt.",
+    "workspace[129:223]": "refunded after the event starts. Review the workshop cancellation policy in the event receipt.",
+    "codes[103:228]": "captured payment differs from one for a pending payment. Code: REF-201 | Meaning: Pending payment | Action: Wait for payment",
+    "codes[0:103]": "Refund error codes Gateway responses Use the complete error code from the refund receipt. A code for a",
+    "codes[228:370]": "settlement. Code: REF-210 | Meaning: Duplicate request | Action: Look up the original refund receipt. Code: REF-305 | Meaning: Card expired |",
+    "billing[125:232]": "is issued. Pending payment Do not issue a refund while the payment is pending. Wait for payment settlement",
+    "return-window[0:128]": "US return eligibility Delivery clock Standard items can be returned within 30 calendar days of confirmed delivery. Personalized",
+    "return-window[128:231]": "items are excluded from this window. Damaged items Report a damaged item to support within 48 hours of",
+    "returns-guide[102:207]": "before drop-off. A refund is sent to the original payment method after the warehouse verifies the return.",
+    "billing[0:125]": "Billing settlement and refunds Settled payment Card refunds typically appear within 5 business days after the refund receipt",
+    "warehouse-ops[0:135]": "Warehouse operations notes Delayed carrier scan For an internal scan delay, warehouse operators should open the carrier reconciliation",
+    "warehouse-ops[135:220]": "queue. Intercept Internal operators record unsuccessful intercepts with code OPS-417.",
+    "cancel-us[72:197]": "the warehouse, cancellation is available before warehouse release. Open the Orders page, select the order, and choose Cancel",
+    "cancel-us[161:279]": "select the order, and choose Cancel order. Carrier handoff After carrier handoff, an order cannot be canceled online.",
+    "shipping[75:198]": "is created. Tracking may update before a carrier handoff. Notifications Buyers can opt out of shipping email notifications",
+    "cancel-us[313:383]": "intercept. An intercept is a request only. The carrier can decline it.",
+    "cancel-eu[79:190]": "portal once tracking shows delivery. Pickup For a pickup order waiting at the store, cancel through the pickup",
+    "workspace[84:209]": "settings. Workshops Workshop seats cannot be refunded after the event starts. Review the workshop cancellation policy in the",
+    "codes[74:185]": "refund receipt. A code for a captured payment differs from one for a pending payment. Code: REF-201 | Meaning:",
+    "codes[141:285]": "a pending payment. Code: REF-201 | Meaning: Pending payment | Action: Wait for payment settlement. Code: REF-210 | Meaning: Duplicate request |",
+    "billing[86:192]": "business days after the refund receipt is issued. Pending payment Do not issue a refund while the payment",
+    "return-window[78:201]": "calendar days of confirmed delivery. Personalized items are excluded from this window. Damaged items Report a damaged item",
+    "billing[159:265]": "issue a refund while the payment is pending. Wait for payment settlement using the status on the original",
+    "warehouse-ops[86:220]": "operators should open the carrier reconciliation queue. Intercept Internal operators record unsuccessful intercepts with code OPS-417.",
+    "cancel-eu[153:198]": "the store, cancel through the pickup receipt.",
+    "workspace[169:223]": "the workshop cancellation policy in the event receipt."
+  }
+}

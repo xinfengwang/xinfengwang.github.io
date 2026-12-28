@@ -21,7 +21,9 @@ async function savedArticle(response) {
 }
 
 self.addEventListener('fetch',event=>{
-  if(event.request.method!=='GET')return;
+  if (event.request.method !== 'GET' || event.request.headers.has('Range')) return;
+  const external = new URL(event.request.url).origin !== self.location.origin;
+  if (external && !['image', 'font', 'script', 'style'].includes(event.request.destination)) return;
   event.respondWith((async()=>{
     const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),8000);
     try{return await fetch(event.request,{signal:abort.signal});}

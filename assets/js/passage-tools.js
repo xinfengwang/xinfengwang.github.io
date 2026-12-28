@@ -117,7 +117,7 @@
   toolbar.querySelectorAll('[data-passage-action]').forEach(button=>button.addEventListener('click',async()=>{
     if (!selectionContext) return;
     if (button.dataset.passageAction === 'save') {
-      const detail={...selectionContext,url:canonical.href,title};
+      const detail={...selectionContext,url:location.pathname,title};
       document.dispatchEvent(new CustomEvent('blog:save-excerpt',{detail}));
       const old=button.textContent;button.textContent=detail.saved ? '已加入书架' : '无法保存';setTimeout(()=>button.textContent=old,1500);return;
     }
@@ -216,6 +216,6 @@
         let offset=0;for(const n of nodes){const end=offset+n.length,left=Math.max(start,offset),right=Math.min(start+incoming.length,end);if(right>left){const range=document.createRange();range.setStart(n,left-offset);range.setEnd(n,right-offset);const mark=document.createElement('mark');mark.className='passage-highlight';range.surroundContents(mark);}offset=end;}
       }
     }
-    requestAnimationFrame(()=>{target.scrollIntoView({block:'center'});target.tabIndex=-1;target.focus({preventScroll:true});});
+    requestAnimationFrame(()=>{target.scrollIntoView({block: incoming ? 'center' : 'start'});target.tabIndex=-1;target.focus({preventScroll:true});});
   }
 })();

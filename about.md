@@ -11,11 +11,12 @@ permalink: /about/
 <div class="narrow-page">
   <p class="lead">你好，我是王新峰，正在深圳大学攻读电子信息工程硕士学位，预计 2027 年 6 月毕业。我曾在 vivo、道通科技和华为实习，目前正在寻找 AI Agent 与大模型应用研发方向的工作。</p>
 
+  <p class="about-jumps"><a class="text-link" href="#capabilities">代表项目</a>　<a class="text-link" href="{{ '/experience/' | relative_url }}">工程经历</a>　<a class="text-link" href="#contact">联系我</a></p>
   <h2>实习经历</h2>
   <div class="timeline">
     <div class="timeline-item"><div class="timeline-date">2026.07 — 2026.10</div><div><h3>华为 · AI 应用开发实习生</h3><p>参与研发助手的工作流设计与自动化评测。用状态机管理从需求分析到代码检视的各个阶段，自动检查每个阶段的交付成果，并支持失败重试和断点续传。</p></div></div>
     <div class="timeline-item"><div class="timeline-date">2026.05 — 2026.07</div><div><h3>道通科技 · AI Agent 平台实习生</h3><p>参与设计智能体执行引擎，由大模型生成结构化计划，执行器按计划调用工具。搭建了包含 200 多个用例的回归测试集，通过比对动作顺序和最终状态，区分规划错误与执行错误。</p></div></div>
-    <div class="timeline-item"><div class="timeline-date">2026.02 — 2026.05</div><div><h3>vivo · GUI Agent 开发实习生</h3><p>参与构建覆盖 47 款应用的手机操作知识库，结合关键词和向量检索匹配操作路径。在 4,000 条测试指令中，92% 的指令能在前五个候选结果中找到正确路径。</p></div></div>
+    <div class="timeline-item"><div class="timeline-date">2026.02 — 2026.05</div><div><h3>vivo · GUI Agent 开发实习生</h3><p>参与构建覆盖 47 款应用的手机操作知识库，结合关键词和向量检索匹配操作路径。在 4,000 条测试指令中，正确操作路径进入前五个候选的比例为 92%。这个指标衡量路径检索，执行是否成功还要单独验证。</p></div></div>
   </div>
 
   <p><a class="button" href="{{ '/experience/' | relative_url }}">查看完整实习经历 →</a></p>

@@ -13,7 +13,7 @@
 .weekly h1 { font-size:clamp(28px,4vw,44px); letter-spacing:-.025em }
 .weekly-issue h1 { font-size:clamp(25px,3.2vw,36px) }
 .weekly h2 { font-size:clamp(22px,2.2vw,28px) }
-.weekly h3 { font-size:clamp(19px,2vw,24px); margin-block:8px 13px }
+.weekly .weekly-entry :is(h2,h3) { font-size:clamp(19px,2vw,24px); margin-block:8px 13px }
 .weekly p { margin:6px 0; color:var(--muted) }
 .weekly .weekly-label { font:700 13px/1.7 "Segoe UI",sans-serif; color:var(--teal); letter-spacing:.08em }
 .weekly a { color:var(--teal); font-weight:650 }
@@ -75,3 +75,12 @@
   .weekly-meta span:nth-child(3) { margin-left:0 }
   .weekly aside { border-top:2px solid var(--ink); padding-top:20px }
 }
+
+.issue-directory { display:flex; flex-wrap:wrap; gap:8px 20px; margin:0 0 24px; font-size:15px }
+.weekly #exercise { border-left:3px solid var(--teal); background:var(--soft); margin-bottom:30px; padding:18px 22px }
+.weekly #exercise h2 { font-size:21px }
+.weekly #exercise p:not(.weekly-label),.weekly-why p { color:var(--ink) }
+.weekly summary { color:var(--teal); font-weight:600; cursor:pointer; padding-block:6px }
+.weekly details { margin:12px 0; font-size:15px }
+.weekly-why p { background:var(--soft); padding:14px 16px }
+.weekly #exercise a { font-size:14px }

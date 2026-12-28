@@ -88,3 +88,7 @@
   .project-index a, .project-actions a { padding-block: 3px }
   .project-actions { margin-top: 12px }
 }
+
+.projects-page .project-copy > p.project-lesson { margin-top:18px; font-size:14px }
+.project-copy { min-width:0; overflow-wrap:anywhere }
+.project-showcase:target h2 { color:var(--teal) }

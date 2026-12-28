@@ -49,8 +49,9 @@ permalink: /weekly/projects/
             <h2><a href="https://github.com/{{ project.repo | escape }}" rel="noreferrer" target="_blank">{{ project.repo | escape }} ↗</a></h2>
             {% include weekly-labels.html project=project %}
             <p>{{ project.summary | escape }}</p>
+            <details class="weekly-why"><summary>推荐理由</summary><p>{{ project.reason | escape }}</p></details>
             <div class="weekly-links">
-              <a href="{{ edition.url | relative_url }}#p{{ forloop.index }}">{% include weekly-number.html edition=edition %} · 推荐理由 →</a>
+              <a href="{{ edition.url | relative_url }}#p{{ forloop.index }}">{% include weekly-number.html edition=edition %} · 阅读原刊 →</a>
               <a href="https://github.com/{{ project.repo | escape }}" rel="noreferrer" target="_blank">GitHub ↗</a>
             </div>
           </article>
@@ -59,4 +60,4 @@ permalink: /weekly/projects/
     {% endfor %}
   </div>
 </div>
-<script defer src="{{ '/assets/js/weekly-projects.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/weekly-projects.js' | relative_url }}?v=20261228"></script>

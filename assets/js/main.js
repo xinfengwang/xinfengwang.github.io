@@ -1,15 +1,31 @@
 (() => {
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.isComposing || event.altKey || event.target.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"])')) return;
+    if (((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') || (event.key === '/' && !event.ctrlKey && !event.metaKey)) {
+      event.preventDefault();
+      const field = document.getElementById('site-search');
+      if (field) { field.focus(); field.select(); }
+      else document.querySelector('.search-link')?.click();
+    }
+  });
   const themeToggle = document.getElementById('theme-toggle');
   if (themeToggle) {
+    themeToggle.hidden = false;
+    const media = matchMedia('(prefers-color-scheme: dark)');
+    let manual = false;
+    try { manual = !!localStorage.getItem('theme'); } catch (_) {}
     const applyTheme = (theme) => {
       document.documentElement.dataset.theme = theme;
-      try { localStorage.setItem('theme', theme); } catch (_) {}
+      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#17191c' : '#ffffff';
       themeToggle.textContent = theme === 'dark' ? '☀' : '◐';
       themeToggle.setAttribute('aria-label', theme === 'dark' ? '切换到浅色主题' : '切换到深色主题');
     };
     applyTheme(document.documentElement.dataset.theme || 'light');
+    media.addEventListener('change', e => { if (!manual) applyTheme(e.matches ? 'dark' : 'light'); });
     themeToggle.addEventListener('click', () => {
+      manual = true;
       applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+      try { localStorage.setItem('theme', document.documentElement.dataset.theme); } catch (_) {}
     });
   }
 
@@ -49,6 +65,19 @@
     const tocList = document.getElementById('toc-list');
     const mobileToc = document.getElementById('mobile-toc');
     const mobileTocList = document.getElementById('mobile-toc-list');
+    if (mobileToc) {
+      const close = () => { mobileToc.open = false; };
+      document.addEventListener('click', e => { if (!mobileToc.contains(e.target)) close(); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && mobileToc.open) {
+          close();
+          mobileToc.querySelector('summary').focus({preventScroll:true});
+        }
+      });
+      mobileToc.addEventListener('focusout', e => {
+        if (e.relatedTarget && !mobileToc.contains(e.relatedTarget)) close();
+      });
+    }
     if (tocList && headings.length) {
       document.getElementById('toc').hidden = false;
       headings.forEach((h, i) => {
@@ -77,6 +106,13 @@
         });
         if (index === active) return;
         active = index;
+        const current = document.getElementById('mobile-section');
+        if (current) current.textContent = headings[index].textContent;
+        const mobileLinks = mobileTocList?.children;
+        if (mobileLinks) {
+          mobileTocList.querySelector('[aria-current]')?.removeAttribute('aria-current');
+          mobileLinks[index]?.setAttribute('aria-current','location');
+        }
         links.forEach((link, i) => {
           link.classList.toggle('current', i === index);
           if (i === index) link.setAttribute('aria-current', 'location');
@@ -135,11 +171,22 @@
     enableSearch(document.getElementById('toc-filter'), tocList, document.getElementById('toc-empty'));
     enableSearch(document.getElementById('mobile-toc-filter'), mobileTocList, document.getElementById('mobile-toc-empty'));
 
-    article.querySelectorAll('table').forEach(table => {
+    // Tab to a scrollable block only when it actually overflows the reading column.
+    const scrollBlocks = new ResizeObserver(entries => {
+      for (const { target } of entries) {
+        if (target.scrollWidth > target.clientWidth + 1) target.tabIndex = 0;
+        else target.removeAttribute('tabindex');
+      }
+    });
+    article.querySelectorAll('table').forEach((table, i) => {
       const wrap = document.createElement('div');
       wrap.className = 'article-table-scroll';
       table.before(wrap);
       wrap.appendChild(table);
+      wrap.setAttribute('role', 'group');
+      const title = table.caption?.textContent || table.querySelector('th')?.textContent || '';
+      wrap.setAttribute('aria-label', ('表格 ' + (i + 1) + ' ' + title).trim());
+      scrollBlocks.observe(wrap);
     });
 
     article.querySelectorAll('pre').forEach(pre => {
@@ -147,13 +194,15 @@
       wrap.className = 'code-wrap';
       pre.parentNode.insertBefore(wrap, pre);
       wrap.appendChild(pre);
+      scrollBlocks.observe(pre);
       const button = document.createElement('button');
       button.className = 'copy-code';
-      button.textContent = 'Copy';
+      button.textContent = '复制';
       button.addEventListener('click', async () => {
-        await navigator.clipboard.writeText(pre.innerText);
-        button.textContent = 'Copied';
-        setTimeout(() => button.textContent = 'Copy', 1200);
+        try { await navigator.clipboard.writeText(pre.innerText); }
+        catch { window.prompt('手动复制代码', pre.innerText); return; }
+        button.textContent = '已复制';
+        setTimeout(() => button.textContent = '复制', 1200);
       });
       wrap.appendChild(button);
     });
@@ -161,7 +210,8 @@
     const copyLink = document.getElementById('copy-link');
     if (copyLink) {
       copyLink.addEventListener('click', async () => {
-        await navigator.clipboard.writeText(window.location.href);
+        try { await navigator.clipboard.writeText(window.location.href); }
+        catch { window.prompt('手动复制链接', location.href); return; }
         copyLink.textContent = '已复制';
         copyLink.dataset.done = 'true';
         setTimeout(() => {
@@ -181,7 +231,8 @@
             if (e.name !== 'AbortError') console.warn(e);
           }
         } else {
-          await navigator.clipboard.writeText(window.location.href);
+          try { await navigator.clipboard.writeText(window.location.href); }
+        catch { window.prompt('手动复制链接', location.href); return; }
           share.textContent = '链接已复制';
           setTimeout(() => share.textContent = '分享文章', 1400);
         }

@@ -8,21 +8,22 @@ const verified = async () => true;
 const reader = { id: 8000000001, user: { login: 'reader', type: 'User' },
   created_at: new Date().toISOString(), body: '通知发出后超时了，应该直接重试吗？' };
 const draft = { n: 6, id: reader.id, hash: revision(reader),
-  evidence: posts.get(6).lines.find(x => x.includes('请求发出后结果未知时，先按键查询')),
+  evidence: posts.get(6).lines.find(x => x.includes('请求发出后结果未知时，若渠道支持查单')),
   source: '/agent-engineering/orchestration/#automation',
-  text: '消息可能已送达。先按原来的请求标识查询投递结果，无法确认时保留未知。' };
+  text: '消息可能已送达。若渠道支持查单且有凭据，先查询投递结果，无法确认时保留未知。' };
 
 test('require a real passage and distinguish lost receipts from failed delivery', () => {
   const data = { article: context(posts.get(6), reader.body), comment: reader.body };
   assert.ok(grounded(data, draft));
   assert.ok(grounded(data, deliveryAnswer(data)));
+  assert.match(deliveryAnswer(data).text, /若渠道支持查单且有对应凭据/);
   assert.equal(deliveryAnswer({ ...data, comment: '怎么配置超时？' }), undefined);
   assert.ok(!grounded(data, { ...draft, evidence: '虚构的引文不能作为原文依据' }));
   assert.ok(!grounded(data, { ...draft, text: '先检查服务可用性，之后再重试。' }));
 });
 
 test('article mapping and context', () => {
-  assert.match(context(posts.get(6), reader.body), /按键查询|核对外部事实/);
+  assert.match(context(posts.get(6), reader.body), /若渠道支持查单/);
   assert.ok(!posts.has(1));
 });
 test('exclude bots, owner, old comments and manual replies', () => {

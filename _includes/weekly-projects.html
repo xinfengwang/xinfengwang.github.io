@@ -1,4 +1,5 @@
 {% assign edition = include.edition %}
+{% assign entry_heading = 'h3' %}{% if page.layout == 'weekly' %}{% assign entry_heading = 'h2' %}{% endif %}
 <p class="weekly-lead">{{ edition.description | escape }}</p>
 {% if edition.recap %}
 <p class="weekly-note">本文于 {{ edition.published_on | date: "%Y.%m.%d" }} 补录。总 Star 和周增量取自 <a href="{{ edition.chart_url | escape }}" target="_blank" rel="noreferrer">{{ edition.week_end | date: "%m.%d" }} 的 GitHub Trending 周榜快照 ↗</a>，按榜单当时展示的滚动七天统计。项目介绍依据补录时的仓库资料整理，未逐项实测。</p>
@@ -12,7 +13,7 @@
       <span>★ {{ project.stars }}</span>
       {% if project.gain %}<span>{{ project.source }} +{{ project.gain }}</span>{% endif %}
     </div>
-    <h3><a href="{{ repo_url | escape }}" rel="noreferrer" target="_blank">{{ project.repo | escape }} ↗</a></h3>
+    <{{ entry_heading }}><a href="{{ repo_url | escape }}" rel="noreferrer" target="_blank">{{ project.repo | escape }} ↗</a></{{ entry_heading }}>
     {% include weekly-labels.html project=project %}
     <p>{{ project.summary | escape }}</p>
     <p><strong>推荐理由</strong>　{{ project.reason | escape }}</p>

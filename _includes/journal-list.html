@@ -4,16 +4,7 @@
     <div id="agent-knowledge-map">
       <span id="start"></span><span id="essays"></span>
       <section class="reading-return" data-reading-return hidden aria-label="继续阅读"></section>
-      {% if page.layout == 'home' %}
-        {% assign latest = site.pages | where: 'layout', 'weekly' | sort: 'issue' | last %}
-        {% if latest %}
-        <div class="weekly-latest">
-          <a href="{{ '/weekly/' | relative_url }}">AI 开源周刊</a>
-          <a href="{{ latest.url | relative_url }}">第 {{ latest.number }} 期 · {{ latest.title | escape }} →</a>
-          <a class="weekly-browse" href="{{ '/weekly/projects/' | relative_url }}">按类找项目 →</a>
-        </div>
-        {% endif %}
-      {% endif %}
+      <a class="front-practice-link" href="{{ '/practice/' | relative_url }}">跟着一份周报做六道工程练习 →</a>
       {% include feature-index.html %}
       <div id="selected-projects" class="mast-links">
         <a href="{{ '/reading-guide/' | relative_url }}">阅读指南 →</a>

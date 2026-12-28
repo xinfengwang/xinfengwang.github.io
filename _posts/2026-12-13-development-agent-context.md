@@ -1,10 +1,12 @@
 ---
 layout: post
+retrieval_demo: true
 title: "Agent 开发（03）｜知识库与数据系统建设"
 stage: "知识库与数据系统建设"
 subtitle: "Knowledge Bases and Data Systems"
 description: "沿着文档入库与在线问答两条路径，拆解解析、清洗、切片、Embedding 和索引更新。用检索实验理解混合召回与重排，再讨论 GraphRAG、结构化查询、证据引用和知识库管理。"
 permalink: /agent-engineering/agent-context/
+updated: "2026-12-28"
 date: 2026-12-13 09:04:00 +0800
 legacy_sections: [state, context, deep-tutorials, knowledge]
 category: Tech
@@ -50,7 +52,7 @@ PDF 的视觉顺序可能与文本提取顺序不同。Word 的标题级别和�
 
 清洗阶段要记录空页、乱码、重复页眉、表格错列等异常。失败文件进入可重试队列，管理界面明确显示原因。不能让一份只解析出封面的文件被标成“导入成功”。
 
-<h4 class="practice-heading">不同来源的采集要点</h4>
+<h3 id="ingestion-practice" class="practice-heading">不同来源的采集要点</h3>
 <div class="point-list">
 <p id="ingestion-1"><a class="point-title" href="#ingestion-1">多格式文件解析</a> <span>PDF 先判断文字层，Word 和 PPT 提取标题与图注，Excel 保留表头单位，TXT 与 HTML 统一编码后再分段。各格式都要能定位原文。</span></p>
 <p id="ingestion-2"><a class="point-title" href="#ingestion-2">网页内容抓取与解析</a> <span>限定可采集的站点和路径，记录规范化网址、抓取时点和内容摘要。正文提取后检查导航与版权栏是否干扰检索。</span></p>
@@ -82,7 +84,38 @@ PDF 的视觉顺序可能与文本提取顺序不同。Word 的标题级别和�
 
 一个片段至少需要文档 ID、版本、章节路径、片段 ID、父块 ID、原文坐标和访问范围。评估分块策略时，用原文坐标标注答案位置。这样换一套切片算法后，评估集依然能用。
 
-<h4 class="practice-heading">怎样保留片段的上下文</h4>
+<h3 id="retrieval-lab">切片实验：MRR 满分，证据却没找全</h3>
+
+用本站的订单客服样本跑一次对照。语料有 10 份文档。英文测试集共 14 题，其中 12 题可回答，共标注了 16 处证据，另有 2 题没有答案。每一处标注都要被某个候选片段完整覆盖才算找回，一道题的全部标注都找回才算证据齐全。
+
+下面是随文脚本在本地运行的结果。检索方式固定为 TF-IDF 和余弦相似度，片段长度上限为脚本分词器的 18 个词，重叠窗口保留 6 个词。表中的 K 表示每题取前几条候选。“证据齐全”是找回全部标注的题数。MRR（平均倒数排名）只统计可回答的 12 题，未命中记 0。
+
+| 切片方式 | K | 找回证据 | 证据齐全 | MRR |
+| --- | ---: | ---: | ---: | ---: |
+| 固定长度 | 3 | 7/16 | 3/12 | 0.458 |
+| 重叠窗口 | 3 | 13/16 | 9/12 | 0.625 |
+| 按章节切片 | 1 | 12/16 | 8/12 | 1.000 |
+| 按章节切片 | 3 | 16/16 | 12/12 | 1.000 |
+
+最值得比较的是最后两行。按章节切片时，每一题的第一个结果都含有至少一处证据，所以首次命中的平均倒数排名都是 1。但只取第一条，仍有四题缺材料。若只盯着 MRR，就会错过增加候选数的收益。
+
+再看第一行。把固定切片的所有片段都翻一遍，最多也只能完整覆盖 8 处标注，另外 8 处都被边界切开了。此时只调排名，召回率的上限仍是 8/16。这一结论取决于本实验要求单个片段完整覆盖原文，若允许拼接相邻片段，判分规则也要调整。
+
+试着追踪一道题。顾客既想知道去哪儿领退货标签，也想知道退款会退到哪里。按章节切片时，第一条给出了领标签的入口，第三条才提到原路退款。把 K 从 1 调到 2，再调到 3，看看哪个变化真正补齐了答案。
+
+{% include retrieval-demo.html %}
+
+下载 [rag_lab.py](/assets/examples/rag/rag_lab.py)、[corpus.json](/assets/examples/rag/corpus.json) 和 [eval.json](/assets/examples/rag/eval.json)，放在同一目录，用 Python 3.11 或更高版本运行。最后一条命令打印刚才那道退货题的原文坐标和候选片段。
+
+```bash
+python rag_lab.py verify
+python rag_lab.py chunk --top-k 1
+python rag_lab.py chunk --top-k 3 --explain return_and_refund
+```
+
+两道无答案题在上述四组设置中都返回了候选。拿到候选后还需单独判断材料能否支持回答。这个小实验没有调用生成模型，不能用来推断真实客服的回答准确率。
+
+<h3 id="chunking-practice" class="practice-heading">怎样保留片段的上下文</h3>
 <div class="point-list">
 <p id="chunking-1"><a class="point-title" href="#chunking-1">文档分段（Chunking）</a> <span>先用一组问题标出完整证据跨度，再决定分块长度。观察每条结论是否能在一个块或可回填的相邻块中找到。</span></p>
 <p id="chunking-2"><a class="point-title" href="#chunking-2">固定长度切片</a> <span>按分词器计数，在接近限制时尽量沿句末切开。先用固定长度建立基线，测量跨边界问题漏召回多少。</span></p>
@@ -127,7 +160,7 @@ assert isclose(distance2, 2 - 2*cosine)
 
 更换 Embedding 模型时，记录模型版本、维度、归一化方式、查询前缀和距离函数。即使维度相同，新旧向量也可能属于不同空间。先构建新索引，补齐构建期间的增量，再让查询编码器和索引一起切换。保留旧组合以便回滚。
 
-<h4 class="practice-heading">向量索引的构建与调优</h4>
+<h3 id="embedding-practice" class="practice-heading">向量索引的构建与调优</h3>
 <div class="point-list">
 <p id="embedding-1"><a class="point-title" href="#embedding-1">Embedding 模型选型</a> <span>准备领域词、同义问法、拼写相近编号和跨语言问题，在同一语料上比较召回质量、编码成本和响应时间。</span></p>
 <p id="embedding-2"><a class="point-title" href="#embedding-2">文本向量化处理</a> <span>按模型要求分别构造查询和文档输入，批量编码时保留顺序与片段 ID。失败批次重算后检查是否发生错位。</span></p>
@@ -156,7 +189,21 @@ assert isclose(distance2, 2 - 2*cosine)
 
 若生成了看似精确的页码，先检查这个页码来自索引元数据还是模型自行补写。再核对引文是否支持具体结论。资料不足时明确说出还缺哪一项事实，资料冲突时给出来源和版本，避免拼成一个没有出处的折中答案。
 
-<h4 class="practice-heading">从用户问题追到引用原文</h4>
+<h3 id="report-case">两条证据，为什么只找到一条也能拿高分？</h3>
+
+周报 R17 要回答“本周哪些问题已修复，哪些还没通过验收”。本例把完整证据标成两段，A 是修复清单，B 是验收记录。两份文档都在当前用户可读范围内。假设检索器返回以下结果。
+
+| 位置 | 第一轮 | 合并同源重复片段后 |
+| --- | --- | --- |
+| 1 | A 的前半段，含修复结论 | A 的修复结论 |
+| 2 | A 的重叠片段，同一句结论 | B 的验收记录 |
+| 3 | B 的验收记录 | 其他背景材料 |
+
+若只看“前两条里至少有一条相关”，两轮都命中。按不同证据计数，第一轮只覆盖 1/2，第二轮覆盖 2/2。前者足以写出“已修复”，却没有依据写“已验收”。可以把“引用了修复单却宣称验收通过”直接加入回归集。
+
+再换一个无权读取 B 的账号。这个样本的期望行为也要随权限变化。回答只说明可核实的修复进度，把验收标为待确认，不展示受限文档的标题或内容。后续[投递时还要复核报告的接收范围](/agent-engineering/orchestration/#report-case)。
+
+<h3 id="rag-practice" class="practice-heading">从用户问题追到引用原文</h3>
 <div class="point-list">
 <p id="rag-1"><a class="point-title" href="#rag-1">RAG 基础架构设计</a> <span>离线链路产出可引用的索引版本，在线链路接收问题并返回答案和证据。保留两者之间的版本关联便于重放。</span></p>
 <p id="rag-2"><a class="point-title" href="#rag-2">Query Understanding 查询理解</a> <span>区分查事实、比较差异、统计数量和开放总结。需要精确计数的请求优先路由到结构化查询。</span></p>
@@ -186,7 +233,7 @@ assert isclose(distance2, 2 - 2*cosine)
 
 引入知识图谱之前，可以先抽取几十条真实多跳问题，用普通搜索、分步查询和图检索做对照。如果主要失败来自实体别名，先统一实体标识可能已经足够。
 
-<h4 class="practice-heading">复杂问题的检索路径</h4>
+<h3 id="advanced-practice" class="practice-heading">复杂问题的检索路径</h3>
 <div class="point-list">
 <p id="advanced-1"><a class="point-title" href="#advanced-1">GraphRAG 图谱增强检索</a> <span>从问题实体出发取相关子图，再回到原文查证关键关系。限制遍历深度和候选节点数量，控制噪声。</span></p>
 <p id="advanced-2"><a class="point-title" href="#advanced-2">Knowledge Graph 知识图谱</a> <span>定义实体、属性、关系及方向，为每条关系记录来源和有效期。删除来源时检查是否还有其他证据支持该关系。</span></p>
@@ -209,7 +256,7 @@ assert isclose(distance2, 2 - 2*cosine)
 
 删除和权限收紧应先在读取路径生效，再清理全文索引、向量、父块、图关系及缓存。后台定时核对源系统与索引清单，补偿遗漏的变更事件。管理员可以用指定身份和日期回放问题，查看每一轮候选的来源及被过滤原因。
 
-<h4 class="practice-heading">管理端需要提供哪些操作</h4>
+<h3 id="platform-practice" class="practice-heading">管理端需要提供哪些操作</h3>
 <div class="point-list">
 <p id="platform-1"><a class="point-title" href="#platform-1">知识库创建与分类</a> <span>根据内容责任人、权限范围和更新频率划分知识库。跨库检索前确认用户可以访问哪些集合。</span></p>
 <p id="platform-2"><a class="point-title" href="#platform-2">文档上传与批量导入</a> <span>每个文件分配处理编号并返回独立进度。批次部分失败时允许单独重试，不必重传已完成的文件。</span></p>
@@ -248,7 +295,7 @@ assert isclose(distance2, 2 - 2*cosine)
 
 评估集单独维护问题、预期证据、允许身份、查询时点和可接受答案。同一个问题可以有多个正确来源，也可以在特定身份下没有可用答案。
 
-<h4 class="practice-heading">交付时要附上什么</h4>
+<h3 id="deliverables-practice" class="practice-heading">交付时要附上什么</h3>
 <div class="point-list">
 <p id="deliverables-1"><a class="point-title" href="#deliverables-1">企业知识库</a> <span>整理数据目录、来源负责人、更新周期、授权规则和支持的提问范围，为每个集合提供代表性问题。</span></p>
 <p id="deliverables-2"><a class="point-title" href="#deliverables-2">文档采集和解析系统</a> <span>保存各格式原件与预期解析结果，能重复执行导入并输出按文档统计的质量报告。</span></p>
@@ -265,7 +312,7 @@ assert isclose(distance2, 2 - 2*cosine)
 
 验收时至少做一次全量导入和增量更新，抽查表格、图片和长文档。再撤回一份资料、降低一个账号的权限，分别重查原问题。无答案题单列拒答与误答情况。最后确认一条回答能从引文回到有权限访问的原始位置。
 
-<h4 class="practice-heading">如何逐项验证</h4>
+<h3 id="acceptance-practice" class="practice-heading">如何逐项验证</h3>
 <div class="point-list">
 <p id="acceptance-1"><a class="point-title" href="#acceptance-1">支持约定范围内的文档格式和数据来源</a> <span>对每种约定格式分别提交正常、空白和损坏样本，核对页面、标题和错误提示。</span></p>
 <p id="acceptance-2"><a class="point-title" href="#acceptance-2">文档解析、切片和索引流程稳定</a> <span>中途终止一个导入批次再恢复，核对源文档数、有效块数与索引数，检查重复与缺失。</span></p>

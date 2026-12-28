@@ -45,7 +45,7 @@ layout: default
       {% if page.engineering_publish %}<p class="course-lead">{{ page.description | escape }}</p>{% endif %}
       {% if page.subtitle %}<p class="article-subtitle">{{ page.subtitle }}</p>{% endif %}
       {% if volume %}
-      <div class="article-meta">Posted by <a href="{{ '/about/' | relative_url }}" rel="author">王新峰</a> &nbsp;|&nbsp; <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time> · {% include reading-time.html body=content compact=true %} &nbsp;|&nbsp; <a href="#comments">评论</a> · <a href="https://github.com/xinfengwang/xinfengwang.github.io/commits/main/{{ page.path }}">修改记录</a></div>
+      <div class="article-meta"> <a href="{{ '/about/' | relative_url }}" rel="author">王新峰</a> &nbsp;|&nbsp; <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>{% if page.updated %} · 更新于 {{ page.updated }}{% endif %} · {% include reading-time.html body=content compact=true %} &nbsp;|&nbsp; <a href="#comments">评论</a> · <a href="https://github.com/xinfengwang/xinfengwang.github.io/commits/main/{{ page.path }}">修改记录</a></div>
       {% else %}
       <div class="article-meta">{% if chapter_position %}本板块第 {{ chapter_position }} / {{ chapter_count }} 篇 · {% endif %}王新峰 · {{ page.date | date: "%Y-%m-%d" }}{% if page.updated %} · 更新于 {{ page.updated }}{% endif %} · {% include reading-time.html body=content compact=volume %}</div>
       {% endif %}
@@ -105,10 +105,12 @@ layout: default
     {% endunless %}
 
     <details class="mobile-toc" id="mobile-toc" hidden>
-      <summary>本文目录</summary>
+      <summary>本文目录<span id="mobile-section"></span></summary>
+      <div class="mobile-outline">
       <input id="mobile-toc-filter" type="search" placeholder="查找小节或知识点…" aria-label="查找小节或知识点">
       <p id="mobile-toc-empty" hidden>没有匹配的内容</p>
       <nav id="mobile-toc-list" aria-label="本文目录"></nav>
+      </div>
     </details>
 
     <div class="article-body">
@@ -117,6 +119,15 @@ layout: default
       {% endif %}
       {{ content }}
       {% include chapter-questions.html %}
+      {% if volume %}
+        {% assign lesson_index = volume_position | minus: 1 %}
+        {% assign step = site.data.report_case[lesson_index] %}
+        <aside class="lesson-end">
+          <strong>读完这一讲</strong>
+          <a href="{{ '/practice/#step-' | append: volume_position | relative_url }}">自测 · {{ step.title }}</a>
+          <a href="{{ step.href }}" target="_blank" rel="noreferrer">延伸阅读 · {{ step.source }} ↗</a>
+        </aside>
+      {% endif %}
     </div>
     {% if volume %}
       {% include volume-end.html %}
@@ -125,6 +136,10 @@ layout: default
       {% if previous_chapter %}<a href="{{ previous_chapter.url | relative_url }}"><small>← 上一篇</small>{{ previous_chapter.title | escape }}</a>{% else %}<a href="{{ engineering_base | relative_url }}"><small>← 本板块目录</small>{{ engineering_topic.title }}</a>{% endif %}
       {% if next_chapter %}<a href="{{ next_chapter.url | relative_url }}"><small>下一篇 →</small>{{ next_chapter.title | escape }}</a>{% else %}<a href="{{ engineering_base | append: '#review' | relative_url }}"><small>板块自测 →</small>{{ engineering_topic.quiz }}</a>{% endif %}
     </nav>
+    {% endif %}
+    {% if page.retrieval_demo %}
+      <script type="application/json" id="retrieval-data">{{ site.data.retrieval_demo | jsonify | replace: '</', '<\/' }}</script>
+      <script src="{{ '/assets/js/retrieval-demo.js' | relative_url }}" defer></script>
     {% endif %}
     {% include passage-tools.html %}
     {% include project-evidence.html %}
@@ -203,7 +218,7 @@ layout: default
     {% endunless %}
   </article>
   <aside class="toc" id="toc" hidden>
-    <div class="toc-title">Outline{% if volume %}<button id="outline-toggle" type="button" aria-controls="outline-links" aria-expanded="true">收起</button>{% endif %}</div>
+    <div class="toc-title">本文目录{% if volume %}<button id="outline-toggle" type="button" aria-controls="outline-links" aria-expanded="true">收起</button>{% endif %}</div>
     <div id="outline-links">
     <input id="toc-filter" type="search" placeholder="查找小节或知识点…" aria-label="查找小节或知识点">
     <nav id="toc-list" aria-label="文章大纲"></nav>

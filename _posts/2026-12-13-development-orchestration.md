@@ -5,6 +5,7 @@ stage: "工作流与多智能体协作"
 subtitle: "Workflows and Multi-Agent Systems"
 description: "用节点、边和持久化状态描述复杂任务，比较顺序、并行、主管调度和角色交接等协作方式。进一步设计 MCP 服务接入、异步调度、人工审批与失败恢复，并检验多智能体带来的实际收益。"
 permalink: /agent-engineering/orchestration/
+updated: "2026-12-28"
 date: 2026-12-13 09:03:00 +0800
 legacy_sections: [planning]
 category: Tech
@@ -44,7 +45,7 @@ comment_issue: 6
 
 有些节点执行了外部操作，状态却没来得及保存。恢复前需要查外部执行记录。只靠“当前节点尚未结束”判断是否应重跑，容易产生重复动作。流程升级时还要决定旧任务继续使用旧定义，还是通过明确的迁移函数转入新版本。
 
-<h4 class="practice-heading">工作流引擎的设计细节</h4>
+<h3 id="workflow-practice" class="practice-heading">工作流引擎的设计细节</h3>
 <div class="point-list">
 <p id="workflow-1"><a class="point-title" href="#workflow-1">工作流整体架构设计</a> <span>分开表示流程定义、运行实例和执行器。设计图上的节点只描述规则，某次运行到哪一步由实例保存。</span></p>
 <p id="workflow-2"><a class="point-title" href="#workflow-2">节点（Node）设计与配置</a> <span>给节点指定唯一标识、输入、结果、时限和失败策略。独立运行一个节点时应能用固定输入重现结果。</span></p>
@@ -95,7 +96,7 @@ assert route("conflict", 2) == ("review", 2)
 
 如果上游返回未知状态，默认进入人工复核。将新节点加到流程时，先补齐它可能产生的事件和迁移测试，再让模型使用它。
 
-<h4 class="practice-heading">为每类节点明确执行约定</h4>
+<h3 id="nodes-practice" class="practice-heading">为每类节点明确执行约定</h3>
 <div class="point-list">
 <p id="nodes-1"><a class="point-title" href="#nodes-1">Agent 节点封装</a> <span>节点接收子目标、可用资源与预算，退出时返回产物、依据和未解决事项。内部循环不能无限占用上层流程。</span></p>
 <p id="nodes-2"><a class="point-title" href="#nodes-2">LLM 节点配置</a> <span>固定模型版本、采样参数与返回格式。记录是否截断，缺少必要字段的输出不能被下游当作成功。</span></p>
@@ -139,7 +140,7 @@ assert route("conflict", 2) == ("review", 2)
 
 当两个角色得出相反判断时，优先检查数据版本、术语定义和证据范围。事实冲突交给权威数据源，偏好与责任冲突交给指定的人裁决。多数表决无法修正所有角色共同依赖的一份错误资料。
 
-<h4 class="practice-heading">角色如何分工与交接</h4>
+<h3 id="agents-practice" class="practice-heading">角色如何分工与交接</h3>
 <div class="point-list">
 <p id="agents-1"><a class="point-title" href="#agents-1">多 Agent 系统架构设计</a> <span>先决定谁能分派、谁能判断完成、谁拥有最终写入权。将通信拓扑与业务权限分别画图，检查是否存在越权路径。</span></p>
 <p id="agents-2"><a class="point-title" href="#agents-2">Agent 角色定义与能力划分</a> <span>每个角色列出职责、允许工具、可见信息和必须拒绝的动作。角色名称只帮助理解，真正的边界由服务强制执行。</span></p>
@@ -172,7 +173,7 @@ assert route("conflict", 2) == ("review", 2)
 
 举一个估算并行收益的办法。三个独立步骤分别需要 2 秒、3 秒和 5 秒，顺序需要 10 秒。理想并行耗时由最慢的 5 秒决定。若调度和汇总又需要 3 秒，实际只省 2 秒。再叠加重试和额度限制，是否值得并行就要用测量结果决定。
 
-<h4 class="practice-heading">八种协作方式的实施要点</h4>
+<h3 id="collaboration-practice" class="practice-heading">八种协作方式的实施要点</h3>
 <div class="point-list">
 <p id="collaboration-1"><a class="point-title" href="#collaboration-1">Supervisor 模式</a> <span>主管维护待办和完成条件，子角色只处理分到的目标。检查主管是否重复派发同一件事，限制最大分派轮数。</span></p>
 <p id="collaboration-2"><a class="point-title" href="#collaboration-2">Hierarchical 模式</a> <span>大任务分组后，各组向上提供摘要与证据入口。上层能够抽查原始产物，避免层层压缩丢掉例外条件。</span></p>
@@ -200,7 +201,7 @@ assert route("conflict", 2) == ("review", 2)
 
 连接失败意味着暂时拿不到服务。参数不合约需要修正请求。业务拒绝需要解释原因。写入后响应丢失则要进入外部核对流程。记录服务、工具版本、请求标识、耗时和结果类别，就能分辨问题出在连接、调用还是外部业务。
 
-<h4 class="practice-heading">把外部能力接到工作流</h4>
+<h3 id="mcp-practice" class="practice-heading">把外部能力接到工作流</h3>
 <div class="point-list">
 <p id="mcp-1"><a class="point-title" href="#mcp-1">MCP Client / Server 架构</a> <span>宿主管理会话与授权，客户端维护与服务端的连接。服务端公开能力，客户端根据已协商的能力决定哪些可用。</span></p>
 <p id="mcp-2"><a class="point-title" href="#mcp-2">MCP Tools 工具注册与调用</a> <span>注册时给出名称、说明、参数结构和结果约定。调用前确认定义未变化，调用后区分协议失败和业务失败。</span></p>
@@ -221,7 +222,7 @@ assert route("conflict", 2) == ("review", 2)
 
 审批节点应展示操作对象、变化前后差异、预计影响和有效期。用户同意后，保存操作者、内容摘要和版本。执行前再次校验，审批过期或内容改变就返回确认界面。等待期间释放工作进程，由事件唤醒任务。
 
-外部写入使用稳定的幂等键。请求发出后结果未知时，先按键查询。如果查不到结果，只有外部系统明确支持安全的重复提交，才可以自动重发。把核对结果同时写入运行记录并展示给用户。
+外部写入使用稳定的幂等键。请求发出后结果未知时，若渠道支持查单，先用渠道认可的凭据查询。如果查不到结果，只有外部系统明确支持安全的重复提交，才可以自动重发。把核对结果同时写入运行记录并展示给用户。
 
 ### 报告已生成，微信通知却超时了
 
@@ -237,13 +238,27 @@ assert route("conflict", 2) == ("review", 2)
 
 假设原投递 A 超时。用户点了一次「确认补发」，服务端已经创建了补发 B，但确认页面没收到响应，又提交了一次。若每次提交都生成新的投递编号，队列里就会多出一条 C。
 
-给这次确认分配一个稳定的确认编号，页面重试时沿用它。可以在数据库里给「原始投递编号、确认编号」这对字段加唯一约束，在同一事务里保存确认记录并创建补发。重复提交时，服务端核对请求仍指向 A，再返回已有的 B。如果有人拿同一次确认去补发 B，就拒绝这次请求。
+给这次确认分配一个稳定的确认编号，页面重试时沿用它。可以在数据库里给「租户、操作者、确认编号」加唯一约束，把原始投递编号、附件版本和收件范围绑定到这次确认，在同一事务里保存确认记录并创建补发。重复提交时，服务端核对请求仍指向 A，再返回已有的 B。如果有人拿同一次确认去补发 B，就拒绝这次请求。
 
 验收时可以故意丢掉第一次确认响应，再提交一次，检查两次请求是否指向同一条 B，队列里是否只新增了一条记录。这项检查只能验证本地入队次数，不能证明用户实际收到了几份。
 
 如果补发的是报告附件，还要核对文件内容。比如当天重新生成的报告也叫 `report.pdf`，直接按文件名读取就可能发错版本。<a href="https://github.com/joinwell52-AI/weixin-bridge/blob/v0.3.3/core/delivery-history.mjs#L125-L216">微信桥 v0.3.3 的补发实现</a>会把待发文件的内容摘要与原件记录比对，缺少原摘要或内容不一致时停止补发。
 
-<h4 class="practice-heading">从触发事件到可靠交付</h4>
+<h3 id="report-case">把一次补发做成可以重放的测试</h3>
+
+用周报 R17 做一次故障演练。原投递 A 结果未知，用户看过重复收件提醒后确认补发，确认编号为 C8。第一次请求提交成功，但测试程序故意丢弃响应。
+
+| 再次到达的请求 | 预期结果 | 新增投递数 |
+| --- | --- | ---: |
+| 同一用户、C8、原投递 A、同一附件与收件范围 | 返回已有的补发 B | 0 |
+| 沿用 C8，把原投递换成 B | 拒绝，确认对象不符 | 0 |
+| 沿用 C8，把附件换成新版本 | 拒绝，要求重新确认 | 0 |
+
+还要测试两个请求同时到达。先查后写的两个请求可能同时查到空记录。让数据库保证唯一性，在同一事务里创建确认记录和待发记录。发生冲突时读取已提交的结果，核对确认内容后才返回 B。
+
+可以用[双库恢复实验](/assets/examples/agent-engineering/durable_receipts.py)观察类似的故障。下载后运行 `python durable_receipts.py`。脚本用本地 SQLite 模拟草稿写入，在目标库提交后让子进程退出。恢复前后的版本都应为 8，回执数都为 1，任务状态从 `approved` 变为 `complete`。实验里的目标库支持按操作编号查回执，接入真实渠道时要先确认它提供同样的能力。接着检查[页面重连后的状态](/agent-engineering/evaluation-deployment/#report-case)。
+
+<h3 id="automation-practice" class="practice-heading">从触发事件到可靠交付</h3>
 <div class="point-list">
 <p id="automation-1"><a class="point-title" href="#automation-1">自动任务触发</a> <span>把触发条件写成可复验事件，包含来源、事件 ID、发生时间和目标对象。重复收到时关联已有运行。</span></p>
 <p id="automation-2"><a class="point-title" href="#automation-2">定时任务调度</a> <span>明确时区、计划时间、上次完成时间与错过任务后的补跑规则。上次还在执行时决定跳过或排队。</span></p>
@@ -281,7 +296,7 @@ assert route("conflict", 2) == ("review", 2)
 
 如果采用多智能体，再附角色权限表、消息样本、汇总规则和与单 Agent 基线的对照结果。若没有可量化的收益，保留较简单的执行结构，并记录这次比较得出的结论。
 
-<h4 class="practice-heading">交付时要附上什么</h4>
+<h3 id="deliverables-practice" class="practice-heading">交付时要附上什么</h3>
 <div class="point-list">
 <p id="deliverables-1"><a class="point-title" href="#deliverables-1">可视化或代码化自动化工作流</a> <span>交付可运行定义和样本数据。流程图标出各节点输入、出口条件、超时与恢复位置。</span></p>
 <p id="deliverables-2"><a class="point-title" href="#deliverables-2">多 Agent 协作系统</a> <span>保存角色定义、共享状态、任务分配和合并结果，附上相同任务与单角色方案的质量和成本对比。</span></p>
@@ -295,7 +310,7 @@ assert route("conflict", 2) == ("review", 2)
 
 挑三处中断执行。并行分支只完成一半时，恢复后应只补缺少的结果。审批等待期间升级服务，旧任务应能找到兼容的状态定义。外部操作成功但本地未保存回执时，恢复应先核对外部事实。
 
-<h4 class="practice-heading">如何逐项验证</h4>
+<h3 id="acceptance-practice" class="practice-heading">如何逐项验证</h3>
 <div class="point-list">
 <p id="acceptance-1"><a class="point-title" href="#acceptance-1">工作流节点输入输出清晰且可校验</a> <span>给相邻节点注入缺字段、错单位和旧版本输入，检查错误是否在边界被发现，后继动作是否阻止。</span></p>
 <p id="acceptance-2"><a class="point-title" href="#acceptance-2">工作流支持条件分支、并行、重试和恢复</a> <span>让并行分支乱序完成，再主动中断其中一个。恢复时已完成的分支不应重复产生业务影响。</span></p>

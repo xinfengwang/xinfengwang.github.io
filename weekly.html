@@ -10,7 +10,7 @@ permalink: /weekly/
   <header class="weekly-heading">
     <p class="weekly-label">AI WEEKLY &nbsp; / &nbsp; GITHUB</p>
     <h1>AI 开源周刊</h1>
-    <p>每周一精选 AI 全栈项目。</p>
+    <p>按周整理 GitHub 上的 AI 项目，记录它们解决的问题、推荐理由和收录时的 Star 变化。</p>
     <nav class="weekly-nav" aria-label="周刊浏览方式">
       <a href="{{ '/weekly/projects/' | relative_url }}">按类找项目 →</a>
       <a href="#issues">按周浏览 ↓</a>
@@ -22,6 +22,8 @@ permalink: /weekly/
       <p class="weekly-label">最新一期　#{{ latest.number }}　·　{{ latest.published_on | date: "%Y.%m.%d" }}</p>
       <h2><a href="{{ latest.url | relative_url }}">{{ latest.title | escape }} →</a></h2>
       {% include weekly-projects.html edition=latest %}
+      {% assign exercise = site.data.weekly_exercises | where: 'issue', latest.issue | first %}
+      {% if exercise %}<a href="{{ latest.url | relative_url }}#exercise">本期练习 · {{ exercise.title }}</a>{% endif %}
     </div>
     <aside id="issues">
       <h2>按周浏览</h2>
@@ -45,9 +47,9 @@ permalink: /weekly/
     const search = directory.querySelector('input');
     search.hidden = false;
     search.addEventListener('input', () => {
-      const term = search.value.trim().toLowerCase();
+      const terms = search.value.trim().normalize('NFKC').toLowerCase().split(/\s+/);
       for (const group of directory.querySelectorAll('section')) {
-        for (const a of group.querySelectorAll('[data-keys]')) a.hidden = !a.dataset.keys.toLowerCase().includes(term);
+        for (const a of group.querySelectorAll('[data-keys]')) a.hidden = !terms.every(t => a.dataset.keys.normalize('NFKC').toLowerCase().includes(t));
         group.hidden = !group.querySelector('[data-keys]:not([hidden])');
       }
       directory.querySelector('[role=status]').hidden = !!directory.querySelector('section:not([hidden])');

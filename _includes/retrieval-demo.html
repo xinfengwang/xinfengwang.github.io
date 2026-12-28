@@ -1,0 +1,27 @@
+<section class="retrieval-demo" id="retrieval-demo" aria-labelledby="demo-title">
+  <strong id="demo-title">换个参数，看看漏了哪条证据</strong>
+  <noscript>切换参数需要启用 JavaScript。你可以对照上方数据表，也可以下载下方脚本在本地实验。</noscript>
+  <div id="demo-ui" hidden>
+  <div class="demo-controls">
+    <label>切片方式<select id="demo-method"></select></label>
+    <fieldset>
+      <legend>候选数 K</legend>
+      <div id="demo-limits"></div>
+    </fieldset>
+  </div>
+  <div class="demo-scores" aria-live="polite" aria-atomic="true">
+    <div>找回证据<strong id="demo-recall"></strong></div>
+    <div>证据齐全<strong id="demo-complete"></strong></div>
+    <div>MRR<strong id="demo-mrr"></strong></div>
+  </div>
+  <label>查看单题<select id="demo-query"></select></label>
+  <div lang="en" id="demo-original"></div>
+  <div role="status" id="demo-conclusion"></div>
+  <div id="demo-gold"></div>
+  <details class="demo-candidates">
+    <summary>查看候选原文与相似度</summary>
+    <div id="demo-hits"></div>
+  </details>
+  <small>上方指标来自整套测试。下方逐题显示匹配情况。中文仅作导读，检索使用英文原句，数据由随文脚本预先计算。</small>
+  </div>
+</section>

@@ -28,11 +28,20 @@
   render();
   if(!save||!byPath.has(location.pathname))return;
   save.addEventListener('click',async()=>{
-    const note=document.getElementById('offline-save-status');save.disabled=true;note.textContent='正在保存正文和素材…';
+    const note = document.getElementById('offline-save-status');
+    if (!navigator.onLine) {
+      note.textContent = saved ? '当前未联网，已保留原来的离线副本。' : '当前未联网，请联网后保存。';
+      return;
+    }
+    save.disabled=true;note.textContent='正在保存正文和素材…';
     try{
       await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;
       const canonical=new URL(location.pathname,location.origin).href,response=await fetch(canonical,{cache:'reload'});if(!response.ok)throw Error('Page unavailable');
       const doc=new DOMParser().parseFromString(await response.text(),'text/html');
+      if (!doc.querySelector('.article-body') || doc.querySelector('meta[name="wx-offline-saved"]')) {
+        note.textContent = '当前无法获取最新正文，已保留原来的离线副本。请联网后重试。';
+        return;
+      }
       const rendered=[...document.querySelectorAll('.article-body .mermaid svg')];
       doc.querySelectorAll('pre code.language-mermaid').forEach((code,i)=>{if(!rendered[i])return;const wrap=doc.createElement('div');wrap.className='mermaid';wrap.append(doc.importNode(rendered[i],true));code.closest('pre').replaceWith(wrap);});
       // Rendered diagrams are saved as SVG; unresolved ones remain readable source code.
@@ -48,7 +57,14 @@
         try{
           const result=await fetch(url,{cache:'reload',mode:same?'same-origin':'no-cors',signal:abort.signal});if(!result.ok&&result.type!=='opaque')throw Error('Asset unavailable');
           if(same&&url.split('?')[0].endsWith('.css')){
-            const css=await result.clone().text();for(const match of css.matchAll(/url\(\s*['"]?([^)'"\s]+)['"]?\s*\)/g)){if(match[1].startsWith('data:'))continue;const child=new URL(match[1],url).href;if(!sources.has(child)){sources.add(child);pending.push(child);}}
+            const css = await result.clone().text();
+            // Match the entire quoted URL. Embedded SVG filters can contain a second url(...).
+            for (const match of css.matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)"'\s]+))\s*\)/gi)) {
+              const value = match[1] ?? match[2] ?? match[3];
+              if (!value || /^(?:data:|blob:|#)/i.test(value) || /\/shenzhen-bay(?:-mobile)?\.webp$/.test(value)) continue;
+              const child = new URL(value, url).href;
+              if (!sources.has(child)) { sources.add(child); pending.push(child); }
+            }
           }
           await assets.put(url,result);savedAssets.push(url);
         }catch(error){if(same&&!images.includes(url))throw error;missing++;}

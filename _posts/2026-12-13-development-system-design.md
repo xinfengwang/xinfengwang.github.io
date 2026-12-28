@@ -5,6 +5,7 @@ stage: "需求分析与整体架构设计"
 subtitle: "Requirements Analysis and Agent Architecture"
 description: "从业务流程中识别适合自动化的环节，比较单 Agent、RAG、工具调用、工作流和多智能体的适用条件。用同一组任务评估候选模型，再把权限、数据流、服务边界和验收标准落实到系统设计。"
 permalink: /agent-engineering/system-design/
+updated: "2026-12-28"
 date: 2026-12-13 09:06:00 +0800
 legacy_sections: [scope-design]
 category: Tech
@@ -41,7 +42,21 @@ comment_issue: 3
 
 功能需求之外，还要约定并发量、等待时间、单次费用、可用时段以及数据保留期限。先测现有流程的人工处理时长和返工率，分别记录正常任务与异常任务。上线后用相同范围、相同观察窗口比较，才知道自动化省下的时间有没有被复核和纠错抵消。
 
-<h4 class="practice-heading">从访谈走到验收用例</h4>
+<h3 id="report-case">报告生成了，任务就完成了吗？</h3>
+
+周五下午，用户说“把本周的项目进展整理成报告，先给我看看”。把“先给我看看”删掉，系统可能直接把附件发进项目群。这几个字恰好决定了第一版该开放哪些工具。
+
+我会先写三条验收用例。三条都用同一份周报 R17，只改变用户给出的指令和证据。
+
+| 用户原话或事件 | 允许的动作 | 验收时查什么 |
+| --- | --- | --- |
+| “先给我看看” | 生成私有草稿 | 能打开 R17，发送队列为空 |
+| “把这一版发给项目组” | 核对收件范围与版本，展示确认页 | 确认前仍无投递记录，确认后只创建一条 |
+| 发送请求超时 | 保留报告，标记投递待核对 | 用户仍能查看 R17，系统没有自动生成第二份 |
+
+画图时把报告和通知分成两条状态线。即使通知失败，生成报告的工作也可以保留。接下来要解决的是[怎样让工具遵守这条边界](/agent-engineering/agent-loop/#report-case)。
+
+<h3 id="needs-practice" class="practice-heading">从访谈走到验收用例</h3>
 <div class="point-list">
 <p id="needs-1"><a class="point-title" href="#needs-1">业务场景识别与分析</a> <span>按月发生次数、人工分钟数和错误代价排出候选顺序。优先试验有历史样本、结果能独立核对的高频步骤。</span></p>
 <p id="needs-2"><a class="point-title" href="#needs-2">用户角色与使用需求分析</a> <span>分别访谈发起人、执行人和审核人。让三人各自说出最怕遗漏的信息，差异常常决定要不要增加确认界面。</span></p>
@@ -76,7 +91,7 @@ comment_issue: 3
 
 从单 Agent 建一条可测的基准路径。当角色间需要不同权限，或多个研究方向能独立并行时，再比较多角色方案。比较时固定输入、工具和总预算，也要把汇总与返工计入耗时。
 
-<h4 class="practice-heading">不同应用模式怎样验证</h4>
+<h3 id="patterns-practice" class="practice-heading">不同应用模式怎样验证</h3>
 <div class="point-list">
 <p id="patterns-1"><a class="point-title" href="#patterns-1">单 Agent 智能体</a> <span>先给一个执行器两三个只读工具，观察能否在信息足够时停下。定位问题时只需重放一条执行轨迹。</span></p>
 <p id="patterns-2"><a class="point-title" href="#patterns-2">多 Agent 协作系统</a> <span>先独立定义每个角色交出的产物，再规定由谁合并。若两个角色持续读取相同资料并给出相同结论，就合并职责。</span></p>
@@ -111,7 +126,7 @@ comment_issue: 3
 
 对向量检索也做同样的实验。用实际语料、过滤条件和更新频率测试 FAISS、Chroma、Qdrant 或 Milvus。把本地索引库和数据库服务的运维职责写清楚，尤其要说明谁负责持久化、权限过滤和删除同步。
 
-<h4 class="practice-heading">把选型做成对照实验</h4>
+<h3 id="selection-practice" class="practice-heading">把选型做成对照实验</h3>
 <div class="point-list">
 <p id="selection-1"><a class="point-title" href="#selection-1">大语言模型选型</a> <span>用同一语料比较 GPT、Claude、DeepSeek 与 Qwen 的候选版本。先记录不调提示词的表现，再测针对各模型优化后的上限。</span></p>
 <p id="selection-2"><a class="point-title" href="#selection-2">模型部署模式</a> <span>云端方案核算调用费和数据外发边界，本地方案核算硬件空闲与峰值排队，私有部署另计更新与维护责任。</span></p>
@@ -149,7 +164,7 @@ comment_issue: 3
 
 以租户、用户、任务和执行尝试四个层次组织标识。租户决定数据分区，用户决定可见范围，任务串联业务进度，执行尝试关联一次具体调用。权限条件要覆盖数据库、向量检索、缓存与附件。追踪信息只记录定位问题所需的字段。
 
-<h4 class="practice-heading">沿模块边界检查设计</h4>
+<h3 id="architecture-practice" class="practice-heading">沿模块边界检查设计</h3>
 <div class="point-list">
 <p id="architecture-1"><a class="point-title" href="#architecture-1">Agent 整体架构设计</a> <span>把模型替换成固定响应后，主流程仍应能测试。做不到时，通常意味着业务状态与供应商消息格式耦合过深。</span></p>
 <p id="architecture-2"><a class="point-title" href="#architecture-2">模型服务层架构</a> <span>集中处理密钥引用、超时、路由与计费。保留供应商请求号，便于把一次失败同外部调用对上。</span></p>
@@ -187,7 +202,7 @@ comment_issue: 3
 
 三包材料用同一个需求编号关联。例如“回答必须有引用”对应检索与引文校验模块，验收时逐条回查来源。“用户只能读取自己组织的资料”则需要准备两套身份，检查检索、缓存及附件下载三条路径。
 
-<h4 class="practice-heading">交付时要附上什么</h4>
+<h3 id="deliverables-practice" class="practice-heading">交付时要附上什么</h3>
 <div class="point-list">
 <p id="deliverables-1"><a class="point-title" href="#deliverables-1">需求分析文档</a> <span>在文档开头写明现状耗时、目标用户、需要改变的步骤和可验证的结果，便于业务人员纠正错误假设。</span></p>
 <p id="deliverables-2"><a class="point-title" href="#deliverables-2">用户角色与典型使用场景说明</a> <span>用角色矩阵描述同一资源对不同用户的读、写、审核权限，至少包含一个应当拒绝的场景。</span></p>
@@ -203,7 +218,7 @@ comment_issue: 3
 
 在写第一行运行时代码前，做一次反向检查。随便抽一条验收用例，能否找到它对应的用户需求、执行模块、数据来源和失败处理人？再从需求正向追到用例，检查有没有只写进架构图却从未安排验证的能力。
 
-<h4 class="practice-heading">如何逐项验证</h4>
+<h3 id="acceptance-practice" class="practice-heading">如何逐项验证</h3>
 <div class="point-list">
 <p id="acceptance-1"><a class="point-title" href="#acceptance-1">业务目标和使用场景明确</a> <span>请业务人员给三条未见过的样本独立标注预期结果。分歧无法解释时回到需求定义，补齐判断规则。</span></p>
 <p id="acceptance-2"><a class="point-title" href="#acceptance-2">需求范围、非目标和边界明确</a> <span>提出一条范围外请求，确认产品有明确的拒绝或转交方式，不会悄悄扩大自动化权限。</span></p>

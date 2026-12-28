@@ -5,6 +5,7 @@ stage: "运营维护与持续优化"
 subtitle: "Operations and Continuous Improvement"
 description: "如何判断一次模型升级、检索调整或流程改造值得保留？从线上监控和效果评估出发，把失败样本转成回归测试，分别优化模型、Prompt、知识库、记忆和执行策略，再核算成本与业务收益。"
 permalink: /agent-engineering/operations/
+updated: "2026-12-28"
 date: 2026-12-13 09:01:00 +0800
 legacy_sections: [lifecycle, evaluation, practice]
 category: Tech
@@ -41,7 +42,7 @@ comment_issue: 8
 
 监控维度可以放模型版本、工具名称和任务类型。具体用户与任务标识用于权限受控的追踪查询，避免把每个任务都变成时序指标上的独立标签。
 
-<h4 class="practice-heading">从服务健康到业务结果</h4>
+<h3 id="monitoring-practice" class="practice-heading">从服务健康到业务结果</h3>
 <div class="point-list">
 <p id="monitoring-1"><a class="point-title" href="#monitoring-1">Agent 在线状态监控</a> <span>从不同入口发起无副作用的探测，分别检查服务进程、模型就绪和最短业务路径。单看端口响应会漏掉内部依赖故障。</span></p>
 <p id="monitoring-2"><a class="point-title" href="#monitoring-2">Agent 任务执行状态监控</a> <span>按状态观察任务数量与停留时间。单独标出等待用户、排队和执行中的最老任务，区分合理暂停与卡死。</span></p>
@@ -86,7 +87,21 @@ comment_issue: 8
 
 先检查退化的六道题。如果里面有权限隔离或关键工具误用，就不能用其他六道题的改善抵消。保留一份稳定的基准集，另建一份持续收集线上新问题的挑战集。用于调试的样本和最终验收的样本分开管理，防止对已知答案过度优化。
 
-<h4 class="practice-heading">不同指标分别怎样计算</h4>
+<h3 id="report-case">同一份报告发了两次，分母怎么算？</h3>
+
+设有 100 份需要通知的周报，观察窗口统一为提交后 24 小时。到期时 94 份至少有一次渠道受理，4 份明确失败，2 份仍待核对。94 份里有 3 份出现两次受理，其中就包括 R17。以下数字仅用于演算。
+
+| 要回答的问题 | 计算方式 | 结果 |
+| --- | --- | ---: |
+| 多少份报告有受理证据？ | 按报告去重，94 / 100 | 94% |
+| 多少份报告发生重复受理？ | 至少两次受理的报告数 / 应通知报告数 | 3% |
+| 多少份还无法下结论？ | 待核对报告数 / 应通知报告数 | 2% |
+
+如果直接拿受理记录数做分子，就会得到 (94 + 3) / 100 = 97%。多发三次，报表反而好看了。这里假设每份报告只有一个目标收件组。如果一份报告需要分别发给三个组，就按“报告版本和目标组”定义一次应通知任务。
+
+把这批数据做成回归样本。向其中一条投递重复写入同一回执，三个比例都应保持不变。再给一条待核对投递补入窗口内的首次受理证据，覆盖率应升至 95%，待核对率降至 1%。如果业务关心的是阅读，还需要另行定义阅读证据。
+
+<h3 id="evaluation-practice" class="practice-heading">不同指标分别怎样计算</h3>
 <div class="point-list">
 <p id="evaluation-1"><a class="point-title" href="#evaluation-1">用户满意度评估</a> <span>满意度和反馈覆盖率一起展示。对主动评分和随机抽访分别统计，再从未评分用户中抽查潜在问题。</span></p>
 <p id="evaluation-2"><a class="point-title" href="#evaluation-2">任务完成率分析</a> <span>先固定任务范围与观察期，再按入口、版本和难度分组。排除重复提交后，把每项未完成任务归到首次流失阶段。</span></p>
@@ -118,7 +133,7 @@ comment_issue: 8
 
 模型故障时优先保留用户已经完成的工作。根据能力差异切换到备用模型、只读查询或人工接手。降级后明确告诉用户哪些步骤尚未完成。
 
-<h4 class="practice-heading">模型变更的实验方法</h4>
+<h3 id="model-practice" class="practice-heading">模型变更的实验方法</h3>
 <div class="point-list">
 <p id="model-1"><a class="point-title" href="#model-1">大模型版本升级</a> <span>在真实输入的脱敏副本上并行运行新旧模型，停用测试路径中的外部写入。先检查输出契约和拒答，再看质量收益。</span></p>
 <p id="model-2"><a class="point-title" href="#model-2">多模型效果对比</a> <span>所有候选先共享模板与预算，第二轮才允许单独调参。这样可以同时评估直接替换和深度适配的成本。</span></p>
@@ -149,7 +164,7 @@ comment_issue: 8
 
 对长期记忆做定期核查，区分用户明确保存的偏好、系统临时推断和一次性任务条件。每项记忆记录来源、更新时间和过期策略。用户纠正后同步更新相关缓存与摘要，避免下次会话又把错误信息写回来。
 
-<h4 class="practice-heading">沿数据链路定位问题</h4>
+<h3 id="knowledge-practice" class="practice-heading">沿数据链路定位问题</h3>
 <div class="point-list">
 <p id="knowledge-1"><a class="point-title" href="#knowledge-1">知识库内容更新</a> <span>给内容源指定维护人和更新期限，记录最后核对时间。高频问题对应的资料优先检查，缺失内容进入维护队列。</span></p>
 <p id="knowledge-2"><a class="point-title" href="#knowledge-2">过期知识清理</a> <span>在检索时排除过期版本，历史查询明确指定日期。清理缓存与派生索引后用原问题复查旧答案是否消失。</span></p>
@@ -179,7 +194,7 @@ comment_issue: 8
 
 优化工作流时，检查哪些步骤能安全并行、哪些审批可以合并展示。多智能体方案要定期和单 Agent 基准比较。一个角色如果只是重复上游的结论，可以先在离线回放中移除，观察质量和延迟，再决定是否调整线上结构。
 
-<h4 class="practice-heading">执行效率从哪里改起</h4>
+<h3 id="execution-practice" class="practice-heading">执行效率从哪里改起</h3>
 <div class="point-list">
 <p id="execution-1"><a class="point-title" href="#execution-1">工具调用策略优化</a> <span>检查最常误选的工具对，补充各自适用条件和反例。对不可改变状态的请求优先提供只读能力。</span></p>
 <p id="execution-2"><a class="point-title" href="#execution-2">任务规划能力优化</a> <span>标注计划中缺依赖、无关步骤与错误顺序。把前置条件和完成证据加入计划，再看重规划次数是否下降。</span></p>
@@ -223,7 +238,7 @@ assert (b / a - 1) * 100 == 5
 
 扩展到更多租户时，重新验证配额、数据隔离、权限委托和高峰容量。商业化评估还要观察不同客户群的单位服务成本、支持投入和持续使用情况。让产品迭代计划同时写明预期收益、验证周期和停止条件。
 
-<h4 class="practice-heading">怎样评估下一项投入</h4>
+<h3 id="product-practice" class="practice-heading">怎样评估下一项投入</h3>
 <div class="point-list">
 <p id="product-1"><a class="point-title" href="#product-1">用户需求收集与分析</a> <span>把反馈还原成用户想达到的结果，分清没有入口、缺少能力和已有能力执行失败。结合影响人数与失败代价排序。</span></p>
 <p id="product-2"><a class="point-title" href="#product-2">新业务场景接入</a> <span>新场景先定义支持范围、人工基线与成功凭据，复用已有只读能力试运行，再逐步增加执行权限。</span></p>
@@ -262,7 +277,7 @@ assert (b / a - 1) * 100 == 5
 
 一条改进记录至少关联原始问题、脱敏样本、负责模块、修复版本和回归结果。修复发布之后，回看受影响的那一类任务是否真的改善，并向反馈人说明处理结果。
 
-<h4 class="practice-heading">交付时要附上什么</h4>
+<h3 id="deliverables-practice" class="practice-heading">交付时要附上什么</h3>
 <div class="point-list">
 <p id="deliverables-1"><a class="point-title" href="#deliverables-1">Agent 运营监控平台</a> <span>能从业务指标下钻到版本、任务类型和脱敏轨迹。每张图标注更新时间、统计窗口和负责人。</span></p>
 <p id="deliverables-2"><a class="point-title" href="#deliverables-2">运行效果评估报告</a> <span>同时呈现总体指标、关键分组、样本量及失败案例，单独列出相对上一版本新增的退化。</span></p>
@@ -277,7 +292,7 @@ assert (b / a - 1) * 100 == 5
 
 随机选择一条最近的反馈，尝试独立完成一遍排查。找到对应任务和版本，复现失败，确认它已经进入评估集，再比较修复前后的结果。若中间任何一步只能靠开发者回忆，说明运行记录仍需要补充。
 
-<h4 class="practice-heading">如何逐项验证</h4>
+<h3 id="acceptance-practice" class="practice-heading">如何逐项验证</h3>
 <div class="point-list">
 <p id="acceptance-1"><a class="point-title" href="#acceptance-1">核心运行指标能够持续采集</a> <span>主动中断一次指标采集，再恢复服务，检查缺失区间是否被识别，不能把缺失值当成零错误。</span></p>
 <p id="acceptance-2"><a class="point-title" href="#acceptance-2">线上问题能够定位、复现和追踪</a> <span>随机抽取一条差评，沿脱敏任务记录还原触发条件，在隔离环境重现结果并找到对应修复记录。</span></p>

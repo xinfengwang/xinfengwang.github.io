@@ -1,5 +1,5 @@
 title: "Wang Xinfeng's Blog"
-description: "王新峰的技术博客。用六篇文章讲解 AI Agent 全栈开发，涵盖需求与架构、核心能力、知识库、工作流与多智能体、集成部署和运营优化。"
+description: "王新峰的技术博客。AI Agent 全栈开发六讲从架构设计写到检索、工具调用、部署与评测，另有案例练习、AI 开源周刊、面试笔记和个人项目。"
 url: "https://xinfengwang.github.io"
 baseurl: ""
 lang: zh-CN
@@ -17,31 +17,34 @@ profile:
 
 nav:
   - title: 首页
-    short: Tech
+    short: 首页
     url: /
   - title: Agent 开发
-    short: Series
+    short: Agent 六讲
     url: /agent-engineering/
+  - title: 案例练习
+    short: 练习
+    url: /practice/
   - title: AI 开源周刊
-    short: Weekly
+    short: 开源周刊
     url: /weekly/
   - title: 全部文章
-    short: Archive
+    short: 归档
     url: /archive/
-  - title: Tags
-    short: Tags
+  - title: 标签
+    short: 标签
     url: /tags/
   - title: 面试笔记
-    short: Notes
+    short: 面试笔记
     url: /interviews/
   - title: 项目
-    short: Projects
+    short: 项目
     url: /projects/
   - title: 个人经历
-    short: Experience
+    short: 经历
     url: /experience/
   - title: 关于我
-    short: About
+    short: 关于
     url: /about/
 
 exclude:

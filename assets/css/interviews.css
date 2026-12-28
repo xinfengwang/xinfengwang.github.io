@@ -138,3 +138,26 @@
 @media (max-width: 600px) {
   .interview-questions { padding-inline-start: 1.35rem; }
 }
+.section-main .interview-page { max-width:1200px }
+.review-controls,.question-tools { display:flex; align-items:center; flex-wrap:wrap; gap:5px 16px; margin-top:8px }
+.interview-page button { padding:7px 0; border:0; font:inherit; font-size:14px; cursor:pointer; color:var(--teal); background:transparent }
+.interview-page button:hover,.interview-question h3 a:hover { text-decoration:underline; text-underline-offset:4px }
+.interview-page button[aria-pressed=true] { font-weight:bold; text-decoration:underline; text-underline-offset:4px }
+.interview-page button:disabled { opacity:.55; cursor:default }
+.review-controls .interview-status { margin:0 0 0 auto }
+#review-note,.coding-setup { font-size:14px; color:var(--muted) }
+.coding-setup { margin:12px 0 0; overflow-wrap:anywhere }
+.coding-setup summary { color:var(--teal); cursor:pointer }
+.coding-setup pre { padding:14px; background:var(--soft); overflow:auto }
+.interview-question:target h3 { color:var(--teal) }
+.interview-question:target { background:color-mix(in srgb,var(--soft) 70%,transparent); outline:6px solid color-mix(in srgb,var(--soft) 70%,transparent) }
+.interview-question .question-tools { float:right; margin:8px 0 0 10px }
+.interview-question .question-tools button { font-size:13px }
+.interview-question:has(details[open]) .question-tools { margin-top:12px; margin-right:12px }
+.interview-question:has(details[open]) .interview-answer-body { clear:both }
+@media(max-width:420px) {
+ .interview-question .question-tools { gap:10px }
+ .interview-question:has(details[open]) .question-tools { margin-right:4px }
+ .interview-question .interview-answer[open] summary { padding-inline:7px }
+ .interview-page .interview-status { margin-left:0 }
+}

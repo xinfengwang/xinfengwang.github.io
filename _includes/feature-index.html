@@ -5,14 +5,14 @@
     {% assign story = site.posts | where: 'url', address | first %}
     <article class="chapter-preview">
       {% for anchor in story.legacy_sections %}<span id="{{ anchor }}"></span>{% endfor %}
-      <a class="chapter-link" href="{{ story.url | relative_url }}" aria-labelledby="chapter-{{ forloop.index }}">
+      <a class="chapter-link" href="{{ story.url | relative_url }}">
         <h2 id="chapter-{{ forloop.index }}">{{ story.title | split: '｜' | first | escape }}<span class="title-divider">｜</span><span class="stage-name">{{ story.stage | escape }}</span></h2>
         <p lang="en">{{ story.subtitle | escape }}</p>
         <p class="chapter-description">{{ story.description | escape }}</p>
       </a>
       <footer class="chapter-credit">
-        <span>Posted by <a href="{{ '/about/' | relative_url }}" rel="author">王新峰</a></span>
-        <time lang="en" datetime="{{ story.date | date_to_xmlschema }}">{{ story.date | date: "%B %-d, %Y" }}</time>
+        <span><a href="{{ '/about/' | relative_url }}" rel="author">王新峰</a></span>
+        <time datetime="{{ story.updated | default: story.date | date_to_xmlschema }}">{% if story.updated %}更新于 {% endif %}{{ story.updated | default: story.date | date: "%Y-%m-%d" }}</time>
         <span>阅读{% include reading-time.html body=story.content compact=true %}</span>
         <a class="comment-link" href="{{ story.url | relative_url }}#comments" aria-label="评论《{{ story.stage | escape }}》">评论</a>
         <button type="button" data-copy-article="{{ story.url | absolute_url }}" hidden>分享</button>

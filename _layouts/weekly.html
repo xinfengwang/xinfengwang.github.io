@@ -6,7 +6,21 @@ layout: default
     <p class="weekly-label"><a href="{{ '/weekly/' | relative_url }}">← AI 开源周刊</a>　/　{% include weekly-number.html edition=page %}{% unless page.recap %}　·　{{ page.published_on | date: "%Y.%m.%d" }}{% endunless %}</p>
     <h1>{{ page.title | escape }}</h1>
   </header>
+  <nav class="issue-directory" aria-label="本期项目">
+    {% for project in page.projects %}<a href="#p{{ forloop.index }}">{{ project.repo | split: '/' | last | escape }}</a>{% endfor %}
+    {% assign exercise = site.data.weekly_exercises | where: 'issue', page.issue | first %}
+    {% if exercise %}<a href="#exercise">本期练习 ↓</a>{% endif %}
+  </nav>
   {% include weekly-projects.html edition=page %}
+  {% if exercise %}
+    <section id="exercise">
+      <p class="weekly-label">本期练习</p>
+      <h2>{{ exercise.title }}</h2>
+      <p>{{ exercise.task }}</p>
+      <details><summary>怎么检查结果？</summary><p>{{ exercise.check }}</p></details>
+      <a href="{{ exercise.url | relative_url }}">继续读 · {{ exercise.reading }} →</a>
+    </section>
+  {% endif %}
   <nav class="weekly-nav" aria-label="更多项目">
     <a href="{{ '/weekly/projects/' | relative_url }}">按类找项目 →</a>
     <a href="{{ '/weekly/' | relative_url }}#issues">浏览全部周刊 →</a>

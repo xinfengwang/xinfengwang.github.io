@@ -11,10 +11,28 @@ permalink: /interviews/
 <article class="wide-page interview-page" data-interview-bank>
   <header class="interview-header">
     <div class="interview-filter" hidden>
-      <label for="interview-search">搜索题目</label>
+      <label for="interview-search">搜索题目、题干与解答</label>
       <input id="interview-search" type="search" placeholder="例如滑动窗口、LoRA、LC146" autocomplete="off">
-      <p class="interview-status" role="status"></p>
+      <div class="review-controls">
+        <button type="button" id="review-only" aria-pressed="false">待复习</button>
+        <button type="button" id="review-pick">随机一题</button>
+        <button type="button" id="review-reset" hidden>清除筛选</button>
+        <p class="interview-status" role="status"></p>
+      </div>
+      <small id="review-note">复习标记只保存在当前浏览器。</small>
     </div>
+    <details class="coding-setup">
+      <summary>怎样运行 Python 示例？</summary>
+      <p>复制代码后自行传入题目中的参数。链表与二叉树题沿用在线判题平台的节点定义，在本地运行时可把下面两段放在解法前面。</p>
+      <pre><code>class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val, self.next = val, next
+
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val, self.left, self.right = val, left, right</code></pre>
+      <p>例如，复制「反转链表」的解法后执行 <code>assert reverseList(ListNode(1, ListNode(2))).val == 2</code>，没有报错就表示这条断言通过。</p>
+    </details>
   </header>
   <aside class="interview-sidebar" aria-label="面试笔记导航">
     <details class="interview-outline" open>
@@ -38,6 +56,12 @@ permalink: /interviews/
       </nav>
     </details>
   </aside>
+  <template id="question-actions">
+    <div class="question-tools" role="group">
+      <button type="button" class="review-save" aria-pressed="false">加入复习</button>
+      <button type="button" class="copy-solution">复制代码</button>
+    </div>
+  </template>
   <div class="interview-content">
     {% for group in groups %}
       <section class="interview-section" id="{{ group.id }}" aria-labelledby="{{ group.id }}-heading" tabindex="-1">
@@ -45,16 +69,18 @@ permalink: /interviews/
         <ol class="interview-questions">
           {% for question in group.questions %}
             <li class="interview-question" id="{{ question.id }}" value="{{ forloop.index }}"{% if question.keywords %} data-keywords="{{ question.keywords | escape }}"{% endif %}>
-              <h3>{{ question.title | escape }}</h3>
-              {% if question.prompt %}<p class="interview-prompt">{{ question.prompt | escape }}</p>{% endif %}
+              <h3 id="{{ question.id }}-title"><a href="#{{ question.id }}">{{ question.title | escape }}</a></h3>
+              {%- if question.prompt %}<p class="interview-prompt">{{ question.prompt | escape }}</p>{% endif -%}
               <details class="interview-answer">
                 <summary>参考答案</summary>
                 <div class="interview-answer-body">
-                  {% for part in question.answer %}
+                  {%- for part in question.answer -%}
                     <p>{% if part.label %}<strong>{{ part.label | escape }}</strong> {% endif %}{{ part.text | escape }}</p>
-                  {% endfor %}
+                  {%- endfor -%}
                   {% if question.code %}<pre><code>{{ question.code | escape }}</code></pre>{% endif %}
-                  {% if question.complexity %}<p><strong>复杂度</strong> {{ question.complexity | escape }}</p>{% endif %}
+                  {%- if question.reading %}<p><a class="text-link" href="{{ question.reading | relative_url }}">回看六讲中的例子 →</a></p>{% endif %}
+                  {%- if question.source %}<p><a class="text-link" href="{{ question.source[1] | escape }}" target="_blank" rel="noreferrer">{{ question.source[0] | escape }} ↗</a></p>{% endif %}
+                  {%- if question.complexity %}<p><strong>复杂度</strong> {{ question.complexity | escape }}</p>{% endif %}
                 </div>
               </details>
             </li>
@@ -64,4 +90,4 @@ permalink: /interviews/
     {% endfor %}
   </div>
 </article>
-<script src="{{ '/assets/js/interviews.js' | relative_url }}?v=notes-2" defer></script>
+<script src="{{ '/assets/js/interviews.js' | relative_url }}?v=20261228" defer></script>

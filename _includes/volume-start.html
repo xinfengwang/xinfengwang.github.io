@@ -4,6 +4,9 @@
     {% include volume-end.html %}
   </details>
   <div class="volume-neighbours">
+    <a href="#report-case">本讲案例 ↓</a>
+    {% if page.retrieval_demo %}<a href="#retrieval-demo">检索实验 ↓</a>{% endif %}
+    <a href="{{ '/practice/#step-' | append: volume_position | relative_url }}">做一道练习 →</a>
     {% for address in volume.articles %}
       {% assign idx = forloop.index | plus: 1 %}
       {% if idx == volume_position or forloop.index == following %}

@@ -1,0 +1,47 @@
+---
+layout: default
+title: 周报助手的六个工程决策
+permalink: /practice/
+description: 从生成私有草稿到处理通知超时，用六道情境题练习工具授权、证据检索、幂等重试、断线恢复和指标计算。
+---
+<article class="casebook">
+  <header>
+    <a class="text-link" href="{{ '/agent-engineering/' | relative_url }}">← Agent 开发六讲</a>
+    <h1>{{ page.title }}</h1>
+    <p>一份周报从草稿走到项目群，中途换了附件、丢了回执，又遇到断线。每一步，你会让助手怎么做？</p>
+    <p class="muted">教学案例，所有数据均为示例。<span id="case-storage">选择只在本页生效。</span></p>
+  </header>
+  <nav class="case-steps" aria-label="选择练习">
+    {% for step in site.data.report_case %}
+      <a href="#step-{{ forloop.index }}"><small>0{{ forloop.index }}</small> {{ step.label }}</a>
+    {% endfor %}
+  </nav>
+  <div class="case-list">
+    {% for step in site.data.report_case %}
+    <section id="step-{{ forloop.index }}" tabindex="-1" aria-labelledby="question-{{ forloop.index }}">
+      <h2 id="question-{{ forloop.index }}">{{ step.title }}</h2>
+      <p>{{ step.prompt }}</p>
+      <div class="case-options" role="group" aria-label="选择处理方式">
+        {% for option in step.options %}
+        <details {% if step.correct == forloop.index0 %}data-correct{% endif %}>
+          <summary>{{ option[0] }}</summary>
+          <p><strong>{% if step.correct == forloop.index0 %}判断正确。{% else %}再想一步。{% endif %}</strong>{{ option[1] }}</p>
+        </details>
+        {% endfor %}
+      </div>
+      <div class="case-feedback" role="status"></div>
+      <div class="case-actions">
+        <a href="{{ step.article | relative_url }}">回看第 {{ forloop.index }} 讲案例</a>
+        <a href="{{ step.href }}" rel="noreferrer" target="_blank">{{ step.source }} ↗</a>
+        {% unless forloop.last %}<a class="button primary" href="#step-{{ forloop.index | plus: 1 }}">下一题 →</a>{% endunless %}
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+  <footer hidden>
+    <p role="status"></p>
+    <a href="#step-1">回到第一题</a>
+    <button type="button" class="button">重新练习</button>
+  </footer>
+</article>
+<script defer src="{{ '/assets/js/practice.js' | relative_url }}"></script>

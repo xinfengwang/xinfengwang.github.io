@@ -1,0 +1,28 @@
+.finder { max-width:840px; margin:54px auto 84px; min-height:55vh; overflow-wrap:anywhere }
+.finder h1 { font-size:clamp(26px,3vw,38px); margin:0 0 24px; line-height:1.25 }
+.finder form { display:flex; gap:12px }
+.finder input { min-width:0; font:inherit; padding:12px 16px; background:var(--soft) }
+.finder button { font:inherit; cursor:pointer; white-space:nowrap }
+.finder form button { padding-inline:22px }
+.search-scopes,.search-start div { display:flex; flex-wrap:wrap; gap:4px 20px; font-size:14px; margin:16px 0 0 }
+.search-scopes { border-bottom:1px solid var(--line) }
+.search-scopes button { color:var(--muted); background:none; border:0; padding:8px 0; border-bottom:2px solid transparent }
+.search-scopes button[aria-pressed=true],.search-scopes button:hover { color:var(--teal); border-color:currentColor }
+.search-start h2 { margin:36px 0 12px; font-size:18px }
+.search-start a { padding:7px 0; font-size:16px; color:var(--teal) }
+.finder a:hover { text-decoration:underline; text-underline-offset:4px }
+.finder #search-status { color:var(--muted); font-size:14px; margin:18px 0 4px }
+.finder article { padding:18px 0 22px; border-bottom:1px solid var(--line) }
+.finder article h2 { margin:4px 0; font-size:20px; line-height:1.55 }
+.finder article small { color:var(--teal); font-weight:600 }
+.finder article p { margin:6px 0 0; font-size:15px; color:var(--muted) }
+.finder mark { background:#ffecb1; color:#362704; border-radius:2px }
+.finder #more-hits { margin-top:24px; width:100% }
+@media(max-width:600px) {
+ .finder { margin:28px auto 52px }
+ .finder form { gap:8px }
+ .finder input { padding:10px }
+ .finder form button { padding-inline:16px }
+ .finder article h2 { font-size:18px }
+ .search-scopes { gap:0 16px }
+}

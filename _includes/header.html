@@ -8,14 +8,16 @@
 {% endfor %}
 <header class="site-header">
   <div class="nav-shell">
-    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
-    <button type="button" class="nav-disclosure" hidden aria-expanded="false" aria-controls="site-menu">菜单 ☰</button>
+    <a class="brand" href="{{ '/' | relative_url }}"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" stroke="currentColor" stroke-width="1.6"/><path d="M6 10l5.3 13L16 12l4.7 11L26 10" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>Wang Xinfeng</a>
+    <div class="nav-actions">
+      <a class="search-link" href="{{ '/search/' | relative_url }}" aria-label="站内搜索（Ctrl 或 Command 加 K）"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题" hidden>◐</button>
+    </div>
+    <button type="button" class="nav-disclosure" hidden aria-expanded="false" aria-controls="site-menu" aria-label="导航菜单"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
     <nav id="site-menu" class="main-nav" aria-label="主导航">
       {% for item in site.nav %}
       <a href="{{ item.url | relative_url }}" title="{{ item.title | escape }}" {% if page.url == item.url %}class="active" aria-current="page"{% elsif item.url == "/weekly/" and page.url contains "/weekly/" %}class="active" aria-current="location"{% elsif item.url == "/" and page.url == "/tech/" %}class="active" aria-current="page"{% elsif item.url == "/agent-engineering/" %}{% if volume or page.engineering_topic or page.series_key %}class="active" aria-current="location"{% endif %}{% endif %}>{{ item.short }}</a>
       {% endfor %}
-      <a class="search-link" href="{{ '/search/' | relative_url }}" aria-label="站内搜索（Ctrl 或 Command 加 K）"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">◐</button>
     </nav>
   </div>
   <script>

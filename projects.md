@@ -20,7 +20,7 @@ description: "王新峰的 GitHub 公开项目，涵盖交互原型、三维场�
   {% if project.id == 'comfort-system' %}<div id="more-projects"></div>{% endif %}
   <article class="project-showcase" id="{{ project.id }}">
     <div class="project-copy">
-      <span class="project-kicker">{{ project.group }}</span>
+      <span class="project-kicker">{{ project.group }} · {{ project.status }}</span>
       <h2><a href="{{ repo }}" target="_blank" rel="noreferrer">{{ project.name }}</a></h2>
       <p>{{ project.summary }}</p>
       <p>{{ project.story }}</p>
@@ -39,6 +39,7 @@ description: "王新峰的 GitHub 公开项目，涵盖交互原型、三维场�
         {% endfor %}
       </details>
       {% endif %}
+      {% if project.related %}<p class="project-lesson"><a class="text-link" href="{{ project.related | relative_url }}">{{ project.lesson }} →</a></p>{% endif %}
     </div>
     <figure>
       {% assign preview = '/assets/img/projects/' | append: project.image | relative_url %}
@@ -56,7 +57,7 @@ description: "王新峰的 GitHub 公开项目，涵盖交互原型、三维场�
       <figcaption>{{ project.caption }}</figcaption>
       {% else %}
       <a href="{{ project.links.first.url }}" target="_blank" rel="noreferrer" aria-label="{{ project.name }} · {{ project.links.first.label }}">
-        <img src="{{ preview }}" width="{{ project.width }}" height="{{ project.height }}" alt="{{ project.alt }}" {% unless forloop.first %}loading="lazy"{% endunless %}>
+        <img decoding="async" src="{{ preview }}" width="{{ project.width }}" height="{{ project.height }}" alt="{{ project.alt }}" {% unless forloop.first %}loading="lazy"{% endunless %}>
       </a>
       {% endif %}
     </figure>

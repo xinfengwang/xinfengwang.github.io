@@ -1,0 +1,93 @@
+---
+layout: null
+---
+{% include_relative main.css %}
+{% include_relative features.css %}
+{% include_relative editorial.css %}
+{% include_relative reader.css %}
+{% include_relative reading-tools.css %}
+{% include_relative journal.css %}
+{% include_relative tag-index.css %}
+
+/* Shared navigation and controls */
+:root:not([data-theme=dark]) .blog-page { --ink:#1a2d3d; --teal:#006e79; --muted:#526272; --line:#dfe6e9; --soft:#f2f7f8 }
+.blog-page .nav-shell { width:min(1160px,90%); padding-inline:0; height:68px; gap:18px }
+.blog-page .brand { display:inline-flex; align-items:center; gap:10px; font-size:20px; font-weight:700; letter-spacing:-.5px; white-space:nowrap }
+.blog-page .site-header .main-nav { margin-left:auto; gap:clamp(16px,1.9vw,30px); max-width:none }
+.blog-page .site-header .main-nav a { font:600 15px/1.6 var(--heading-font); text-transform:none; letter-spacing:0; white-space:nowrap; padding:8px 0 }
+.blog-page .site-header .main-nav a[aria-current] { text-underline-offset:8px }
+.nav-actions { order:2; display:flex; align-items:center; gap:1px }
+.nav-actions :is(a,button),.blog-page .site-header .nav-disclosure:not([hidden]) { width:40px; height:40px; align-items:center; justify-content:center; border:none; background:none; color:inherit; padding:0; border-radius:50%; cursor:pointer }
+.nav-actions :is(a,button) { display:inline-flex; font-size:21px }
+.nav-actions :is(a,button):hover,.site-header .nav-disclosure:hover { background:color-mix(in srgb,currentColor 12%,transparent) }
+body.reading-page .site-header { background:var(--bg) }
+body.banner-page .site-header { background:linear-gradient(#0318274d,transparent) }
+.blog-page .site-header .brand:hover { color:inherit }
+.blog-page .site-footer { max-width:1208px; font-size:13px; gap:12px; flex-wrap:wrap }
+.blog-page .site-footer div+div { line-height:2.2 }
+.blog-page :focus-visible { outline:3px solid var(--teal); outline-offset:3px }
+.banner-page .site-header :focus-visible,.front-cover :focus-visible { outline-color:currentColor }
+.blog-page .photo-banner { min-height:clamp(240px,20vw,325px); padding-top:76px }
+.blog-page .blog-banner h1 { font-size:clamp(32px,4vw,58px) }
+.blog-page .journal-columns { max-width:1200px; width:90%; gap:6%; grid-template-columns:minmax(0,1fr) 265px }
+.blog-page .journal-columns .chapter-description,.archive-page .archive-entry>p { font-style:normal; line-height:1.85 }
+.blog-page .chapter-credit { font:14px/1.7 var(--heading-font); margin-top:12px }
+.blog-page .chapter-credit :is(button,.comment-link,span:last-of-type) { font:inherit }
+.blog-page .chapter-credit a,.blog-page .chapter-credit button { color:var(--teal) }
+.blog-page .timeline p { color:var(--muted) }
+.blog-page .journal-columns .chapter-preview h2 { font-size:clamp(21px,2vw,26px) }
+.blog-page .chapter-preview p[lang] { font-size:16px; font-weight:400; margin-top:2px }
+.journal-columns .front-practice-link { color:var(--teal); font-weight:600; display:inline-block; margin:0 0 10px }
+.blog-page .front-course .reading-badge { font-weight:500; font-size:12px }
+@media(min-width:971px) and (max-width:1100px) {
+  .blog-page .site-header .main-nav { gap:13px }
+  .blog-page .site-header .main-nav a { font-size:14px }
+  .blog-page .nav-shell { gap:10px; width:96% }
+}
+@media(max-width:970px) {
+  .blog-page .nav-shell { width:100%; height:auto; gap:0; padding:8px 12px 8px 18px }
+  .blog-page .brand { font-size:18px; gap:7px }
+  .blog-page .brand svg { width:26px }
+  .nav-actions { order:0; margin-left:auto }
+  .blog-page .site-header .nav-disclosure:not([hidden]) { display:inline-flex }
+  .blog-page .site-header .main-nav { gap:2px 8px; padding:12px; margin-top:6px; grid-template-columns:repeat(5,minmax(0,1fr)) }
+  .blog-page .site-header .main-nav a { padding:10px 0; font-size:14px; color:var(--ink) }
+  .blog-page .journal-columns { grid-template-columns:minmax(0,1fr); gap:36px; width:calc(100% - 40px) }
+  .blog-page .photo-banner { min-height:220px }
+}
+@media(max-width:600px) {
+  .blog-page .site-header .main-nav { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .blog-page .nav-shell { padding-inline:14px 7px }
+  .blog-page .journal-columns { width:calc(100% - 36px); padding-top:22px }
+  .blog-page .photo-banner { min-height:197px; padding-block:68px 32px }
+  .blog-page .blog-banner h1 { font-size:clamp(26px,7vw,36px) }
+  .blog-page .blog-banner p { font-size:14px; text-wrap:balance }
+  .blog-page .chapter-credit { font-size:13px; gap:4px 9px }
+  .blog-page .chapter-credit time::before { display:none }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto }
+  .blog-page * { transition:none!important }
+}
+
+.knowledge-page { max-width:780px; padding-top:38px }
+.knowledge-page .guide-intro { font-size:18px }
+.knowledge-page ol,.knowledge-page ul { padding-left:1.45em }
+.knowledge-page li { margin-bottom:10px }
+.knowledge-page summary { font-weight:600; cursor:pointer; color:var(--teal); padding:14px 0 }
+.knowledge-page details { border-block-start:1px solid var(--line) }
+.knowledge-page pre { background:var(--soft); overflow:auto; padding:14px; border-radius:5px }
+.knowledge-page code { font-size:.94em; overflow-wrap:anywhere }
+.knowledge-page h2 { margin-top:36px }
+.knowledge-page a { font-weight:550 }
+.about-jumps { margin-bottom:30px }
+@media(max-width:680px) {
+ .knowledge-page h1 { font-size:29px }
+ .knowledge-page h2 { font-size:22px }
+ .knowledge-page .guide-intro { font-size:16px }
+ .blog-page .timeline-item { gap:8px }
+ .blog-page .narrow-page { overflow-wrap:anywhere }
+}
+
+.blog-page { --bay-image:url('../img/shenzhen-bay.webp') }
+@media(max-width:680px) { .blog-page { --bay-image:url('../img/shenzhen-bay-mobile.webp') } }

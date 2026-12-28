@@ -1,4 +1,81 @@
 ---
 layout: default
 ---
-{% include journal-list.html heading=site.title subtitle="王新峰的技术博客 · AI Agent 全栈开发六讲" %}
+{% assign course = site.data.collections_guide | first %}
+{% assign latest = site.pages | where: 'layout', 'weekly' | sort: 'issue' | last %}
+<header class="front-cover">
+  <div class="front-width">
+    <h1>王新峰的技术博客</h1>
+    <p>记录 AI Agent 的设计、开发与评测，<span>也写开源项目和工程实践。</span></p>
+    <nav aria-label="开始阅读">
+      <a href="{{ course.articles.first | relative_url }}">从第一讲开始 <span>→</span></a>
+      <a href="{{ '/reading-guide/' | relative_url }}">阅读指南</a>
+    </nav>
+  </div>
+  <a class="photo-credit" href="https://unsplash.com/photos/a-group-of-people-walking-down-a-street-next-to-a-body-of-water-3v4NnM-lwWc" rel="noreferrer">深圳湾公园 · Cai Fang / Unsplash</a>
+</header>
+<div class="front-width front-content" id="agent-knowledge-map">
+  <span id="start"></span><span id="essays"></span>
+  <section class="reading-return" data-reading-return hidden aria-label="继续阅读"></section>
+  <div class="front-grid">
+    <section class="front-course" id="{{ course.id }}">
+      {% for anchor in course.anchors %}<span id="{{ anchor }}"></span>{% endfor %}
+      <div class="front-title"><h2>AI Agent 全栈开发六讲</h2><a href="{{ '/agent-engineering/' | relative_url }}">系列目录 →</a></div>
+      {% for address in course.articles %}
+        {% assign story = site.posts | where: 'url', address | first %}
+        {% assign example = site.data.report_case[forloop.index0] %}
+        <article class="front-chapter">
+          {% for anchor in story.legacy_sections %}<span id="{{ anchor }}"></span>{% endfor %}
+          <span class="chapter-number">0{{ forloop.index }}</span>
+          <div>
+            <h3><a class="chapter-link" href="{{ address | relative_url }}">{{ story.stage }}</a></h3>
+            <a class="front-question" href="{{ example.article | relative_url }}">{{ example.title }}</a>
+            {% if story.retrieval_demo %}<a class="front-demo" href="{{ story.url | relative_url }}#retrieval-demo">检索实验 →</a>{% endif %}
+          </div>
+          <small>{% include reading-time.html body=story.content compact=true %}</small>
+        </article>
+      {% endfor %}
+      <div class="front-more"><a href="{{ '/archive/' | relative_url }}">文章归档</a><a href="{{ '/tags/' | relative_url }}">按标签浏览</a><a href="{{ '/library/' | relative_url }}">我的书架</a></div>
+    </section>
+    <aside class="front-notes">
+      {% if latest %}
+      <section>
+        <div class="front-title"><h2>AI 开源周刊</h2><a href="{{ '/weekly/' | relative_url }}">往期 →</a></div>
+        <div class="front-edition">
+          <small>{% include weekly-number.html edition=latest %}　·　{{ latest.published_on | date: "%Y.%m.%d" }}</small>
+          <h3><a href="{{ latest.url | relative_url }}">{{ latest.title | escape }}</a></h3>
+          <p>{{ latest.description | escape }}</p>
+          <ul>
+            {% for project in latest.projects limit:3 %}
+              <li><a href="{{ latest.url | relative_url }}#p{{ forloop.index }}">{{ project.repo | split: '/' | last | escape }} <span>{{ project.area | escape }}</span></a></li>
+            {% endfor %}
+          </ul>
+          <a class="text-link" href="{{ '/weekly/projects/' | relative_url }}">浏览周刊项目库 →</a>
+        </div>
+      </section>
+      {% endif %}
+      <section class="front-practice">
+        <small>案例练习 · {{ site.data.report_case.size }} 题</small>
+        <h3><a href="{{ '/practice/' | relative_url }}">报告发出后超时了，能直接重试吗？</a></h3>
+        <p>跟着一份周报，练习权限判断、证据检索、失败恢复和效果评估。</p>
+        <a class="text-link" href="{{ '/practice/' | relative_url }}">开始练习 →</a>
+      </section>
+      <div class="front-more"><a href="{{ '/interviews/' | relative_url }}#agent-harness">Agent 面试题</a><a href="{{ '/interviews/' | relative_url }}#windows">算法自测</a></div>
+    </aside>
+  </div>
+  <section id="selected-projects">
+    <div class="front-title"><h2>项目实践</h2><a href="{{ '/projects/' | relative_url }}">全部项目 →</a></div>
+    <div class="front-projects">
+      {% assign picks = 'gui-knowledge,smart-home,reprolab' | split: ',' %}
+      {% for pick in picks %}
+        {% assign project = site.data.projects | where: 'id', pick | first %}
+        <a href="{{ '/projects/#' | append: project.id | relative_url }}">
+          {% assign thumbnail = project.thumbnail | default: project.image %}
+          <img src="{{ '/assets/img/projects/' | append: thumbnail | relative_url }}" width="{{ project.width }}" height="{{ project.height }}" alt="{{ project.alt | escape }}" loading="lazy" decoding="async">
+          <h3>{{ project.name }}</h3>
+          <p>{{ project.summary }}</p>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+</div>

@@ -15,8 +15,8 @@
   });
   let selected;
   function render() {
-    const term = normalize(search.value);
-    const matches = rows.filter(row => row.text.includes(term));
+    const terms = search.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+    const matches = rows.filter(row => terms.every(term => row.text.includes(term)));
     const id = selected.dataset.category;
     for (const button of buttons) {
       const key = button.dataset.category;
@@ -37,7 +37,7 @@
     status.textContent = visible.size || !empty.hidden
       ? '共 '+visible.size+' 个项目　'+(selected.dataset.hint || '')
       : '没有匹配的项目，试试其他关键词或分类。';
-    reset.hidden = id === 'all' && !term && order.value === 'recent';
+    reset.hidden = id === 'all' && !terms.length && order.value === 'recent';
   }
   function restore() {
     const params = new URLSearchParams(location.search);

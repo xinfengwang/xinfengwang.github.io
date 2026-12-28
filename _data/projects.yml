@@ -8,12 +8,12 @@
   story: 杂志审校示例支持在正文中定位和处理批注。旅行预订示例展示了从选择路线、核算费用到提交和取消订单的完整流程。
   links:
     - label: 杂志审校
-      url: /hifi-html/examples/proof.html
+      url: https://xinfengwang.github.io/hifi-html/examples/proof.html
     - label: 旅行预订
-      url: /hifi-html/examples/roam.html
+      url: https://xinfengwang.github.io/hifi-html/examples/roam.html
     - label: 更多示例
-      url: /hifi-html/start.html
-  image: proof.png
+      url: https://xinfengwang.github.io/hifi-html/start.html
+  image: proof.webp
   width: 1440
   height: 900
   alt: 《山野志》的跨页校样，右侧列出了编辑对正文的修改意见
@@ -39,6 +39,8 @@
 - id: reprolab
   name: ReproLab · 科研工作台
   short: ReproLab
+  related: /agent-engineering/operations/#evaluation
+  lesson: 比较两次实验，怎样确定样本和分母
   group: 科研工具
   status: 源码与运行文档
   repo: reprolab
@@ -56,7 +58,8 @@
       path: backend/app/services/lineage/hashing.py
     - label: 复现与比较
       path: backend/app/services/lineage/reproduce.py
-  image: reprolab.png
+  image: reprolab.webp
+  thumbnail: reprolab-800.webp
   width: 1265
   height: 712
   alt: ReproLab 科研工作台首页
@@ -64,11 +67,13 @@
 - id: smart-home
   name: Smart Home · 智能家居
   short: 智能家居
+  related: /agent-engineering/orchestration/#agents
+  lesson: 怎样判断一个任务要不要拆给多个角色
   group: 多智能体
   status: 源码与仿真场景
   repo: smart-home-multi-agent
   summary: Smart Home 是面向居家照护的多智能体系统，采用 LangGraph 协调环境监测、趋势预测、方案校验与设备控制。
-  story: 在空调控制仿真中，系统根据传感器读数预测室温变化，制定调节方案。若方案未通过校验，决策模块会根据反馈调整方案。
+  story: 空调控制仿真根据房间是否有人选择流程。有人时先预测室温变化，无人时直接制定节能方案。两条路径都要通过校验，未通过的方案会退回调整。
   links:
     - label: 仿真演示
       url: https://raw.githubusercontent.com/xinfengwang/smart-home-multi-agent/main/docs/showcase/showcase-demo.gif
@@ -81,7 +86,8 @@
       path: agent_engine/agents/supervisor.py
     - label: 设备接口
       path: agent_engine/tools/ha_bridge.py
-  image: smart-home.png
+  image: smart-home.webp
+  thumbnail: smart-home-800.webp
   width: 1400
   height: 880
   alt: 智能家居控制台中的环境监测和设备状态
@@ -89,6 +95,8 @@
 - id: gui-knowledge
   name: 手机操作知识库
   short: 手机操作知识库
+  related: /agent-engineering/agent-context/#rag
+  lesson: 对照检索演示理解混合召回
   group: GUI Agent
   status: 设计文档与交互快照
   repo: vivo-gui-instruction-agent
@@ -99,7 +107,8 @@
       url: https://github.com/xinfengwang/vivo-gui-instruction-agent/blob/main/docs/knowledge-pipeline.md
   detail: 数据规模与公开范围
   note: 公开快照包含 5,285 个操作节点和 37,166 条基础指令。仓库提供设计文档和可交互的数据快照，未公开原始截图、完整采集源码及自动执行评测结果。
-  image: gui.png
+  image: gui.webp
+  thumbnail: gui-800.webp
   width: 1440
   height: 1100
   alt: 手机操作知识库的应用列表与指令统计
@@ -119,7 +128,7 @@
       url: https://github.com/xinfengwang/SmartHome-Comfort-System/blob/main/E-居演示.pptx
     - label: 舒适度算法
       url: https://github.com/xinfengwang/SmartHome-Comfort-System#核心算法
-  image: comfort.png
+  image: comfort.webp
   width: 1920
   height: 1020
   video: comfort.mp4
@@ -148,6 +157,8 @@
 - id: coding-notes
   name: 华为算法面试速记
   short: 算法笔记
+  related: /interviews/#windows
+  lesson: 练习双指针与滑动窗口
   group: 面试笔记
   status: 分类索引与题图
   repo: huawei-coding-interview
@@ -169,14 +180,14 @@
   group: 网站开发
   status: 网站源码
   repo: xinfengwang.github.io
-  summary: 本站使用 Jekyll 构建，通过 GitHub Pages 发布。博客围绕 AI Agent 全栈开发组织系列文章，同时收录面试笔记和项目案例。
+  summary: 本站使用 Jekyll 构建，通过 GitHub Pages 发布。博客围绕 AI Agent 全栈开发组织系列文章，同时收录面试笔记、开源周刊和项目案例。
   story: 仓库包含文章源文件和页面模板，以及站内搜索、离线阅读和项目展示功能的实现。
   links:
     - label: 博客首页
       url: /
     - label: Agent 开发系列
       url: /agent-engineering/
-  image: blog.png
+  image: blog.webp
   width: 1440
-  height: 900
+  height: 960
   alt: 技术博客首页与 AI Agent 全栈开发系列文章目录

@@ -5,10 +5,10 @@ permalink: /sitemap.xml
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   {% for page in site.pages %}
-    {% unless page.redirect_to or page.url contains '/assets/' or page.url == '/feed.xml' or page.url == '/sitemap.xml' or page.url == '/404.html' %}
+    {% unless page.redirect_to or page.noindex or page.url == '/tech/' or page.url == '/search/' or page.url == '/offline/' or page.url == '/library/' or page.url == '/stats/' or page.url contains '/assets/' or page.url == '/feed.xml' or page.url == '/sitemap.xml' or page.url == '/404.html' %}
   <url>
     <loc>{{ page.url | absolute_url }}</loc>
-    {% if page.date %}<lastmod>{{ page.date | date_to_xmlschema }}</lastmod>{% endif %}
+    {% if page.published_on or page.date %}<lastmod>{{ page.published_on | default: page.date | date_to_xmlschema }}</lastmod>{% endif %}
   </url>
     {% endunless %}
   {% endfor %}

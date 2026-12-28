@@ -34,7 +34,7 @@ body.banner-page .site-header {
 }
 .photo-banner {
   min-height:clamp(340px,27.2vw,430px);
-  background:linear-gradient(#0c18257d,#0b132076),url('../img/shenzhen-bay.jpg') center 63% / cover
+  background:linear-gradient(#0c18257d,#0b132076),var(--bay-image) center 63% / cover
 }
 .blog-banner p { font-size:18px; font-weight:350; margin:7px 0 0; color:white; line-height:1.65; text-shadow:0 1px 4px #162536 }
 .photo-credit { position:absolute; right:14px; bottom:9px; font-size:11px; color:#fff; text-shadow:0 1px 4px #000 }

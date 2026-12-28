@@ -5,6 +5,7 @@ stage: "系统集成、测试与部署"
 subtitle: "System Integration, Testing and Deployment"
 description: "把模型、知识库、工具和工作流接入同一套应用。沿着前后端接口、服务集成、效果评估、安全控制、部署发布和可观测性六个方面，检查系统能否稳定交付、回滚和恢复。"
 permalink: /agent-engineering/evaluation-deployment/
+updated: "2026-12-28"
 date: 2026-12-13 09:02:00 +0800
 legacy_sections: [verification, release, reliability]
 category: Tech
@@ -64,7 +65,17 @@ else:
 
 这里假设同一条流只属于一个任务，并且每次变更都有连续序号。实际客户端还要验证任务标识，避免切换会话后把旧连接的事件写进新窗口。
 
-<h4 class="practice-heading">从界面操作到接口响应</h4>
+<h3 id="report-case">断线后，页面为什么显示了两次成功？</h3>
+
+周报 R17 已经生成，原投递 A 超时，用户另行确认了补发 B。页面断线前收到任务事件 41，重连后先收到 43，又收到了重复的 41。直接按到达顺序刷新“发送成功”横幅，用户就分不清哪一条投递得到了确认。
+
+1. 任务流按连续序号发事件。发现缺少 42 时，暂停应用增量，获取包含版本号和各次投递状态的快照。
+2. 假设快照版本是 43，里面 A 为待核对，B 为已受理。丢弃排队中不高于 43 的事件，从 44 继续。若仍有缺口，继续补齐后再显示最新状态。
+3. 事件 44 是 A 的迟到回执。只更新 A，保留 B 的状态。两次都受理时提示可能重复送达，不能由此推断用户读了两遍。
+
+SSE 的 `Last-Event-ID` 可以帮助服务端找到重连位置。历史能保留多久、怎样补发、快照与事件如何对齐，仍需由应用约定。上线后还要检查[这两次受理应该怎样计数](/agent-engineering/operations/#report-case)。
+
+<h3 id="frontend-practice" class="practice-heading">从界面操作到接口响应</h3>
 <div class="point-list">
 <p id="frontend-1"><a class="point-title" href="#frontend-1">前端交互界面设计</a> <span>围绕发起、等待、核对、交付四种状态布置主要动作。用键盘和手机分别走一遍，确认等待期间仍能取消或查看进度。</span></p>
 <p id="frontend-2"><a class="point-title" href="#frontend-2">AI 对话交互界面</a> <span>按消息角色区分提问、答复、工具结果与确认请求。引用原文可以单独打开，用户能看清哪些内容仍是草稿。</span></p>
@@ -107,7 +118,7 @@ else:
 
 开放服务间接口时，用 OpenAPI 描述字段含义、错误码和兼容策略。为模型、检索和工具分别设置超时，调用链共享总截止时间。只有出现独立扩缩容、故障隔离或团队交付边界时，才需要把某个模块拆成单独服务。
 
-<h4 class="practice-heading">模块如何联调</h4>
+<h3 id="services-practice" class="practice-heading">模块如何联调</h3>
 <div class="point-list">
 <p id="services-1"><a class="point-title" href="#services-1">Agent 服务封装</a> <span>把启动、暂停、恢复、取消和查状态做成明确的服务操作。业务入口只依赖任务契约，避免绑定底层框架对象。</span></p>
 <p id="services-2"><a class="point-title" href="#services-2">LLM 服务统一管理</a> <span>统一模型别名、路由、限流和费用归属。调用方声明所需能力，网关拒绝不支持的组合，并给出可用选项。</span></p>
@@ -143,7 +154,7 @@ else:
 
 版本比较要同时看总体变化和逐题变化。两个版本都答对 90 道题，可能有 10 道原本正确的题退化，又恰好有 10 道旧错题修好。关键业务用例应单独设发布条件。
 
-<h4 class="practice-heading">分别测量功能、质量与性能</h4>
+<h3 id="testing-practice" class="practice-heading">分别测量功能、质量与性能</h3>
 <div class="point-list">
 <p id="testing-1"><a class="point-title" href="#testing-1">Agent 功能测试</a> <span>为每种允许的目标准备正例和范围外反例。分别检查最终产物、依据和动作，不用一句自然语言回复替代全部断言。</span></p>
 <p id="testing-2"><a class="point-title" href="#testing-2">Prompt 测试</a> <span>固定模型与工具，改变表达、语言顺序及上下文长度。比较意图变化、缺失字段和输出格式的通过率。</span></p>
@@ -172,7 +183,7 @@ else:
 
 日志按用途脱敏，传输与存储采用适合部署环境的保护措施。给原文、附件、向量、缓存和追踪记录分别定义保留期限。删除操作要覆盖派生数据，并能从审计记录确认处理结果。
 
-<h4 class="practice-heading">各层如何落实访问边界</h4>
+<h3 id="security-practice" class="practice-heading">各层如何落实访问边界</h3>
 <div class="point-list">
 <p id="security-1"><a class="point-title" href="#security-1">用户身份认证</a> <span>服务端从可信登录状态确认用户，检查凭据是否有效及适用当前服务。用户填写的姓名或角色不能作为认证结果。</span></p>
 <p id="security-2"><a class="point-title" href="#security-2">RBAC 角色权限控制</a> <span>为角色维护资源与动作矩阵，默认拒绝未授权动作。测试同一账号在角色变更前后能访问哪些对象。</span></p>
@@ -209,7 +220,7 @@ else:
 
 数据库要独立演练备份恢复。在隔离环境还原数据，禁用真实外部写入，检查关键表的引用关系和待处理事件。记录实际恢复耗时、可接受的数据损失以及恢复后需要人工核对的操作。
 
-<h4 class="practice-heading">从运行环境到可回退的发布</h4>
+<h3 id="release-practice" class="practice-heading">从运行环境到可回退的发布</h3>
 <div class="point-list">
 <p id="release-1"><a class="point-title" href="#release-1">Linux 服务器环境配置</a> <span>固定操作系统、依赖和时区配置，用独立服务身份运行。记录目录权限、磁盘容量、日志轮转与进程重启方式。</span></p>
 <p id="release-2"><a class="point-title" href="#release-2">Docker 容器化部署</a> <span>镜像固定依赖版本，启动时注入环境配置。应用进程可以替换，任务状态和上传资料放在持久化存储。</span></p>
@@ -236,7 +247,7 @@ else:
 
 监控面板应同时包含服务资源、请求量、模型与工具成功率、Token 支出、业务完成率和待人工处理量。告警说明受影响范围、最近变更与处理入口。完整用户输入只在必要且经授权的场景下保留。
 
-<h4 class="practice-heading">怎样从指标追到一次执行</h4>
+<h3 id="tracing-practice" class="practice-heading">怎样从指标追到一次执行</h3>
 <div class="point-list">
 <p id="tracing-1"><a class="point-title" href="#tracing-1">Agent 执行日志</a> <span>每次状态变化写入任务、尝试次数、动作、结果和耗时。故障排查时先定位首次偏离预期的事件。</span></p>
 <p id="tracing-2"><a class="point-title" href="#tracing-2">LLM 请求与响应追踪</a> <span>保存模型与模板版本、输入规模、停止原因和用量。仅在权限与保留规则允许时保存必要的脱敏样本。</span></p>
@@ -279,7 +290,7 @@ else:
 
 把一次完整的演练记录附到手册后，写明使用的版本、触发条件、实际现象、恢复动作与最后核对的结果。值班人员应能通过任务号找到对应的请求和执行记录。
 
-<h4 class="practice-heading">交付时要附上什么</h4>
+<h3 id="deliverables-practice" class="practice-heading">交付时要附上什么</h3>
 <div class="point-list">
 <p id="deliverables-1"><a class="point-title" href="#deliverables-1">完整 Agent 应用系统</a> <span>提供从账号登录到取回最终产物的可运行版本，列出已接入能力和仍需人工处理的环节。</span></p>
 <p id="deliverables-2"><a class="point-title" href="#deliverables-2">前后端应用和 API 服务</a> <span>交付界面、后端、接口版本与联调样本，说明客户端和服务在不同网络条件下如何恢复一致。</span></p>
@@ -296,7 +307,7 @@ else:
 
 最后让另一位工程师按照手册完成一次灰度回退与备份恢复。能部署、能定位、能撤回、能恢复，才适合进入[持续运营与效果优化](/agent-engineering/operations/)。
 
-<h4 class="practice-heading">如何逐项验证</h4>
+<h3 id="acceptance-practice" class="practice-heading">如何逐项验证</h3>
 <div class="point-list">
 <p id="acceptance-1"><a class="point-title" href="#acceptance-1">核心业务流程端到端可用</a> <span>从普通用户入口完成一次任务，在浏览器、任务库和外部系统分别核对最终结果，重连后再次验证。</span></p>
 <p id="acceptance-2"><a class="point-title" href="#acceptance-2">关键接口具备认证、授权和输入校验</a> <span>使用过期身份、低权限身份和非法参数分别请求，确认失败类别正确，外部状态没有变化。</span></p>
