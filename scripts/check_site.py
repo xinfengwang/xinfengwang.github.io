@@ -63,6 +63,9 @@ class Page(HTMLParser):
 def verify(root):
     pages = {}
     problems = []
+    # GitHub Pages can render historical Markdown files that local Jekyll copies as-is.
+    if any((root / "docs").glob("content-*")):
+        problems.append("Historical course records found in the build. Exclude docs in _config.yml.")
     for file in root.rglob("*.html"):
         path = file.relative_to(root).as_posix()
         if file.name == "index.html":
