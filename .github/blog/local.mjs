@@ -2,10 +2,27 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { setTimeout as delay } from 'node:timers/promises';
 import { articles, cutoff, pending, revision, thread, draftBatch, safeInput, plain, conversation } from './reply.mjs';
 import { ledger, github, save, today, merge, units } from './ops.mjs';
 import { lifetime, presenceName, reserve, owns, needsCodex } from './handoff.mjs';
 import { codex, checkLogin } from './codex-cli.mjs';
+
+// Retry only read-only work before claiming a message. Never replay a model
+// request, a heartbeat write, a ledger update, or an unconfirmed publication.
+export async function readInboxData(read, wait = delay) {
+  try {
+    return await read();
+  } catch (err) {
+    const transient = err.name === 'TimeoutError' || [
+      'EAI_AGAIN', 'ECONNRESET', 'ETIMEDOUT', 'EPIPE', 'UND_ERR_SOCKET',
+      'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_HEADERS_TIMEOUT', 'UND_ERR_BODY_TIMEOUT'
+    ].includes(err.cause?.code);
+    if (!transient) throw err;
+    await wait(2000);
+    return read();
+  }
+}
 
 export async function pulse(api = github, now = Date.now()) {
   const value = String(now + lifetime);
@@ -17,7 +34,7 @@ export async function pulse(api = github, now = Date.now()) {
     if (err.status !== 404) throw err;
     await api(url, {method:'POST',body});
   }
-  const saved = await api(url + '/' + presenceName);
+  const saved = await readInboxData(() => api(url + '/' + presenceName));
   if (saved.value !== value) throw Error('Unable to verify local availability');
   return new Date(Number(value)).toISOString();
 }
@@ -87,8 +104,10 @@ export async function collect(posts, items, api = github, read = thread) {
 
 async function watch(posts) {
   checkLogin(); // Authentication status only. No inference on an empty inbox.
-  const {data} = await ledger();
-  const {tasks,held} = await collect(posts,data.items);
+  const {tasks,held} = await readInboxData(async () => {
+    const {data} = await ledger();
+    return collect(posts,data.items);
+  });
   const until = await pulse();
   if (!tasks.length && !held.length) {
     console.log(JSON.stringify({until, pending:0, modelCalls:0}));
@@ -135,9 +154,11 @@ async function main() {
   });
   const token = auth.match(/^password=([^\r\n]+)/m)?.[1];
   if (!token) throw Error('GitHub sign-in required');
-  const me = await fetch('https://api.github.com/user', {redirect:'error',signal:AbortSignal.timeout(20000),
-    headers:{Authorization:'Bearer ' + token}});
-  if (!me.ok || (await me.json()).login !== 'xinfengwang') throw Error('Wrong GitHub identity');
+  await readInboxData(async () => {
+    const me = await fetch('https://api.github.com/user', {redirect:'error',signal:AbortSignal.timeout(20000),
+      headers:{Authorization:'Bearer ' + token}});
+    if (!me.ok || (await me.json()).login !== 'xinfengwang') throw Error('Wrong GitHub identity');
+  });
   process.env.GH_TOKEN = token;
   const [cmd,issue,comment,hash] = process.argv.slice(2);
   const n = Number(issue), id = Number(comment);

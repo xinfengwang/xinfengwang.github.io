@@ -117,7 +117,47 @@ test('reject empty, truncated and malformed output or API failures', async () =>
 });
 
 import { online, lifetime, needsCodex, reserve, owns } from './handoff.mjs';
-import { pulse, reply, collect } from './local.mjs';
+import { pulse, reply, collect, readInboxData } from './local.mjs';
+
+test('an interrupted inbox read retries once with a fresh ledger', async () => {
+  const candidate = {...reader,issue_url:'https://api.github.com/repos/x/y/issues/6'};
+  let reads = 0;
+  const waits = [];
+  const result = await readInboxData(async () => {
+    const entries = ++reads === 1 ? {} : {[reader.id]:{hash:revision(candidate),state:'answered'}};
+    return collect(posts,entries,async () => [candidate],async () => {
+      throw new TypeError('fetch failed',{cause:{code:'ECONNRESET'}});
+    });
+  }, async ms => waits.push(ms));
+  assert.deepEqual(result,{tasks:[],held:[]});
+  assert.equal(reads,2);
+  assert.deepEqual(waits,[2000]);
+});
+
+test('inbox retries are bounded and exclude permissions, cancellation and TLS errors', async () => {
+  for (const [err,expected] of [
+    [new DOMException('timeout','TimeoutError'),2],
+    [new TypeError('fetch failed',{cause:{code:'UND_ERR_SOCKET'}}),2],
+    [new DOMException('cancelled','AbortError'),1],
+    [new TypeError('fetch failed',{cause:{code:'CERT_HAS_EXPIRED'}}),1],
+    [Object.assign(Error('denied'),{status:403}),1],
+    [Error('Wrong GitHub identity'),1]
+  ]) {
+    let calls = 0;
+    await assert.rejects(readInboxData(async () => {calls++; throw err},async () => {}),e => e === err);
+    assert.equal(calls,expected);
+  }
+});
+
+test('a lost heartbeat write response does not trigger another write', async () => {
+  let writes = 0;
+  await assert.rejects(pulse(async (path, init) => {
+    assert.equal(init.method,'PATCH');
+    writes++;
+    throw new TypeError('fetch failed',{cause:{code:'ECONNRESET'}});
+  }), /fetch failed/);
+  assert.equal(writes,1);
+});
 import { decode } from './ops.mjs';
 
 function fakeBranch() {
